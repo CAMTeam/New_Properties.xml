@@ -176,6 +176,7 @@ with it reports no differences.
 | `src/` | The sources of `new_properties.xml`, in the format of [docs/source-format.md](docs/source-format.md) |
 | `tropod_Properties.xml` | Property definitions for iLive Reader 0.9.3 |
 | `docs/balance-model.md` | The civic and utility balance model: formulas, reference values, revision history |
+| `VERSION` | Version of the next release (see [Releases](docs/source-format.md#releases)) |
 | `docs/source-format.md` | The format of the sources and the build workflow |
 | `tools/sc4prop.py` | Builds `new_properties.xml` from `src/` |
 | `tools/import_xml.py` | Turns an XML file into sources; compares two XML files by content |

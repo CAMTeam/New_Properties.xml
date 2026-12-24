@@ -128,6 +128,15 @@ Texts use double quotes, with `\"` and `\\` inside them.
 So a change can be made in `src/` alone, also from the GitHub site. If `staging` is protected, allow GitHub Actions to
 push to it or commit the built XML with the change.
 
+## Releases
+
+`.github/workflows/release.yml` runs only on pushes to `master`. If the version in `VERSION` has no tag yet, it repeats
+the checks, then creates the tag and the release with `new_properties.xml` and `tropod_Properties.xml`, with notes
+written by GitHub from the merged pull requests. If the version is already released, it publishes nothing.
+
+To release: change `VERSION` (for example `1.1.0`) on `staging`, wait until the build workflow has finished there, and
+merge `staging` into `master`.
+
 ## Taking over an XML edited by hand
 
 ```sh

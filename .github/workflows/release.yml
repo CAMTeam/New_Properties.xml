@@ -1,0 +1,80 @@
+name: Release
+
+# A push to master publishes the version written in VERSION, if it has not been released yet.
+
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+
+env:
+  PIMX_COMMIT: 9ee218c63515e81b297e4a28f7f1abb2784818b7  # as in build-properties.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
+        with:
+          python-version: '3.13'
+
+      - name: Read the version
+        id: version
+        run: |
+          version=$(tr -d '[:space:]' < VERSION)
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error file=VERSION::VERSION must be like 1.2.3"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/$version" > /dev/null; then
+            echo "::notice::$version is already released: change VERSION to publish a new one"
+            exit 0
+          fi
+          newest=$( (git tag -l; echo "$version") | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -n 1)
+          if [ "$newest" != "$version" ]; then
+            echo "::error file=VERSION::$version is older than the released $newest"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Test the converter and check that the XML is what src/ gives
+        run: |
+          python -m unittest discover -s tools -p 'test_*.py'
+          python tools/sc4prop.py check
+
+      - name: Check the generators with PIM-X
+        run: |
+          git init -q "$RUNNER_TEMP/pimx"
+          git -C "$RUNNER_TEMP/pimx" fetch -q --depth 1 https://github.com/caspervg/sc4pim-x "$PIMX_COMMIT"
+          git -C "$RUNNER_TEMP/pimx" checkout -q FETCH_HEAD
+          pip install -q 'numpy>=1.24,!=2.4.0' 'pillow>=12.3' 'tomlkit>=0.15'
+          python tools/check_pimx.py --pimx "$RUNNER_TEMP/pimx/src" --xml new_properties.xml
+
+  publish:
+    needs: check
+    if: needs.check.outputs.version != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.check.outputs.version }}
+        run: |
+          gh release create "$VERSION" new_properties.xml tropod_Properties.xml \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes --latest
