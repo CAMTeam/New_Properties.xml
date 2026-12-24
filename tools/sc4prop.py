@@ -32,7 +32,7 @@ NOT_FOR_LET = RESERVED | {'Test', 'LessThan', 'true', 'false', 'True', 'False', 
 TYPES = {'Uint8', 'Uint32', 'Sint32', 'Sint64', 'Float32', 'Bool', 'String'}
 HEX_ID = re.compile(r'0[xX][0-9a-fA-F]{1,8}')
 WHOLE = re.compile(r'-?(0[xX][0-9a-fA-F]+|\d+)')
-NOT_XML = re.compile('[^\t\n\r -\ud7ff\ue000-\ufffd\U00010000-\U0010ffff]')
+NOT_XML = re.compile(r'[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]')  # what XML 1.0 forbids
 HEX_WIDTH = {'Uint32': 8, 'Sint32': 8, 'Uint8': 2, 'Sint64': 16}
 PROPERTY_ATTRS = [('name', 'Name'), ('id', 'ID'), ('type', 'Type'), ('count', 'Count'), ('default', 'Default'),
                   ('min', 'MinValue'), ('max', 'MaxValue'), ('step', 'Step'), ('min_length', 'MinLength'),
