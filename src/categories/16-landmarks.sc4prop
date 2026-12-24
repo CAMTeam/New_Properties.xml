@@ -1,0 +1,493 @@
+category landmark in ploppable {
+    id   = 0x2c8fbc6c
+    name = "Landmark"
+    icon = "img_land.gif"
+    help "This selection will filter the display to only show Landmark plug-ins.  To create a Landmark plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x150A }
+
+    exemplar_category = 0x2C8FBC6C  # examplar category
+    item_order = ItemOrderForPloppable
+}
+
+category landmark_eye_candy in landmark {
+    id   = 0x1c8fbc6c
+    name = "Landmark EyeCandy"
+    help "This selection will filter the display to only show eyecandy landmarks."
+
+    find { capacity_satisfied missing }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+
+    bulldoze_cost = Worth
+    default wealth = 0x0
+    landmark_effect_2781284f = [40, 20]
+    pollution_at_center = [int(1 + volume / 120000.0), int(1 + volume / 150000.0), int(10 + volume / 40000.0), 0]
+    power_consumed = 50 + 10 * int(volume / 50000.0)
+    flammability = 0xA
+    query_exemplar_guid = QueryForLandmark  # Query examplar
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = 100 * int(Worth)
+    pollution_radii = [1, 2, 0, 0]
+    default building_foundation = 0x0
+    default occupant_groups = [0x150A, 0x1920, 0x1935]  # Occupant Group
+    default sfx_query_sound = 0x2A8C9F8D
+    water_consumed = 0x0
+    mayor_rating_effect = [10, 256]
+    budget_item_department = 0x8A416368
+    budget_item_line = 0x0
+    budget_item_purpose = 0xAA59670C
+    budget_item_cost = int(50.0 + Worth / 10.0)
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+}
+
+category landmark_with_residents_growify in landmark {
+    id   = 0x3c8fbc7c
+    name = "Landmark with Residents (Growify)"
+    help "This selection will filter the display to only show functional landmarks."
+
+    find {
+        capacity_satisfied exists
+        occupant_groups lacks 0x1302
+    }
+
+    worth = Worth
+    bulldoze_cost = Worth
+    construction_time = Worth / 10.0
+    building_value = int(BiasedBC * BuildingValueFactor)
+    pollution_at_center = [
+        max(1, int(BiasedBC * AirPollutionFactor)), max(1, int(BiasedBC * WaterPollutionFactor)), max(4, int(BiasedBC
+        * GarbagePollutionFactor)), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    water_consumed = int(WaterConsumedConstant + BiasedBC * WaterConsumedFactor)
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = int(Worth * BuildingValueFactor) * 2.0
+}
+
+category landmark_with_r_low_residents in landmark_with_residents_growify {
+    id   = 0x3c8f556c
+    name = "Landmark With R$ Residents"
+    help "This selection will filter the display to only show Residential Low Wealth landmarks.  To create a Residential Low Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x11010 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let CapacityR2 = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityR3 = round(3 + BiasedVol / (3 * 51.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    query_exemplar_guid = QueryForResidential  # Query Examplar
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    purpose = 0x1
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    wealth = 0x1
+    occupant_types = 0x1010
+    default occupant_groups = [0x150A, 0x11010]
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity]
+    building_submenus := 0x93DADFE9  # OccupantGroups for SubMenu
+}
+
+category landmark_with_r_medium_residents in landmark_with_residents_growify {
+    id   = 0x3c8f566c
+    name = "Landmark With R$$ Residents"
+    help "This selection will filter the display to only show Residential Medium Wealth landmarks.  To create a Residential Medium Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x11020 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let CapacityR2 = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityR3 = round(3 + BiasedVol / (3 * 51.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid = QueryForResidential  # Query Examplar
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    purpose = 0x1
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020]
+    default occupant_groups = [0x150A, 0x11020]
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2]
+    building_submenus := 0x984E5034  # OccupantGroups for SubMenu
+}
+
+category landmark_with_r_high_residents in landmark_with_residents_growify {
+    id   = 0x3c8f576c
+    name = "Landmark With R$$$ Residents"
+    help "This selection will filter the display to only show Residential High Wealth landmarks.  To create a Residential High Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x11030 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let CapacityR2 = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityR3 = round(3 + BiasedVol / (3 * 51.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 15.27
+    let AirPollutionFactor = 0.006 * 3.0 / 5.0
+    let WaterPollutionFactor = 0.002 * 3.0 / 5.0
+    let GarbagePollutionFactor = 0.002 * 3.0 / 5.0
+    let PowerConsumedFactor = 0.0304
+    let WaterConsumedFactor = 0.04
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid = QueryForResidential  # Query Examplar
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    purpose = 0x1
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    wealth = 0x3
+    occupant_types = [0x1010, 0x1020, 0x1030]
+    default occupant_groups = [0x150A, 0x11030]
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2, 0x1030, CapacityR3]
+    building_submenus := 0x9F83F133  # OccupantGroups for SubMenu
+}
+
+category landmark_with_jobs in landmark {
+    id   = 0x3c8fbc6c
+    name = "Landmark with Jobs"
+    help "This selection will filter the display to only show functional landmarks."
+
+    find {
+        capacity_satisfied exists
+        occupant_groups lacks 0x1302
+    }
+
+    worth = Worth
+    bulldoze_cost = Worth
+    construction_time = Worth / 10.0
+    building_value = int(BiasedBC * BuildingValueFactor)
+    pollution_at_center = [
+        max(1, int(BiasedBC * AirPollutionFactor)), max(1, int(BiasedBC * WaterPollutionFactor)), max(4, int(BiasedBC
+        * GarbagePollutionFactor)), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    water_consumed = int(WaterConsumedConstant + BiasedBC * WaterConsumedFactor)
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = int(Worth * BuildingValueFactor) * 2.0
+}
+
+category landmark_with_cs_low_jobs in landmark_with_jobs {
+    id   = 0x3c8f5c6c
+    name = "Landmark With CS$ Jobs"
+    help "This selection will filter the display to only show Commercial Service Low Wealth landmarks.  To create a Commercial Service Low Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x13110 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let CapacityC2 = round(3 + BiasedVol / (3 * 40.0))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 100.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 7.659996
+    let AirPollutionFactor = 0.01
+    let WaterPollutionFactor = 0.005
+    let GarbagePollutionFactor = 0.03
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x1
+    occupant_types = 0x3110
+    default occupant_groups = [0x150A, 0x13110]
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity]
+    building_submenus := 0x11BF1CA9  # OccupantGroups for SubMenu
+}
+
+category landmark_with_cs_medium_jobs in landmark_with_jobs {
+    id   = 0x3c8f5d6c
+    name = "Landmark With CS$$ Jobs"
+    help "This selection will filter the display to only show Commercial Service Medium Wealth landmarks.  To create a Commercial Service Medium Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x13120 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let CapacityC2 = round(3 + BiasedVol / (3 * 40.0))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 100.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 8.579998
+    let AirPollutionFactor = 0.02 * 5.0 / 8.0
+    let WaterPollutionFactor = 0.01 * 5.0 / 8.0
+    let GarbagePollutionFactor = 0.02 * 5.0 / 8.0
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.24
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x2
+    occupant_types = [0x3110, 0x3120]
+    default occupant_groups = [0x150A, 0x13120]
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2]
+    building_submenus := 0x24C43253  # OccupantGroups for SubMenu
+}
+
+category landmark_with_cs_high_jobs in landmark_with_jobs {
+    id   = 0x3c8f5e6c
+    name = "Landmark With CS$$$ Jobs"
+    help "This selection will filter the display to only show Commercial Service High Wealth landmarks.  To create a Commercial Service High Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x13130 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let CapacityC2 = round(3 + BiasedVol / (3 * 40.0))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 100.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 9.72
+    let AirPollutionFactor = 0.02 * 9.0 / 20.0
+    let WaterPollutionFactor = 0.01 * 9.0 / 20.0
+    let GarbagePollutionFactor = 0.02 * 9.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 6.0
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x3
+    occupant_types = [0x3110, 0x3120, 0x3130]
+    default occupant_groups = [0x150A, 0x13130]
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2, 0x3130, CapacityC3]
+    building_submenus := 0x9BDEFE2B  # OccupantGroups for SubMenu
+}
+
+category landmark_with_co_medium_jobs in landmark_with_jobs {
+    id   = 0x3c8f5f6c
+    name = "Landmark With CO$$ Jobs"
+    help "This selection will filter the display to only show Commercial Office Medium Wealth landmarks.  To create a Commercial Office Medium Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x13320 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 32.169998))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0999997)
+    let BuildingValueFactor = 6.989995
+    let AirPollutionFactor = 0.004
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.002
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 10.0
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x2
+    occupant_types = 0x3320
+    default occupant_groups = [0x150A, 0x13320]
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity]
+    building_submenus := 0xA7FF7CF0  # OccupantGroups for SubMenu
+}
+
+category landmark_with_co_high_jobs in landmark_with_jobs {
+    id   = 0x3c8f506c
+    name = "Landmark With CO$$$ Jobs"
+    help "This selection will filter the display to only show Commercial Office High Wealth landmarks.  To create a Commercial Office High Wealth landmark drag a model to this category."
+
+    find { occupant_groups has 0x13330 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 32.169998))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 7.82
+    let AirPollutionFactor = 0.005 * 17.0 / 20.0
+    let WaterPollutionFactor = 0.005 * 17.0 / 20.0
+    let GarbagePollutionFactor = 0.002 * 17.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.3
+    let WaterConsumedConstant = 15.0
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x3
+    occupant_types = [0x3320, 0x3330]
+    default occupant_groups = [0x150A, 0x13330]
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity, 0x3330, CapacityC3]
+    building_submenus := 0xE27B7EF6  # OccupantGroups for SubMenu
+}
+
+category landmark_with_i_agr_jobs in landmark_with_jobs {
+    id   = 0x3c8f516c
+    name = "Landmark With I-Agr Jobs"
+    help "This selection will filter the display to only show Agricultrual landmarks.  To create an Agricultural landmark drag a model to this category."
+
+    find { occupant_groups has 0x14100 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * flooragePerWorker))
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let flooragePerWorker = 250
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid = QueryForIndustrial  # Query Examplar
+    default sfx_query_sound = 0xAA8A4B05
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = 0x4100
+    default occupant_groups = [0x150A, 0x14100, 0x3002]
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, BaseCapacity]
+    building_submenus := 0xC220B7D8  # OccupantGroups for SubMenu
+}
+
+category landmark_with_i_d_jobs in landmark_with_jobs {
+    id   = 0x3c8f526c
+    name = "Landmark With I-D Jobs"
+    help "This selection will filter the display to only show Dirty Industry landmarks.  To create an Dirty Industry landmark drag a model to this category."
+
+    find { occupant_groups has 0x14200 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * flooragePerWorker))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.299998)
+    let flooragePerWorker = 60
+    let BuildingValueFactor = 7.4
+    let AirPollutionFactor = 0.1
+    let WaterPollutionFactor = 0.06
+    let GarbagePollutionFactor = 0.012
+    let PowerConsumedFactor = 0.3
+    let WaterConsumedFactor = 0.85
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid = QueryForIndustrial  # Query Examplar
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x6
+    wealth = 0x2
+    occupant_types = 0x4200
+    default occupant_groups = [0x150A, 0x14200, 0x3000]
+    flammability = 80
+    pollution_radii = [16, 20, 0, 0]
+    capacity_satisfied = [0x4200, BaseCapacity]
+    building_submenus := 0x62D82695  # OccupantGroups for SubMenu
+}
+
+category landmark_with_i_m_jobs in landmark_with_jobs {
+    id   = 0x3c8f536c
+    name = "Landmark With I-M Jobs"
+    help "This selection will filter the display to only show Manufacturing Industry landmarks.  To create a Manufacturing Industry landmark drag a model to this category."
+
+    find { occupant_groups has 0x14300 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * flooragePerWorker))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.599997)
+    let flooragePerWorker = 30
+    let BuildingValueFactor = 7.63
+    let AirPollutionFactor = 0.06
+    let WaterPollutionFactor = 0.04
+    let GarbagePollutionFactor = 0.01
+    let PowerConsumedFactor = 0.06
+    let WaterConsumedFactor = 0.9
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid = QueryForIndustrial  # Query Examplar
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x7
+    wealth = 0x2
+    occupant_types = 0x4300
+    default occupant_groups = [0x150A, 0x14300, 0x3000]
+    flammability = 70
+    pollution_radii = [9, 13, 0, 0]
+    capacity_satisfied = [0x4300, BaseCapacity]
+    building_submenus := 0x68B3E5FD  # OccupantGroups for SubMenu
+}
+
+category landmark_with_i_ht_jobs in landmark_with_jobs {
+    id   = 0x3c8f546c
+    name = "Landmark With I-HT Jobs"
+    help "This selection will filter the display to only show High-Tech Industry landmarks.  To create a High-Tech Industry landmark drag a model to this category."
+
+    find { occupant_groups has 0x14400 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * flooragePerWorker))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.9)
+    let flooragePerWorker = 25
+    let BuildingValueFactor = 7.86
+    let AirPollutionFactor = 0.025
+    let WaterPollutionFactor = 0.01
+    let GarbagePollutionFactor = 0.008
+    let PowerConsumedFactor = 0.18
+    let WaterConsumedFactor = 0.17
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid = QueryForIndustrial  # Query Examplar
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x8
+    wealth = 0x3
+    occupant_types = 0x4400
+    default occupant_groups = [0x150A, 0x14400, 0x3000]
+    flammability = 45
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x4400, BaseCapacity]
+    building_submenus := 0x954E20FE  # OccupantGroups for SubMenu
+}

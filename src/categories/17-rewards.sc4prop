@@ -1,0 +1,1128 @@
+category reward_menu in ploppable {
+    id   = 0x2d8fbc6c
+    name = "Reward Menu"
+    icon = "img_reward.gif"
+    help "This selection will filter the display to only show Reward plug-ins."
+
+    find { occupant_groups has 0x150B }
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    landmark_effect_2781284f = [5 * LandmarkEffectFactor, LandmarkEffectRadius + abs(LandmarkEffectFactor)]
+    park_effect_27812850 = [int(5 * ParkEffectFactor), int(ParkEffectRadius + abs(ParkEffectFactor))]
+    power_consumed = PowerConsumedConstant * int((lot_size_x + lot_size_y) / 2.0) + int(BiasedBC * PowerConsumedFactor)
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    water_consumed = WaterConsumedConstant * int((lot_size_x + lot_size_y) / 2.0) + int(BiasedBC * WaterConsumedFactor)
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+}
+
+category governmental_buildings in reward_menu {
+    id   = 0x2d8fbc70
+    name = "Governmental Buildings"
+    help "This selection will filter the display to only show Governmental Building plug-ins."
+
+    find { budget_item_department has 0xEA59717A }
+
+    budget_item_department = 0xEA59717A
+    budget_item_line = 0x0
+    budget_item_purpose = 0xAA59670C
+}
+
+category mayors_house in governmental_buildings {
+    id   = 0x2d8fbc71
+    name = "Mayor's House"
+    help "This selection will filter the display to only show Mayor's House plug-ins.  To create a Mayor's House plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1938 }
+
+    let Jobs1 = int(2 * (1 + volume / 600.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 600.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 600.0) / 16.0)
+    let LandmarkEffectFactor = 18.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 28.0
+    let ParkEffectFactor = 18.0 + int(sqrt(volume) / 16.0)
+    let ParkEffectRadius = 28.0
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.15
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 20 + 10 * int(volume / 100.0)
+    wealth = 0x3
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(4 + volume / 6000.0), 0]
+    flammability = 32
+    query_exemplar_guid := 0x4A8B9396  # Query Examplar
+    plop_cost = 1000 + 50 * int(volume / 100.0)
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0x3C
+    default occupant_groups = [0x150B, 0x1938]
+    default sfx_query_sound = 0xA55BC01
+    default goofy_stat_response_curve = [-100, 0, 100, 135]
+    mayor_rating_effect := [2, 220]
+    budget_item_cost = 15 + 5 * int(volume / 500.0)
+}
+
+category courthouse in governmental_buildings {
+    id   = 0x2d8fbc72
+    name = "Courthouse"
+    help "This selection will filter the display to only show Courthouse plug-ins.  To create a Courthouse plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find {
+        occupant_groups has 0x1511
+        query_exemplar_guid has 0xA8B9A67
+    }
+
+    let CapRelief = 1000 * int(4 + volume / 1000.0)
+    let Jobs1 = int(2 * (1 + volume / 600.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 600.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 600.0) / 16.0)
+    let LandmarkEffectFactor = 7.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0.0
+    let ParkEffectRadius = 0.0
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.1
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 1500 + 20 * int(volume / 200.0)
+    wealth = 0x2
+    demand_satisfied = [0x1820, 0x1388, 0x1830, 0x1388, 0x3B20, CapRelief]
+    pollution_at_center = [int(1 + volume / 15000.0), int(1 + volume / 100000.0), int(4 + volume / 3000.0), 0]
+    flammability = 34
+    query_exemplar_guid := 0xA8B9A67  # Query Examplar
+    plop_cost = 16000 + 1000 * int(volume / 3000.0)
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0x17C
+    default occupant_groups = [0x150B, 0x1511]
+    default sfx_query_sound = 0x4A55BBA9
+    default goofy_stat_response_curve = [-100, 239, 100, 0]
+    default sfx_default_plop_sound = 0x6A5EC589  # SFX:Plop Sound
+    budget_item_cost = 150 + 10 * int(volume / 1000.0)
+}
+
+category city_hall in governmental_buildings {
+    id   = 0x2d8fbc73
+    name = "City Hall"
+    help "This selection will filter the display to only show Courthouse plug-ins.  To create a Courthouse plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1511 }
+
+    let Jobs1 = int(2 * (1 + volume / 600.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 600.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 600.0) / 16.0)
+    let LandmarkEffectFactor = 1.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0.0
+    let ParkEffectRadius = 0.0
+    let WaterConsumedFactor = 0.1
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 600 + 20 * int(volume / 200.0)
+    wealth = 0x2
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(4 + volume / 4000.0), 0]
+    flammability = 36
+    query_exemplar_guid := 0x9B868F68  # Query Examplar
+    plop_cost = 10000 + 1000 * int(volume / 3000.0)
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0x1D6
+    default occupant_groups = [0x150B, 0x1511]
+    default sfx_query_sound = 0xEA55BB81
+    default goofy_stat_response_curve = [-100, 0, 100, 100]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    budget_item_cost = 60 + 10 * int(volume / 1000.0)
+}
+
+category bureaucracy in governmental_buildings {
+    id   = 0x2d8fbc74
+    name = "Bureaucracy"
+    help "This selection will filter the display to only show Bureaucracy plug-ins.  To create a Bureaucracy plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1905 }
+
+    let Jobs1 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 1.0 + int(sqrt(volume) / 96.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -6.0 - int(sqrt(volume) / 96.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 4000 + 20 * int(volume / 1000.0)
+    wealth = 0x2
+    pollution_at_center = [int(1 + volume / 100000.0), int(1 + volume / 100000.0), int(4 + volume / 6000.0), 0]
+    flammability = 38
+    query_exemplar_guid := 0xAA8B9971  # Query Examplar
+    plop_cost = 20000 + 1000 * int(volume / 10000.0)
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x186
+    default occupant_groups = [0x150B, 0x1905]
+    default sfx_query_sound = 0xCA55BB62
+    default goofy_stat_response_curve = [-100, 40074, 100, 0]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    budget_item_cost = 150 + 10 * int(volume / 10000.0)
+}
+
+category convention_center in governmental_buildings {
+    id   = 0x2d8fbc75
+    name = "Convention Center"
+    help "This selection will filter the display to only show Convention Center plug-ins.  To create a Convention Center plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1921 }
+
+    let CapRelief = 10000 * int(1 + lot_size_x * lot_size_y / 6.0)
+    let Jobs1 = int(13 * (1 + volume / 6000.0) / 16.0)
+    let Jobs2 = int(2 * (1 + volume / 6000.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 6000.0) / 16.0)
+    let LandmarkEffectFactor = 13.0 + int(sqrt(volume) / 48.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -3.0 - int(sqrt(volume) / 48.0)
+    let ParkEffectRadius = 10.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 2.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 2000 + 20 * int(volume / 2000.0)
+    wealth = 0x2
+    demand_satisfied = [0x3B20, CapRelief, 0x3B30, CapRelief]
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(4 + volume / 6000.0), 0]
+    flammability = 45
+    query_exemplar_guid := 0xCA8B9D40  # Query Examplar
+    plop_cost = 4000 + 1000 * int(volume / 3000.0)
+    pollution_radii = [3, 2, 2, 0]
+    item_order := 0x140
+    default occupant_groups = [0x150B, 0x1921]
+    default sfx_query_sound = 0x2A4C486E
+    default goofy_stat_response_curve = [-100, 3240, 100, 0]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    crime_effect_ca5b9306 = [int(1 + int(volume / 6000.0)), 10]
+    budget_item_cost = 100 + 10 * int(volume / 10000.0)
+}
+
+category statue in governmental_buildings {
+    id   = 0x2d8fbc76
+    name = "Statue"
+    help "This selection will filter the display to only show Statue plug-ins.  To create a Statue plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { power_consumed has 0x0 }
+
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let LandmarkEffectFactor = 1.0 + int(height / 2.0)
+    let LandmarkEffectRadius = by height {
+      below 35:  12.0
+      otherwise: 28.0
+    }
+    let ParkEffectFactor = 1.0 + int(height / 2.0)
+    let ParkEffectRadius = by height {
+      below 35:  12.0
+      otherwise: 28.0
+    }
+    let WaterConsumedFactor = 0.0
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 50 + 200 * int(volume / 100.0) + 20 * int(0.9 * height * (lot_size_x + lot_size_y))
+    wealth = by height {
+      below 35:  0x2
+      otherwise: 0x3
+    }
+    pollution_at_center := [0, 0, 1, 0]
+    flammability = "00"
+    query_exemplar_guid := 0x8A8B9811  # Query Examplar
+    plop_cost = 1000 + 2000 * int(volume / 1000.0) + 200 * int(height) * (lot_size_x + lot_size_y)
+    pollution_radii = [0, 0, 0, 0]
+    item_order := 0x70
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0xAA55BC12
+    default goofy_stat_response_curve = [-100, 9, 100, 0]
+    mayor_rating_effect = [3, min(440, 10 * height + 15 * (lot_size_x + lot_size_y))]
+    budget_item_cost = 10 + 5 * int(1.5 * (lot_size_x + lot_size_y) * height / 5.0)
+}
+
+category space_port in governmental_buildings {
+    id   = 0x2d8fbc77
+    name = "Space Port"
+    help "This selection will filter the display to only show Research Center plug-ins.  To create a Research Center plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { query_exemplar_guid has 0x4C0969E2 }
+
+    let CapRelief = 10000 * int(1 + lot_size_x * lot_size_y / 3.0)
+    let Jobs1 = int(1 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 1.0 + int(sqrt(volume) / 96.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -6.0 - int(sqrt(volume) / 96.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.17
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.15
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 2000 + 20 * int(volume / 2000.0)
+    wealth = 0x0
+    demand_satisfied = [0x4C00, CapRelief]
+    pollution_at_center = [int(1 + volume / 20000.0), int(1 + volume / 50000.0), int(4 + volume / 30000.0), 0]
+    flammability = 38
+    query_exemplar_guid := 0x4C0969E2  # Query Examplar
+    plop_cost = 35000 + 1000 * int(volume / 3000.0)
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x1E1
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0x4BFCC9E8
+    default goofy_stat_response_curve = [-100, 0, 0, 200, 100, 1000]
+    budget_item_cost = 200 + 10 * int(volume / 10000.0)
+}
+
+category research_center in governmental_buildings {
+    id   = 0x2d8fbc78
+    name = "Research Center"
+    help "This selection will filter the display to only show Research Center plug-ins.  To create a Research Center plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { demand_satisfied has 0x4C00 }
+
+    let CapRelief = 10000 * int(1 + lot_size_x * lot_size_y / 3.0)
+    let Jobs1 = int(0 * (1 + volume / 150.0) / 16.0)
+    let Jobs2 = int(12 * (1 + volume / 150.0) / 16.0)
+    let Jobs3 = int(4 * (1 + volume / 150.0) / 16.0)
+    let LandmarkEffectFactor = 5.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -5.0 - int(sqrt(volume) / 16.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 2.0
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.4
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 20 + 10 * int(volume / 100.0)
+    wealth = 0x3
+    demand_satisfied = [0x4C00, CapRelief]
+    pollution_at_center = [
+        int(2 + volume / 4000.0), int(2 + volume / 3000.0), int(8 + volume / 1000.0), int(2 + volume / 5000.0)
+    ]
+    flammability = 36
+    query_exemplar_guid := 0x8A8B95B0  # Query Examplar
+    plop_cost = 35000 + 1000 * int(volume / 500.0)
+    default sfx_activate_sound = 0x2A8B7DB4
+    pollution_radii = [2, 3, 0, 2]
+    item_order := 0x1E0
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0x6A4C6554
+    default goofy_stat_response_curve = [-100, 0, 100, 1000000000]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    default sfx_ambience_good_sound = 0x6A92274B
+    mayor_rating_effect := [-3, 220]
+    budget_item_cost = 210 + 10 * int(volume / 1000.0)
+}
+
+category lighthouse in governmental_buildings {
+    id   = 0x2d8fbc79
+    name = "Lighthouse"
+    help "This selection will filter the display to only show Lighthouse plug-ins.  To create a Lighthouse plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { demand_satisfied has 0x4B00 }
+
+    let CapRelief = 1000 * int(1 + lot_size_x * lot_size_y / 4.0)
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let LandmarkEffectFactor = 8.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -8.0 - int(sqrt(volume) / 16.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.0
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 1.5
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 20 + 10 * int(volume / 100.0)
+    wealth = 0x0
+    demand_satisfied = [0x4A00, CapRelief, 0x4B00, CapRelief]
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(1 + volume / 10000.0), 0]
+    flammability = 36
+    query_exemplar_guid := 0x2C096DE6  # Query Examplar
+    plop_cost = 2500 + 500 * int(volume / 200.0)
+    default sfx_activate_sound = 0x2A8B7DB4
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0x80
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0x4BFCCB40
+    default goofy_stat_response_curve = [-100, 8, 100, 1]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    default sfx_ambience_good_sound = 0x6A92274B
+    mayor_rating_effect := [3, 220]
+    budget_item_cost = 85 + 5 * int(volume / 500.0)
+}
+
+category specialization_gambling in reward_menu {
+    id   = 0x6e3cc3df
+    name = "Specialization: Gambling"
+    help "This selection will filter the display to only show Business Deal plug-ins."
+
+    find { budget_item_department has 0x9CF71EA3 }
+
+    plop_cost := 0
+    budget_item_department = [0x9CF71EA3, 0x9CF71EA3]
+    budget_item_line = [0x37D17BC0, 0x37D17BC0]
+    budget_item_purpose = [0x4A5A495E, 0x87BD3990]
+}
+
+category specialization_gambling_casino in specialization_gambling {
+    id   = 0x6ea8495c
+    name = "Casino"
+    help "This selection will filter the display to only show Casino plug-ins.  To create a Casino plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1940 }
+
+    let Jobs1 = int(1 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 5.0 + int(sqrt(volume) / 96.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -8.0 - int(sqrt(volume) / 96.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.1
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 10000 + 500 * int(volume / 5000.0)
+    wealth = 0x3
+    pollution_at_center = [int(1 + volume / 100000.0), int(1 + volume / 100000.0), int(4 + volume / 10000.0), 0]
+    flammability = 42
+    query_exemplar_guid := 0xAA8B999E  # Query Examplar
+    default sfx_activate_sound = 0xCA55AA1C
+    pollution_radii = [4, 5, 2, 0]
+    item_order := 0x32
+    default occupant_groups = [0x150B, 0x1900, 0x1903, 0x1906, 0x1940]
+    default sfx_query_sound = 0xAA4C6598
+    default goofy_stat_response_curve = [-100, 0, 100, 23]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    default sfx_ambience_good_sound = 0xCA55AA0C
+    mayor_rating_effect := [-7, 440]
+    crime_effect_ca5b9306 = [int(2 + int(volume / 6000.0)), 128]
+    budget_custom_department_budget_group = [0x9CF71EA3, 0xA5A72D1, 0x9CF71EA3, 0xA5A72D1]
+    budget_custom_department_name_key = [0x9CF71EA3, 0x26350A44, 0x30F0A4F, 0x9CF71EA3, 0x26350A44, 0x30F0A4F]
+    budget_custom_line_item_cost_algorithm = [0x37D17BC0, 0x0, 0x37D17BC1, 0x3]
+    budget_custom_line_item_variable_expense_income_tourism = [0x6EB01C58, 0x2, 0x3E8, 0x3E8]
+    budget_item_cost = [
+        3800 + 1000 * int(lot_size_x * lot_size_y + volume / 1000000.0), 2800 + 1000 * int(lot_size_x * lot_size_y +
+        volume / 1000000.0)
+    ]
+    building_submenus := 0x7C5D244F  # OccupantGroups for SubMenu
+}
+
+category business_deals in reward_menu {
+    id   = 0x2d8fbc80
+    name = "Business Deals"
+    help "This selection will filter the display to only show Business Deal plug-ins."
+
+    find { budget_item_department has 0x2A5A723F }
+
+    plop_cost := 0
+    budget_item_department = 0x2A5A723F
+    budget_item_line = 0x0
+    budget_item_purpose = 0x4A5A495E
+}
+
+category business_deals_casino in business_deals {
+    id   = 0x2d8fbc81
+    name = "Casino"
+    help "This selection will filter the display to only show Casino plug-ins.  To create a Casino plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1940 }
+
+    let Jobs1 = int(1 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 5.0 + int(sqrt(volume) / 96.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -8.0 - int(sqrt(volume) / 96.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.1
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 10000 + 500 * int(volume / 5000.0)
+    wealth = 0x3
+    pollution_at_center = [int(1 + volume / 100000.0), int(1 + volume / 100000.0), int(4 + volume / 10000.0), 0]
+    flammability = 42
+    query_exemplar_guid := 0xAA8B999E  # Query Examplar
+    default sfx_activate_sound = 0xCA55AA1C
+    pollution_radii = [4, 5, 2, 0]
+    item_order := 0x32
+    default occupant_groups = [0x150B, 0x1900, 0x1903, 0x1940]
+    default sfx_query_sound = 0xAA4C6598
+    default goofy_stat_response_curve = [-100, 0, 100, 23]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    default sfx_ambience_good_sound = 0xCA55AA0C
+    mayor_rating_effect := [-7, 440]
+    crime_effect_ca5b9306 = [int(2 + int(volume / 6000.0)), 128]
+    budget_item_cost = 120 + 10 * int(volume / 10000.0)
+}
+
+category toxic_waste_dump in business_deals {
+    id   = 0x2d8fbc83
+    name = "Toxic Waste Dump"
+    help "This selection will filter the display to only show Toxic Waste Dump plug-ins.  To create a Toxic Waste Dump plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1405 }
+
+    let Jobs1 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = -8.0 - int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -16.0 - int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 28.0
+    let WaterConsumedFactor = 1.5
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 5.0
+
+    bulldoze_cost = 12000 + 500 * lot_size_x * lot_size_y
+    wealth = 0x0
+    pollution_at_center = [
+        int(3 + 2 * lot_size_x * lot_size_y + volume / 1000.0), int(6 + 4 * lot_size_x * lot_size_y + volume /
+        1000.0), int(1 + 2 * lot_size_x * lot_size_y + volume / 2000.0), int(1 + lot_size_x + lot_size_y + volume /
+        4000.0)
+    ]
+    flammability = 77
+    query_exemplar_guid := 0x8A8B98A7  # Query Examplar
+    default sfx_activate_sound = 0x6A55B16E
+    pollution_radii = [8, 10, 0, 5]
+    item_order := 0xA
+    default occupant_groups = [0x150B, 0x1405, 0x1928]
+    default sfx_query_sound = 0xAA4C49ED
+    default goofy_stat_response_curve = [-100, 40, 100, 0]
+    default sfx_default_plop_sound = 0x6A5EC589  # SFX:Plop Sound
+    default sfx_ambience_good_sound = 0x6A55B155
+    mayor_rating_effect := [-10, 440]
+    budget_item_cost = 240 + 10 * lot_size_x * lot_size_y
+}
+
+category army_base in business_deals {
+    id   = 0x2d8fbc84
+    name = "Army Base"
+    help "This selection will filter the display to only show Army Base plug-ins.  To create a Army Base plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1914 }
+
+    let CapRelief = 10000 * int(3 + lot_size_x * lot_size_y / 20.0)
+    let Jobs1 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = 2.0 + int((lot_size_x + lot_size_y) / 4.0)
+    let LandmarkEffectRadius = 4.0
+    let ParkEffectFactor = -12.0 - int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.15
+    let WaterConsumedConstant = 20.0
+    let PowerConsumedFactor = 0.5
+    let PowerConsumedConstant = 25.0
+
+    bulldoze_cost = 3000 + 500 * int(lot_size_x * lot_size_y / 5.0)
+    wealth = 0x0
+    demand_satisfied = [0x4B00, CapRelief]
+    pollution_at_center = [
+        int(1 + lot_size_x * lot_size_y / 40.0), int(1 + lot_size_x * lot_size_y / 30.0), int(6 + lot_size_x *
+        lot_size_y / 10.0), 1
+    ]
+    flammability = 45
+    query_exemplar_guid := 0x4A8B9936  # Query Examplar
+    pollution_radii = [4, 5, 0, 2]
+    item_order := 0x1E
+    default occupant_groups = [0x150B, 0x1914]
+    default sfx_query_sound = 0x8A4C6575
+    default goofy_stat_response_curve = [-100, 0, 100, 26435]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    mayor_rating_effect := [-7, 440]
+    crime_effect_ca5b9306 = [int(6 + lot_size_x * lot_size_y / 6.0), 64]
+    budget_item_cost = 60 + 10 * int(lot_size_x * lot_size_y / 5.0)
+}
+
+category missile_range in business_deals {
+    id   = 0x2d8fbc85
+    name = "Missile Range"
+    help "This selection will filter the display to only show Missile Range plug-ins.  To create a Missile Range plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1915 }
+
+    let Jobs1 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = -6.0 - int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -16.0 - int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 28.0
+    let WaterConsumedFactor = 0.0
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 14500 + 500 * lot_size_x * lot_size_y
+    wealth = 0x2
+    pollution_at_center = [
+        int(1 + lot_size_x * lot_size_y / 2.0 + volume / 6000.0), int(1 + lot_size_x * lot_size_y / 2.0 + volume /
+        4000.0), int(12 + 2 * lot_size_x * lot_size_y + volume / 1000.0), 0
+    ]
+    flammability = 40
+    query_exemplar_guid := 0x6A8B9ACC  # Query Examplar
+    pollution_radii = [6, 7, 0, 0]
+    item_order := 0x14
+    default occupant_groups = [0x150B, 0x1915, 0x1928]
+    default sfx_query_sound = 0xAA4C4892
+    default goofy_stat_response_curve = [-100, 12, 100, 0]
+    mayor_rating_effect := [-5, 440]
+    budget_item_cost = 290 + 10 * lot_size_x * lot_size_y
+}
+
+category ufo_base in business_deals {
+    id   = 0x2d8fbc86
+    name = "UFO Base"
+    help "This selection will filter the display to only show UFO Base plug-ins.  To create a UFO Base plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1939 }
+
+    let CapRelief = 10000 * int(3 + lot_size_x * lot_size_y / 20.0)
+    let Jobs1 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = -9.0 - int((lot_size_x + lot_size_y) / 4.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -11.0 - int((lot_size_x + lot_size_y) / 4.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 10.0
+    let PowerConsumedFactor = 0.1
+    let PowerConsumedConstant = 20.0
+
+    bulldoze_cost = 9000 + 1000 * int(lot_size_x * lot_size_y / 5.0)
+    wealth = 0x2
+    demand_satisfied = [0x4B00, CapRelief]
+    pollution_at_center = [
+        int(3 + lot_size_x * lot_size_y / 20.0), int(3 + lot_size_x * lot_size_y / 12.0), int(1 + lot_size_x *
+        lot_size_y / 20.0), int(1 + lot_size_x + lot_size_y / 80.0)
+    ]
+    flammability = 40
+    query_exemplar_guid := 0xCC097FC0  # Query Examplar
+    pollution_radii = [3, 4, 0, 7]
+    item_order := 0x1F
+    default occupant_groups = [0x150B, 0x1939]
+    default sfx_query_sound = 0x4C08D8C4
+    default goofy_stat_response_curve = [-100, 1, -50, 2, 0, 3, 20, 5, 45, 10, 100, 31]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    mayor_rating_effect := [-7, 440]
+    crime_effect_ca5b9306 = [int(9 + lot_size_x * lot_size_y / 5.0), 128]
+    budget_item_cost = 30 + 10 * int(lot_size_x * lot_size_y / 5.0)
+}
+
+category park_and_recreation in reward_menu {
+    id   = 0x2d8fbc90
+    name = "Park and Recreation"
+    help "This selection will filter the display to only show Park and Rec plug-ins."
+
+    find { budget_item_department has 0x8A4260A6 }
+
+    budget_item_department = 0x8A4260A6
+    budget_item_line = 0x0
+    budget_item_purpose = 0xAA59670C
+}
+
+category zoo in park_and_recreation {
+    id   = 0x2d8fbc91
+    name = "Zoo"
+    help "This selection will filter the display to only show Zoo plug-ins.  To create a Zoo plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1702 }
+
+    let CapRelief = 10000 * int(3 + lot_size_x * lot_size_y / 5.0)
+    let Jobs1 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = 6.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 4.0
+    let ParkEffectFactor = 1.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.15
+    let WaterConsumedConstant = 30.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 6.0
+
+    bulldoze_cost = 750 + 40 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x2
+    demand_satisfied = [0x1810, CapRelief, 0x1820, CapRelief, 0x1830, CapRelief / 2]
+    pollution_at_center = [
+        int(-lot_size_x * lot_size_y / 2.0), int(lot_size_x * lot_size_y / 8.0), int(4 + lot_size_x * lot_size_y /
+        4.0), 0
+    ]
+    flammability = 36
+    query_exemplar_guid := 0xA8B98FE  # Query Examplar
+    plop_cost = 5000 + 500 * int(lot_size_x * lot_size_y / 1.0)
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x15E
+    default occupant_groups = [0x150B, 0x1006, 0x1702]
+    default sfx_query_sound = 0x4A4C4A2D
+    default goofy_stat_response_curve = [-100, 31, 100, 0]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    mayor_rating_effect = [int(1 + (lot_size_x + lot_size_y) / 4.0), min(440, int(27.5 * (lot_size_x + lot_size_y)))]
+    budget_item_cost = 10 + 10 * int(lot_size_x * lot_size_y / 2.5)
+}
+
+category farmers_market in park_and_recreation {
+    id   = 0x2d8fbc92
+    name = "Farmer's Market"
+    help "This selection will filter the display to only show Farmer's Market plug-ins.  To create a Farmer's Market plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x151C }
+
+    let CapRelief = 10000 * int(6 + lot_size_x * lot_size_y)
+    let Jobs1 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = 7.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 12.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 1.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 1.0
+
+    bulldoze_cost = 80 + 40 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x1
+    demand_satisfied = [0x1810, 0x4E20, 0x1820, CapRelief]
+    pollution_at_center = [
+        int(1 + lot_size_x * lot_size_y / 20.0), int(1 + lot_size_x * lot_size_y / 12.0), int(5 + lot_size_x *
+        lot_size_y / 2.0), 0
+    ]
+    flammability = 37
+    query_exemplar_guid := 0x2A8B97C1  # Query Examplar
+    plop_cost = 1300 + 400 * int(lot_size_x * lot_size_y / 1.0)
+    pollution_radii = [1, 2, 0, 0]
+    item_order := 0x78
+    default occupant_groups = [0x150B, 0x1006, 0x151C]
+    default sfx_query_sound = 0xAA55BBCC
+    default goofy_stat_response_curve = [-100, 1, 100, 2000]
+    budget_item_cost = 10 + 10 * int(lot_size_x * lot_size_y / 5.0)
+}
+
+category cruise_ship_port in park_and_recreation {
+    id   = 0x2d8fbc93
+    name = "Cruise Ship Port"
+    help "This selection will filter the display to only show Cruise Ship Port plug-ins.  To create a Cruise Ship Port plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { query_exemplar_guid has 0xAC096AC7 }
+
+    let Jobs1 = int(2 * (1 + volume / 150.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 150.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 150.0) / 16.0)
+    let LandmarkEffectFactor = 6.0 + int(sqrt(volume) / 16.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0
+    let ParkEffectRadius = 0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 15.0
+    let PowerConsumedFactor = 0.1
+    let PowerConsumedConstant = 2.0
+
+    bulldoze_cost = 1500 + 20 * int(volume / 200.0)
+    wealth = 0x0
+    pollution_at_center = [int(1 + volume / 6000.0), int(13 + volume / 1000.0), int(4 + volume / 1000.0), 0]
+    flammability = 33
+    query_exemplar_guid := 0xAC096AC7  # Query Examplar
+    plop_cost = 4000 + 1000 * int(volume / 400.0)
+    pollution_radii = [2, 4, 1, 0]
+    item_order := 0x17E
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0x6BFCCBC0
+    default goofy_stat_response_curve = [-100, 150, -50, 50, 0, 12, 50, 1, 100, 0]
+    default sfx_default_plop_sound = 0x6A5EC589  # SFX:Plop Sound
+    budget_item_cost = 90 + 10 * int(volume / 1000.0)
+}
+
+category tourist_trap in park_and_recreation {
+    id   = 0x2d8fbc94
+    name = "Tourist Trap"
+    help "This selection will filter the display to only show Tourist Trap plug-ins.  To create a Tourist Trap plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { query_exemplar_guid has 0x6A8B9875 }
+
+    let CapRelief = 10000 * int(4 + lot_size_x * lot_size_y)
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let LandmarkEffectFactor = 9.0 + int(sqrt(volume) / 64.0)
+    let LandmarkEffectRadius = 26.0
+    let ParkEffectFactor = -4.0 - int(sqrt(volume) / 64.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.0
+    let WaterConsumedConstant = 20.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 5500 + 20 * int(volume / 40.0)
+    wealth = 0x1
+    demand_satisfied = [0x1810, CapRelief]
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(2 + volume / 1000.0), 0]
+    flammability = 41
+    query_exemplar_guid := 0x6A8B9875  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [2, 2, 0, 0]
+    item_order := 0x136
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0xA4C49CE
+    default goofy_stat_response_curve = [-100, 5, 100, 200]
+    budget_item_cost = 5 + 5 * int(volume / 5000.0)
+}
+
+category no_monthly_cost in reward_menu {
+    id   = 0x2d8fbcA0
+    name = "No Monthly Cost"
+    help "This selection will filter the display to only show No Monthly Cost plug-ins."
+
+    find {
+        budget_item_department lacks 0x9188F42
+        budget_item_department lacks 0x9188F4C
+        budget_item_cost has 0x0
+    }
+
+    budget_item_cost = 0x0
+}
+
+category worship in no_monthly_cost {
+    id   = 0x2d8fbcA1
+    name = "Worship"
+    help "This selection will filter the display to only show Worship plug-ins.  To create a Worship plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1907 }
+
+    let Jobs1 = int(3 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(8 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(5 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectFactor = 9.0 + int(sqrt(volume) / 16.0)
+    let ParkEffectRadius = 8.0 + int(sqrt(height))
+    let WaterConsumedFactor = 0.03
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.04
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 1000 + 100 * int(0.18 * height * (lot_size_x + lot_size_y))
+    wealth = 0x2
+    demand_satisfied := [0x1820, 0x1388]
+    pollution_at_center = [int(1 + volume / 50000.0), int(1 + volume / 100000.0), int(4 + volume / 3000.0), 0]
+    flammability = 31
+    query_exemplar_guid := 0xCA8B9AA2  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0x46
+    default occupant_groups = [0x150B, 0x1907]
+    default sfx_query_sound = 0xCA8C9FC3
+    default goofy_stat_response_curve = [-100, 0, 100, 70]
+    mayor_rating_effect = [int(sqrt(height)), 110]
+}
+
+category cemetery in no_monthly_cost {
+    id   = 0x2d8fbcA2
+    name = "Cemetery"
+    help "This selection will filter the display to only show Cemetery plug-ins.  To create a Cemetery plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1700 }
+
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let LandmarkEffectFactor = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectFactor = 3.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.0
+    let WaterConsumedConstant = 20.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 200 + 40 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x2
+    pollution_at_center = [int(-lot_size_x * lot_size_y), int(1 + lot_size_x * lot_size_y / 8.0), 1, 0]
+    flammability = 35
+    query_exemplar_guid := 0xCA8B96C2  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [3, 3, 0, 0]
+    item_order := 0x50
+    default occupant_groups = [0x150B, 0x1700]
+    default sfx_query_sound = 0x4A4C65C6
+    default goofy_stat_response_curve = [-100, 12, 100, 0]
+    mayor_rating_effect = [int(sqrt((lot_size_x + lot_size_y) / 2.0)), 220]
+}
+
+category country_club in no_monthly_cost {
+    id   = 0x2d8fbcA3
+    name = "Country Club"
+    help "This selection will filter the display to only show Country Club plug-ins.  To create a Country Club plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1902 }
+
+    let CapRelief = 1000 * int(1 + lot_size_x * lot_size_y / 20.0)
+    let Jobs1 = int(0 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(12 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(4 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectFactor = 3.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.03
+    let WaterConsumedConstant = 30.0
+    let PowerConsumedFactor = 0.01
+    let PowerConsumedConstant = 1.0
+
+    bulldoze_cost = 4500 + 100 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x3
+    demand_satisfied = [0x1830, CapRelief]
+    pollution_at_center = [
+        int(-lot_size_x * lot_size_y / 2.0), int(1 + lot_size_x * lot_size_y / 20.0), int(1 + lot_size_x * lot_size_y
+        / 30.0), 0
+    ]
+    flammability = 36
+    query_exemplar_guid := 0x2A8B99D0  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [4, 4, 0, 0]
+    item_order := 0xA0
+    default occupant_groups = [0x150B, 0x1902]
+    default sfx_query_sound = 0x4A4C65B2
+    default goofy_stat_response_curve = [-100, 50, 100, -10]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    mayor_rating_effect = [int(sqrt((lot_size_x + lot_size_y) / 2.0)), 220]
+}
+
+category state_fair in no_monthly_cost {
+    id   = 0x2d8fbcA4
+    name = "State Fair"
+    help "This selection will filter the display to only show State Fair plug-ins.  To create a State Fair plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1925 }
+
+    let Jobs1 = int(13 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let LandmarkEffectFactor = 5.0 + int((lot_size_x + lot_size_y) / 4.0)
+    let LandmarkEffectRadius = 4.0
+    let ParkEffectFactor = -3.0 - int((lot_size_x + lot_size_y) / 8.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 15.0
+    let PowerConsumedFactor = 0.0
+    let PowerConsumedConstant = 5.0
+
+    bulldoze_cost = 30 + 10 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x1
+    pollution_at_center = [
+        int(1 + lot_size_x * lot_size_y / 80.0), int(1 + lot_size_x * lot_size_y / 60.0), int(4 + lot_size_x *
+        lot_size_y / 5.0), 0
+    ]
+    flammability = 41
+    query_exemplar_guid := 0xA8B9C6A  # Query Examplar
+    plop_cost = 4500 + 100 * int(lot_size_x * lot_size_y / 1.0)
+    default sfx_activate_sound = 0xEA55B0FF
+    pollution_radii = [2, 3, 0, 0]
+    item_order := 0xB4
+    default occupant_groups = [0x150B, 0x1925]
+    default sfx_query_sound = 0x4A4C4977
+    default goofy_stat_response_curve = [-100, 0, 100, 30]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+    mayor_rating_effect = [int(sqrt((lot_size_x + lot_size_y) / 2.0)), 440]
+    crime_effect_ca5b9306 = [int(4 + lot_size_x * lot_size_y / 6.0), 20]
+}
+
+category resourt_hotel in no_monthly_cost {
+    id   = 0x2d8fbcA5
+    name = "Resourt Hotel"
+    help "This selection will filter the display to only show Resourt Hotel plug-ins.  To create a Resourt Hotel plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1901 }
+
+    let CapRelief = 1000 * int(2 + volume / 10000.0)
+    let Jobs1 = int(13 * (1 + volume / 600.0) / 16.0)
+    let Jobs2 = int(2 * (1 + volume / 600.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 600.0) / 16.0)
+    let LandmarkEffectFactor = 3.0 + int(sqrt(volume) / 64.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0
+    let ParkEffectRadius = 0
+    let WaterConsumedFactor = 0.15
+    let WaterConsumedConstant = 7.0
+    let PowerConsumedFactor = 0.15
+    let PowerConsumedConstant = 2.0
+
+    bulldoze_cost = 6000 + 20 * int(volume / 20.0)
+    wealth = 0x3
+    demand_satisfied = [0x1820, CapRelief, 0x1830, CapRelief]
+    pollution_at_center = [int(1 + volume / 20000.0), int(1 + volume / 15000.0), int(4 + volume / 2000.0), 0]
+    flammability = 39
+    query_exemplar_guid := 0x2A8B9DF2  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x172
+    default occupant_groups = [0x150B, 0x1901]
+    default sfx_query_sound = 0xAA4C4948
+    default goofy_stat_response_curve = [-100, 54, 100, 0]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+}
+
+category radio_station in no_monthly_cost {
+    id   = 0x2d8fbcA6
+    name = "Radio Station"
+    help "This selection will filter the display to only show TV Station plug-ins.  To create a TV Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { query_exemplar_guid has 0xA8B9C43 }
+
+    let CapRelief = 1000 * int(1 + lot_size_x * lot_size_y * 2)
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let LandmarkEffectFactor = 3.0 + int(sqrt(volume) / 64.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0
+    let ParkEffectRadius = 0
+    let WaterConsumedFactor = 0.12
+    let WaterConsumedConstant = 5.0
+    let PowerConsumedFactor = 0.4
+    let PowerConsumedConstant = 9.0
+
+    bulldoze_cost = 3000 + 20 * int(volume / 40.0)
+    wealth = 0x2
+    demand_satisfied = [0x1820, CapRelief, 0x4B00, CapRelief]
+    pollution_at_center = [int(1 + volume / 4000.0), int(1 + volume / 6000.0), int(4 + volume / 2000.0), 0]
+    flammability = 29
+    query_exemplar_guid := 0xA8B9C43  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0xD2
+    default occupant_groups = [0x150B, 0x1910]
+    default sfx_query_sound = 0xAA4C6520
+    default goofy_stat_response_curve = [-100, 48, 100, 0]
+}
+
+category tv_station in no_monthly_cost {
+    id   = 0x2d8fbcA7
+    name = "TV Station"
+    help "This selection will filter the display to only show TV Station plug-ins.  To create a TV Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1910 }
+
+    let CapRelief = 10000 * int(1 + lot_size_x * lot_size_y)
+    let Jobs1 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(13 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(1 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 8.0 + int(sqrt(volume) / 48.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = -3.0 - int(sqrt(volume) / 48.0)
+    let ParkEffectRadius = 12.0
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 20.0
+    let PowerConsumedFactor = 0.8
+    let PowerConsumedConstant = 25.0
+
+    bulldoze_cost = 7500 + 20 * int(volume / 20.0)
+    wealth = 0x2
+    demand_satisfied = [0x1820, 0xBB8, 0x3B20, CapRelief]
+    pollution_at_center = [int(1 + volume / 4000.0), int(1 + volume / 8000.0), int(6 + volume / 2000.0), 0]
+    flammability = 33
+    query_exemplar_guid := 0x8A8B9D12  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x14A
+    default occupant_groups = [0x150B, 0x1910]
+    default sfx_query_sound = 0xAA5B1524
+    default goofy_stat_response_curve = [-100, 0, 100, 10]
+    default sfx_default_plop_sound = 0x6A5EC589  # SFX:Plop Sound
+}
+
+category movie_studio in no_monthly_cost {
+    id   = 0x2d8fbcA8
+    name = "Movie Studio"
+    help "This selection will filter the display to only show TV Station plug-ins.  To create a TV Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { query_exemplar_guid has 0x6A8B9AF3 }
+
+    let Jobs1 = int(2 * (1 + lot_size_x * lot_size_y / 4.0 + volume / 150.0) / 16.0)
+    let Jobs2 = int(13 * (1 + lot_size_x * lot_size_y / 4.0 + volume / 150.0) / 16.0)
+    let Jobs3 = int(1 * (1 + lot_size_x * lot_size_y / 4.0 + volume / 150.0) / 16.0)
+    let LandmarkEffectFactor = 3.0 + int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 4.0
+    let ParkEffectFactor = 0
+    let ParkEffectRadius = 0
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 25.0
+    let PowerConsumedFactor = 0.2
+    let PowerConsumedConstant = 25.0
+
+    bulldoze_cost = 12000 + 200 * int(lot_size_x * lot_size_y / 1.0)
+    wealth = 0x2
+    pollution_at_center = [
+        int(1 + lot_size_x * lot_size_y / 15.0), int(1 + lot_size_x * lot_size_y / 20.0), int(4 + lot_size_x *
+        lot_size_y / 4.0), 0
+    ]
+    flammability = 42
+    query_exemplar_guid := 0x6A8B9AF3  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [4, 5, 0, 0]
+    item_order := 0x19A
+    default occupant_groups = 0x150B
+    default sfx_query_sound = 0x2A55BC25
+    default goofy_stat_response_curve = [-100, 0, 100, 5]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+}
+
+category stock_exchange in no_monthly_cost {
+    id   = 0x2d8fbcA9
+    name = "Stock Exchange"
+    help "This selection will filter the display to only show Stock Exchange plug-ins.  To create a Stock Exchange plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on any landmark lot."
+
+    find { occupant_groups has 0x1913 }
+
+    let CapRelief = 5000 * int(2 + volume / 2000.0)
+    let Jobs1 = int(2 * (1 + volume / 1500.0) / 16.0)
+    let Jobs2 = int(4 * (1 + volume / 1500.0) / 16.0)
+    let Jobs3 = int(10 * (1 + volume / 1500.0) / 16.0)
+    let LandmarkEffectFactor = 8.0 + int(sqrt(volume) / 32.0)
+    let LandmarkEffectRadius = 12.0
+    let ParkEffectFactor = 0
+    let ParkEffectRadius = 0
+    let WaterConsumedFactor = 0.05
+    let WaterConsumedConstant = 0.0
+    let PowerConsumedFactor = 0.05
+    let PowerConsumedConstant = 0.0
+
+    bulldoze_cost = 28000 + 20 * int(volume / 200.0)
+    wealth = 0x3
+    demand_satisfied = [0x3B30, CapRelief]
+    pollution_at_center = [int(1 + volume / 30000.0), int(1 + volume / 40000.0), int(4 + volume / 3000.0), 0]
+    flammability = 37
+    query_exemplar_guid := 0x4A8B9C92  # Query Examplar
+    plop_cost := 0
+    pollution_radii = [3, 4, 0, 0]
+    item_order := 0x1CC
+    default occupant_groups = [0x150B, 0x1913]
+    default sfx_query_sound = 0xEA4C499A
+    default goofy_stat_response_curve = [-100, 0, 100, 1939]
+    default sfx_default_plop_sound = 0xEA5EC59F  # SFX:Plop Sound
+}

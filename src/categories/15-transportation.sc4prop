@@ -1,0 +1,1869 @@
+category transportation in ploppable {
+    id   = 0x0c8fbc5e
+    name = "Transportation"
+    icon = "img_misc.gif"
+    help "This selection will filter the display to only show Transportation plug-ins."
+
+    let Jobs1 = 2 + int(volume / 5000)
+    let Jobs2 = 0 + int(volume / 10000)
+    let Jobs3 = 0 + int(volume / 50000)
+
+    bulldoze_cost = BCost
+    default wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [
+        int(1 + TSCap ^ 1.2 / 10000.0), int(1 + TSCap ^ 1.2 / 20000.0), int(1 + TSCap ^ 1.2 / 5000.0), 0x0
+    ]
+    plop_cost = PCost
+    budget_item_cost = MCost
+}
+
+category bus_stop in transportation {
+    id   = 0x6c8fbcef
+    name = "Bus Stop"
+    help "This selection will filter the display to only show Bus Stop plug-ins.  To create a Bus Stop plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils12x4_BusStation_035a."
+
+    find {
+        occupant_groups has 0x1301
+        occupant_groups lacks 0x1302
+        occupant_groups lacks 0x1303
+        occupant_groups lacks 0x1304
+        occupant_groups lacks 0x1305
+        occupant_groups lacks 0x1306
+        occupant_groups lacks 0x1307
+        occupant_groups lacks 0xB5C00DFA
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((150 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 1000.0) / 5.0)
+
+    flammability := 0x26
+    query_exemplar_guid = QueryForBus
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    item_order = 0
+    default occupant_groups = [0x1003, 0x1301, 0x1A04, 0x1926, 0x130A]
+    default sfx_query_sound = 0xA8B8D3E
+    transit_switch_point = [0x81, 0xF0, 0x0, 0x0, 0x82, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x2, 0x0, 0x82, 0xF0, 0x0, 0x2]
+    transit_switch_entry_cost = 0.0666667
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x1FDDE184  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category subway_station in transportation {
+    id   = 0x0c8fbcf9
+    name = "Subway Station"
+    help "This selection will filter the display to only show Subway plug-ins.  To create a Subway plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils1x1_SubwayStation_0359."
+
+    find {
+        occupant_groups has 0x1302
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+        capacity_satisfied missing
+    }
+
+    let TSCap = 100 * int((2000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((400 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60.0) / 50.0)
+    let BCost = 10 * int((40 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 1000.0) / 5.0)
+
+    flammability := 0x21
+    query_exemplar_guid = QueryForSubway
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    item_order = 5
+    default occupant_groups = [0x1003, 0x1302, 0x1A04, 0x130A]
+    default sfx_query_sound = 0xA55BAEB
+    transit_switch_point = [
+        0x81, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x0, 0x6, 0x82, 0xF0, 0x6, 0x0, 0x82, 0xF0, 0x0, 0x0, 0x82, 0xF0, 0x0, 0x6
+    ]
+    transit_switch_entry_cost = 0.00952381
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x231A97D3  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category passenger_train_station in transportation {
+    id   = 0x0c8fbd07
+    name = "Passenger Train Station"
+    help "This selection will filter the display to only show Passenger Rail Station plug-ins.  To create a Passenger Rail Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils2x2_PassengerRailStation_035b."
+
+    find {
+        occupant_groups has 0x1305
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((150 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    flammability := 0x25
+    query_exemplar_guid = QueryForTrain
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 2.0, 0.0, 0.0]
+    item_order = 0x12
+    default occupant_groups = [0x1003, 0x1300, 0x1A04, 0x1903, 0x1305]
+    default sfx_query_sound = 0x2A55BD56
+    transit_switch_point = [
+        0x81, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x1, 0x0, 0x81, 0xF0, 0x3, 0x0, 0x82, 0xF0, 0x0, 0x3, 0x82, 0xF0, 0x0, 0x0
+    ]
+    transit_switch_entry_cost = 0.00714286
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x35380C75  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category freight_train_station in transportation {
+    id   = 0x6c8fbd13
+    name = "Freight Train Station"
+    help "This selection will filter the display to only show Freight Rail Station plug-ins.  To create a Freight Rail Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x2_FreightRailStation_035c."
+
+    find {
+        occupant_groups has 0x1306
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let Jobs1 = 4 + int((25 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 100.0) / 50.0)
+    let Jobs2 = 1 + int((20 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60.0) / 30.0)
+    let Jobs3 = 0 + int((3 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 500.0) / 80.0)
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((150 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    flammability := 0x19
+    query_exemplar_guid = QueryForTrain
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 2.0, 0.0, 0.0]
+    item_order = 0x112
+    default occupant_groups = [0x1003, 0x1300, 0x1A04, 0x1306]
+    default sfx_query_sound = 0x2A55BD56
+    transit_switch_point = [0x81, 0xF0, 0x4, 0x5, 0x82, 0xF0, 0x5, 0x5]
+    transit_switch_entry_cost = 0.00952381
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x3557F0A1  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category railyard_without_station in transportation {
+    id   = 0x6c8fbd14
+    name = "Railyard without station"
+    help "This selection will filter the display to only show Railyard plug-ins.  To create a Railyard plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x1300
+        occupant_groups lacks 0x1305
+        occupant_groups lacks 0x1306
+        occupant_groups lacks 0x1307
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((150 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    power_consumed := 0x0
+    flammability := 0x19
+    query_exemplar_guid = QueryForTrainEyeCandy
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    pollution_radii := [1.0, 2.0, 0.0, 0.0]
+    item_order = 0x113
+    default occupant_groups = [0x1003, 0x1300]
+    default sfx_query_sound = 0x2A55BD56
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xAA59670C
+    building_submenus := 0x39BA25C7  # OccupantGroups for SubMenu
+}
+
+category elevated_rail_station in transportation {
+    id   = 0x4cb2392f
+    name = "Elevated Rail Station"
+    help "This selection will filter the display to only show Elevated Rail Station plug-ins.  To create a Elevated Rail Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils1x1_LightRailStation_0359."
+
+    find {
+        occupant_groups has 0x1303
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((2000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((50 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 1000.0) / 5.0)
+
+    default sfx_alarm_sound_id = 0xC16DC50
+    flammability := 0x21
+    query_exemplar_guid = QueryForElRail
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    default sfx_alarm_time = [
+        1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 7.30000019, 7.5, 7.69999981, 8.0, 8.19999981, 8.39999962, 8.60000038,
+        8.80000019, 9.0, 9.30000019, 9.5, 9.69999981, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5,
+        15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.29999924, 18.5, 18.70000076, 19.0, 19.20000076, 19.39999962,
+        19.60000038, 19.79999924, 20.0, 20.5, 21.0, 22.0, 23.0, 24.0
+    ]
+    item_order = 2
+    default occupant_groups = [0x1003, 0x1A04, 0x1303, 0x130A]
+    default sfx_query_sound = 0xA55BAEB
+    transit_switch_point = [0x81, 0xA0, 0x7, 0x7, 0x82, 0xA0, 0x7, 0x7, 0x81, 0xF0, 0x0, 0x7, 0x82, 0xF0, 0x7, 0x0]
+    transit_switch_entry_cost = 0.00869565
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category monorail_station in transportation {
+    id   = 0x0cb23934
+    name = "Monorail Station"
+    help "This selection will filter the display to only show Monorail Station plug-ins.  To create a Monorail Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x1_MonoRailStation."
+
+    find {
+        occupant_groups has 0x1307
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((2000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((50 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 1000.0) / 5.0)
+
+    default sfx_alarm_sound_id = 0xC16DC50
+    flammability := 0x21
+    query_exemplar_guid = QueryForElRail
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    default sfx_alarm_time = [
+        1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 7.30000019, 7.5, 7.69999981, 8.0, 8.19999981, 8.39999962, 8.60000038,
+        8.80000019, 9.0, 9.30000019, 9.5, 9.69999981, 10.0, 10.5, 11.0, 11.5, 12.0, 12.5, 13.0, 13.5, 14.0, 14.5,
+        15.0, 15.5, 16.0, 16.5, 17.0, 17.5, 18.0, 18.29999924, 18.5, 18.70000076, 19.0, 19.20000076, 19.39999962,
+        19.60000038, 19.79999924, 20.0, 20.5, 21.0, 22.0, 23.0, 24.0
+    ]
+    item_order = 0x70111116
+    default occupant_groups = [0x1003, 0x1A04, 0x1300, 0x1307]
+    default sfx_query_sound = 0xA55BAEB
+    transit_switch_point = [0x81, 0xA0, 0x8, 0x8, 0x82, 0xA0, 0x8, 0x8, 0x81, 0xF0, 0x0, 0x8, 0x82, 0xF0, 0x8, 0x0]
+    transit_switch_entry_cost = 0.00444444
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category garage in transportation {
+    id   = 0xacbb8bb5
+    name = "Garage"
+    help "This selection will filter the display to only show Garage plug-ins.  To create a Garage plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x3_Parkinglot."
+
+    find {
+        occupant_groups has 0x130A
+        occupant_groups lacks 0x1303
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let BCost = 10 * int((1 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    flammability := 0x26
+    query_exemplar_guid = QueryForGarage
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    item_order = 6
+    default occupant_groups = [0x1003, 0x130A]
+    default sfx_query_sound = 0x6C08D959
+    transit_switch_point = [0x81, 0xF0, 0x1, 0x0, 0x82, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x0, 0x0]
+    transit_switch_entry_cost = 0.06666667
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x217B6C35  # OccupantGroups for SubMenu
+    preset "Standard" type "Transit"
+}
+
+category toll_booth in transportation {
+    id   = 0xacb23926
+    name = "Toll Booth"
+    help "This selection will filter the display to only show Toll Booth plug-ins.  To create a Toll Booth plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Toll Booth lots."
+
+    find {
+        occupant_groups has 0x130B
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 600
+    let PCost = 200
+    let BCost = 10
+    let MCost = 10
+
+    transit_switch_fare = 0.1
+    flammability := 0x26
+    query_exemplar_guid = QueryForTollBoth
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    transit_switch_capacity_effect = true
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    item_order = 7
+    default occupant_groups = [0x1003, 0x1A04, 0x130A, 0x130B]
+    default sfx_query_sound = 0xAC0B3F91
+    transit_switch_point = [
+        0x81, 0x50, 0x0, 0x0, 0x82, 0x50, 0x1, 0x1, 0x81, 0x50, 0x1, 0x1, 0x82, 0x50, 0x0, 0x0, 0x81, 0x50, 0x4, 0x4,
+        0x82, 0x50, 0x4, 0x4, 0x81, 0x50, 0x2, 0x2, 0x82, 0x50, 0x2, 0x2
+    ]
+    transit_switch_entry_cost = 0.02222222
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEA
+    budget_item_line = 0x6
+    budget_item_purpose = 0xC3BF549
+    preset "Standard" type "Transit"
+}
+
+category passenger_ferry_terminal in transportation {
+    id   = 0x6cb2392a
+    name = "Passenger Ferry Terminal"
+    help "This selection will filter the display to only show Passenger Ferry Terminal plug-ins.  To create a Passenger Ferry Terminal plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils1x2_PassengerFerry."
+
+    find {
+        occupant_groups has 0x1309
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1 + 250 * sqrt(lot_size_x * lot_size_y) + volume / 100.0) / 100.0)
+    let PCost = 50 * int((50 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    misc_type1 = TSCap
+    ferry_terminal_type = 0x0
+    flammability := 0x26
+    query_exemplar_guid = QueryForTerminal
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    default building_foundation = 0x194E0000
+    item_order = 0
+    default occupant_groups = [0x1003, 0x1A04, 0x1304, 0x1309, 0x1519]
+    default sfx_query_sound = 0xBFCCB63
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category car_ferry_terminal in transportation {
+    id   = 0xecbb8ab8
+    name = "Car Ferry Terminal"
+    help "This selection will filter the display to only show Car Ferry Terminal plug-ins.  To create a Car Ferry Terminal plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x3_ferry_terminal."
+
+    find {
+        occupant_groups has 0x1308
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1 + 250 * sqrt(lot_size_x * lot_size_y) + volume / 100.0) / 100.0)
+    let PCost = 50 * int((50 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 50.0)
+    let BCost = 10 * int((10 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 60000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    misc_type1 = TSCap
+    ferry_terminal_type = 0x1
+    flammability := 0x26
+    query_exemplar_guid = QueryForTerminal
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    default building_foundation = 0x194D0000
+    item_order = 1
+    default occupant_groups = [0x1003, 0x1A04, 0x1304, 0x1308, 0x1519]
+    default sfx_query_sound = 0xBFCCB63
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category transportation_seaport in transportation {
+    id   = 0xccb2391f
+    name = "Seaport"
+    icon = "img_seaport.gif"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { occupant_groups has 0x1509 }
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    demand_is_variable = true
+    query_exemplar_guid = QueryForSeaport
+    catalog_capacity = FRCap
+    freight_receiving_capacity = FRCap
+    item_order = ItemOrderForSeaport
+    default occupant_groups = [0x1003, 0x1004, 0x1509, 0x1519]
+    default sfx_query_sound = 0xCA5B1461
+    default sfx_default_plop_sound = 0xEA5EC59F
+}
+
+category seaport_size_1 in transportation_seaport {
+    id   = 0xccb23921
+    name = "Seaport - Size 1"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x2F }
+
+    let Jobs1 = 5 * int((15 + 2 * sqrt(lot_size_x * lot_size_y)) / 2.0)
+    let Jobs2 = 5 * int((1 + 0.2 * sqrt(lot_size_x * lot_size_y)) / 2.0)
+    let Jobs3 = 0
+    let FRCap = 20 * int((40 + 1 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((1000 + 10 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((200 + 0.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((80 + 0.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(1 + 0.01 * lot_size_x * lot_size_y), int(1 + 0.02 * lot_size_x * lot_size_y), int(1 + 0.01 * lot_size_x *
+        lot_size_y), 0x0
+    ]
+    power_consumed = int(1 + 0.01 * lot_size_x * lot_size_y)
+    flammability = 0x2F
+    construction_time = 0x50
+    max_fire_stage = 0x3
+    maximum_catalog_capacity = 20 * int((320 + 15 * lot_size_x * lot_size_y) / 20.0)
+    maximum_catalog_cost = 10 * int((620 + 7.5 * lot_size_x * lot_size_y) / 10.0)  # Maximum Monthly Cost
+    maximum_plop_cost = 100 * int((9000 + 150 * lot_size_x * lot_size_y) / 100.0)
+    pollution_radii = [4.0, 5.0, 0.0, 0.0]
+    water_consumed = int(4 + 0.02 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 1]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_2 in transportation_seaport {
+    id   = 0xccb23922
+    name = "Seaport - Size 2"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x30 }
+
+    let Jobs1 = 5 * int((30 + 3 * sqrt(lot_size_x * lot_size_y)) / 3.0)
+    let Jobs2 = 5 * int((2 + 0.3 * sqrt(lot_size_x * lot_size_y)) / 3.0)
+    let Jobs3 = 0
+    let FRCap = 20 * int((60 + 2 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((1500 + 20 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((300 + 1.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((120 + 1.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(1.2 + 0.02 * lot_size_x * lot_size_y), int(1.3 + 0.04 * lot_size_x * lot_size_y), int(1.1 + 0.02 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(2 + 0.02 * lot_size_x * lot_size_y)
+    flammability = 0x30
+    construction_time = 0x50
+    max_fire_stage = 0x3
+    pollution_radii = [4.0, 5.0, 0.0, 0.0]
+    water_consumed = int(6 + 0.04 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 2]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_3 in transportation_seaport {
+    id   = 0xccb23923
+    name = "Seaport - Size 3"
+    help "This selection will filter the display to only show Splug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x31 }
+
+    let Jobs1 = 5 * int((45 + 4 * sqrt(lot_size_x * lot_size_y)) / 4.0)
+    let Jobs2 = 5 * int((3 + 0.4 * sqrt(lot_size_x * lot_size_y)) / 4.0)
+    let Jobs3 = 0
+    let FRCap = 20 * int((80 + 3 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((2000 + 30 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((400 + 1.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((160 + 1.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(1.4 + 0.03 * lot_size_x * lot_size_y), int(1.6 + 0.06 * lot_size_x * lot_size_y), int(1.2 + 0.03 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(3 + 0.03 * lot_size_x * lot_size_y)
+    flammability = 0x31
+    construction_time = 0x50
+    max_fire_stage = 0x3
+    pollution_radii = [4.0, 5.0, 0.0, 0.0]
+    water_consumed = int(8 + 0.06 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 3]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_4 in transportation_seaport {
+    id   = 0xccb23924
+    name = "Seaport - Size 4"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x32 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs3 = 0
+    let FRCap = 20 * int((100 + 4 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((2500 + 40 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((500 + 2.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((200 + 2.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(1.6 + 0.04 * lot_size_x * lot_size_y), int(1.9 + 0.08 * lot_size_x * lot_size_y), int(1.3 + 0.04 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(4 + 0.04 * lot_size_x * lot_size_y)
+    flammability = 0x32
+    construction_time = 0x50
+    max_fire_stage = 0x3
+    pollution_radii = [4.0, 5.0, 0.0, 0.0]
+    water_consumed = int(10 + 0.08 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 4]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_5 in transportation_seaport {
+    id   = 0xccb23925
+    name = "Seaport - Size 5"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x33 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 5
+    let Jobs3 = 0
+    let FRCap = 20 * int((120 + 5 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((3000 + 50 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((600 + 2.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((240 + 2.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(1.8 + 0.05 * lot_size_x * lot_size_y), int(2.2 + 0.1 * lot_size_x * lot_size_y), int(1.4 + 0.05 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(5 + 0.05 * lot_size_x * lot_size_y)
+    flammability = 0x33
+    construction_time = 0x50
+    max_fire_stage = 0x3
+    pollution_radii = [5.0, 6.0, 0.0, 0.0]
+    water_consumed = int(12 + 0.1 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 5]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_6 in transportation_seaport {
+    id   = 0xccb23926
+    name = "Seaport - Size 6"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x34 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 20
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let Jobs3 = 0
+    let FRCap = 20 * int((140 + 6 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((3500 + 60 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((700 + 3.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((280 + 3.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(2.0 + 0.06 * lot_size_x * lot_size_y), int(2.5 + 0.12 * lot_size_x * lot_size_y), int(1.5 + 0.06 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(6 + 0.06 * lot_size_x * lot_size_y)
+    flammability = 0x34
+    construction_time = 0x50
+    max_fire_stage = 0x4
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(14 + 0.12 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 6]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_7 in transportation_seaport {
+    id   = 0xccb23927
+    name = "Seaport - Size 7"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x35 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 30
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 15
+    let Jobs3 = 0
+    let FRCap = 20 * int((160 + 7 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((4000 + 70 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((800 + 3.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((320 + 3.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(2.2 + 0.07 * lot_size_x * lot_size_y), int(2.8 + 0.14 * lot_size_x * lot_size_y), int(1.6 + 0.07 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(7 + 0.07 * lot_size_x * lot_size_y)
+    flammability = 0x35
+    construction_time = 0x50
+    max_fire_stage = 0x4
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(16 + 0.14 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 7]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_8 in transportation_seaport {
+    id   = 0xccb23928
+    name = "Seaport - Size 8"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x36 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 40
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 20
+    let Jobs3 = 0
+    let FRCap = 20 * int((180 + 8 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((4500 + 80 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((900 + 4.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((360 + 4.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(2.4 + 0.08 * lot_size_x * lot_size_y), int(3.1 + 0.16 * lot_size_x * lot_size_y), int(1.7 + 0.08 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(8 + 0.08 * lot_size_x * lot_size_y)
+    flammability = 0x36
+    construction_time = 0x50
+    max_fire_stage = 0x4
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(18 + 0.16 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 8]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_9 in transportation_seaport {
+    id   = 0xccb23929
+    name = "Seaport - Size 9"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x37 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((200 + 9 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((5000 + 90 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1000 + 4.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((400 + 4.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(2.6 + 0.09 * lot_size_x * lot_size_y), int(3.4 + 0.18 * lot_size_x * lot_size_y), int(1.8 + 0.09 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(9 + 0.09 * lot_size_x * lot_size_y)
+    flammability = 0x37
+    construction_time = 0x50
+    max_fire_stage = 0x4
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(20 + 0.18 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 9]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_10 in transportation_seaport {
+    id   = 0xccb2392a
+    name = "Seaport - Size 10"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x38 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((220 + 10 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((5500 + 100 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1100 + 5.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((440 + 5.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(2.8 + 0.1 * lot_size_x * lot_size_y), int(3.7 + 0.2 * lot_size_x * lot_size_y), int(1.9 + 0.1 * lot_size_x
+        * lot_size_y), 0x0
+    ]
+    power_consumed = int(10 + 0.1 * lot_size_x * lot_size_y)
+    flammability = 0x38
+    construction_time = 0x50
+    max_fire_stage = 0x4
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(22 + 0.2 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 10]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_11 in transportation_seaport {
+    id   = 0xccb2392b
+    name = "Seaport - Size 11"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x39 }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((240 + 11 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((6000 + 110 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1200 + 5.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((480 + 5.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(3.0 + 0.11 * lot_size_x * lot_size_y), int(4.0 + 0.22 * lot_size_x * lot_size_y), int(2.0 + 0.11 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(11 + 0.11 * lot_size_x * lot_size_y)
+    flammability = 0x39
+    construction_time = 0x50
+    max_fire_stage = 0x5
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(24 + 0.22 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 11]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_12 in transportation_seaport {
+    id   = 0xccb2392c
+    name = "Seaport - Size 12"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x3A }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((260 + 12 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((6500 + 120 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1300 + 6.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((520 + 6.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(3.2 + 0.12 * lot_size_x * lot_size_y), int(4.3 + 0.24 * lot_size_x * lot_size_y), int(2.1 + 0.12 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(12 + 0.12 * lot_size_x * lot_size_y)
+    flammability = 0x3A
+    construction_time = 0x50
+    max_fire_stage = 0x5
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(26 + 0.24 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 12]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_13 in transportation_seaport {
+    id   = 0xccb2392d
+    name = "Seaport - Size 13"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x3B }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((280 + 13 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((7000 + 130 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1400 + 6.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((540 + 6.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(3.4 + 0.13 * lot_size_x * lot_size_y), int(4.7 + 0.26 * lot_size_x * lot_size_y), int(2.2 + 0.13 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(13 + 0.13 * lot_size_x * lot_size_y)
+    flammability = 0x3B
+    construction_time = 0x50
+    max_fire_stage = 0x5
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(28 + 0.26 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 13]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_14 in transportation_seaport {
+    id   = 0xccb2392e
+    name = "Seaport - Size 14"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x3C }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((300 + 14 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((8000 + 140 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1500 + 7.0 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((580 + 7.0 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(3.6 + 0.14 * lot_size_x * lot_size_y), int(5.0 + 0.28 * lot_size_x * lot_size_y), int(2.3 + 0.14 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(14 + 0.14 * lot_size_x * lot_size_y)
+    flammability = 0x3C
+    construction_time = 0x50
+    max_fire_stage = 0x5
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(30 + 0.28 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 14]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category seaport_size_15 in transportation_seaport {
+    id   = 0xccb2392f
+    name = "Seaport - Size 15"
+    help "This selection will filter the display to only show Seaport plug-ins.  To create a Seaport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Seaport lots."
+
+    find { flammability has 0x3D }
+
+    let Jobs1 = 5 * int((60 + 5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 50
+    let Jobs2 = 5 * int((5 + 0.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 25
+    let Jobs3 = 0
+    let FRCap = 20 * int((320 + 15 * lot_size_x * lot_size_y) / 20.0)
+    let PCost = 100 * int((9000 + 150 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 10 * int((1500 + 7.5 * lot_size_x * lot_size_y) / 10.0)
+    let MCost = 10 * int((620 + 7.5 * lot_size_x * lot_size_y) / 10.0)
+
+    pollution_at_center = [
+        int(3.8 + 0.15 * lot_size_x * lot_size_y), int(5.3 + 0.3 * lot_size_x * lot_size_y), int(2.4 + 0.15 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = int(15 + 0.15 * lot_size_x * lot_size_y)
+    flammability = 0x3D
+    construction_time = 0x50
+    max_fire_stage = 0x5
+    pollution_radii = [6.0, 7.0, 0.0, 0.0]
+    water_consumed = int(32 + 0.3 * lot_size_x * lot_size_y)
+    goofy_stat_response_curve = [0, 15]
+    building_submenus := 0x7047B22  # OccupantGroups for SubMenu
+}
+
+category waterfront in transportation {
+    id   = 0xccb23a00
+    name = "Waterfront"
+    icon = "img_seaport.gif"
+    help "This selection will filter the display to only show Other Seaport plug-ins."
+
+    find {
+        demand_is_variable missing
+        occupant_groups has 0x1519
+    }
+
+    let ParkAirPollution = 1 * int(lot_size_x * lot_size_y / 4.0)
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirRadius = 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 5 * int((lot_size_x + lot_size_y) / 2.0)
+
+    default wealth = 0x0
+    pollution_radii = [ParkAirRadius, ParkWaterRadius, 0.0, 0.0]
+    item_order = ItemOrderForWF
+    default sfx_query_sound = 0xCA5B1461
+    default sfx_default_plop_sound = 0xEA5EC59F
+    default budget_item_department = 0x4A4155AB
+    default budget_item_line = 0x0
+    default budget_item_purpose = 0xAA59670C
+    building_submenus := 0x84D42CD6  # OccupantGroups for SubMenu
+}
+
+category harbour_building in waterfront {
+    id   = 0xccb23a10
+    name = "Harbour Building"
+    help "This selection will filter the display to only show Seaport building plug-ins."
+
+    find { demand_created exists }
+
+    let Jobs1 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 5000)) / 100.0)
+    let Jobs2 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 10000)) / 150.0)
+    let Jobs3 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 50000)) / 300.0)
+    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let PCost = 50 + 40 * lot_size_x * lot_size_y
+    let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [
+        ParkAirPollution + int(BiasedBC * AirPollutionFactor), ParkWaterPollution + int(BiasedBC *
+        WaterPollutionFactor), int(BiasedBC * GarbagePollutionFactor), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    flammability := 0x14
+    query_exemplar_guid = QueryForHarbour
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    default occupant_groups = [0x1003, 0x1509, 0x1519]
+    water_consumed = ParkWaterConsumed + int(0 + BiasedBC * WaterConsumedFactor)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category waterfront_object in waterfront {
+    id   = 0xccb23a20
+    name = "Waterfront Object"
+    help "This selection will filter the display to only show Seaport object plug-ins."
+
+    find { demand_created missing }
+
+    let BCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let PCost = 40 * lot_size_x * lot_size_y
+    let MCost = 5 + 5 * int(lot_size_x * lot_size_y / 5.0)
+
+    remove demand_created
+    pollution_at_center := [0x0, 0x0, 0x0, 0x0]
+    power_consumed := 0x0
+    flammability := 0x0
+    query_exemplar_guid = QueryForWaterfront
+    max_fire_stage := 0x0
+    default occupant_groups = [0x1006, 0x1519]
+    water_consumed := 0x0
+    building_submenus := 0x84D42CD6  # OccupantGroups for SubMenu
+}
+
+category transportation_airport in transportation {
+    id   = 0x0c8fbd1c
+    name = "Airport"
+    icon = "img_airport.gif"
+    help "This selection will filter the display to only show Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find {
+        demand_is_variable exists
+        occupant_groups has 0x1508
+    }
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    demand_is_variable = true
+    query_exemplar_guid = QueryForAirport
+    catalog_capacity = TSCap
+    freight_receiving_capacity = FRCap
+    item_order = ItemOrderForAirport
+    default sfx_query_sound = 0x6A8B7C86
+    default sfx_default_plop_sound = 0xEA5EC59F
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category landing_strip in transportation_airport {
+    id   = 0x0c8fbd20
+    name = "Landing Strip"
+    help "This selection will filter the display to only show Landing Strip plug-ins."
+
+    find { occupant_groups has 0x1517 }
+
+    max_fire_stage = 0x3
+    default occupant_groups = [0x1508, 0x1517, 0x1903, 0x1003]
+}
+
+category small_landing_strip in landing_strip {
+    id   = 0x48dd2c20
+    name = "Small Landing Strip"
+    help "This selection will filter the display to only show Small Landing Strip plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find {
+        flammability lacks 0x15
+        flammability lacks 0x16
+    }
+
+    let Jobs1 = 5 * int((10 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs2 = 5 * int((10 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs3 = 5 * int((5 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let TSCap = 400 * int((400 + 90 * lot_size_x * lot_size_y) / 400.0)
+    let FRCap = 5 * int((20 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((15000 + 50 * lot_size_x * lot_size_y) / 1000.0)
+    let BCost = 500 * int(1 + 6 * lot_size_x * lot_size_y / 500.0)
+    let MCost = 100 * int(1 + 6 * lot_size_x * lot_size_y / 100.0)
+
+    pollution_at_center = [
+        2 * int((4 + 0.1 * lot_size_x * lot_size_y) / 2.0), int(1 + 0.01 * lot_size_x * lot_size_y), int(1 + 0.01 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed := 0x2
+    flammability = 0x14
+    construction_time = 0x50
+    pollution_radii = [18.0, 2.0, 0.0, 0.0]
+    water_consumed = 3 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 3.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category medium_landing_strip in landing_strip {
+    id   = 0x07d73960
+    name = "Medium Landing Strip"
+    help "This selection will filter the display to only show Medium Landing Strip plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x15 }
+
+    let Jobs1 = 5 * int((10 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 15
+    let Jobs2 = 5 * int((10 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let Jobs3 = 5 * int((5 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 5
+    let TSCap = 500 * int((500 + 160 * lot_size_x * lot_size_y) / 500.0)
+    let FRCap = 5 * int((25 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((15000 + 50 * lot_size_x * lot_size_y) / 1000.0) + 100 * int((1600 + 38 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 500 * int(1 + 6 * lot_size_x * lot_size_y / 500.0) + 400
+    let MCost = 100 * int(1 + 6 * lot_size_x * lot_size_y / 100.0) + 100
+
+    pollution_at_center = [
+        2 * int((4 + 0.1 * lot_size_x * lot_size_y) / 2.0) + 2, int(2 + 0.01 * lot_size_x * lot_size_y), int(2 + 0.01
+        * lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed := 0x4
+    flammability = 0x15
+    construction_time = 0x50
+    pollution_radii = [19.0, 2.0, 0.0, 0.0]
+    water_consumed = 3 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 3.0) + 2
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category large_landing_strip in landing_strip {
+    id   = 0x4609d1e8
+    name = "Large Landing Strip"
+    help "This selection will filter the display to only show Large Landing Strip plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x16 }
+
+    let Jobs1 = 5 * int((10 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 30
+    let Jobs2 = 5 * int((10 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 20
+    let Jobs3 = 5 * int((5 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let TSCap = 600 * int((600 + 280 * lot_size_x * lot_size_y) / 600.0)
+    let FRCap = 5 * int((30 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((15000 + 50 * lot_size_x * lot_size_y) / 1000.0) + 100 * int((1600 + 75 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 500 * int(1 + 6 * lot_size_x * lot_size_y / 500.0) + 800
+    let MCost = 100 * int(1 + 6 * lot_size_x * lot_size_y / 100.0) + 300
+
+    pollution_at_center = [
+        2 * int((4 + 0.1 * lot_size_x * lot_size_y) / 2.0) + 4, int(3 + 0.01 * lot_size_x * lot_size_y), int(3 + 0.01
+        * lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed := 0x6
+    flammability = 0x16
+    construction_time = 0x50
+    pollution_radii = [20.0, 3.0, 0.0, 0.0]
+    water_consumed = 3 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 3.0) + 4
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category municipal_airport in transportation_airport {
+    id   = 0x0c8fbd30
+    name = "Municipal Airport"
+    help "This selection will filter the display to only show Municipal Airport plug-ins."
+
+    find {
+        demand_is_variable exists
+        max_fire_stage has 4
+    }
+
+    max_fire_stage = 0x4
+    default occupant_groups = [0x1508, 0x1903, 0x1003]
+}
+
+category airport_size_1 in municipal_airport {
+    id   = 0x7ff36953
+    name = "Airport - Size 1"
+    help "This selection will filter the display to only show Small Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x14 }
+
+    let Jobs1 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 5000)) / 100.0)
+    let Jobs2 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 10000)) / 150.0)
+    let Jobs3 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 50000)) / 300.0)
+    let TSCap = 200 * int((100 + 20 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = int((100 + 20 * lot_size_x * lot_size_y) / 100.0)
+    let PCost = 100 * int(3 * (100 + 20 * lot_size_x * lot_size_y) / 100.0)
+    let BCost = 20 * int((100 + 44 * lot_size_x * lot_size_y) / 100.0)
+    let MCost = 5 * int(3 * (100 + 20 * lot_size_x * lot_size_y) / 100.0)
+
+    pollution_at_center = [
+        1 + int(12 * lot_size_x * lot_size_y / 200.0), 1 + int(2 * lot_size_x * lot_size_y / 100.0), 3 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 1 + int(4 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x14
+    construction_time = 0x58
+    maximum_catalog_capacity = 200 * int((1500 + 1120 * lot_size_x * lot_size_y) / 100.0)
+    maximum_catalog_cost = 5 * int(45 * (1500 + 125 * lot_size_x * lot_size_y) / 1500.0)  # Maximum Monthly Cost
+    maximum_plop_cost = 100 * int(45 * (1500 + 240 * lot_size_x * lot_size_y) / 1500.0)
+    pollution_radii = [21.0, 0.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 1]
+    water_consumed = 1 + int(4 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_2 in municipal_airport {
+    id   = 0x0c8fbd32
+    name = "Airport - Size 2"
+    help "This selection will filter the display to only show Small Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x15 }
+
+    let Jobs1 = 2 * int((200 + 22 * lot_size_x * lot_size_y + int(volume / 5000)) / 200.0)
+    let Jobs2 = 2 * int((200 + 22 * lot_size_x * lot_size_y + int(volume / 10000)) / 300.0)
+    let Jobs3 = 2 * int((200 + 22 * lot_size_x * lot_size_y + int(volume / 50000)) / 600.0)
+    let TSCap = 200 * int((200 + 30 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 2 * int((200 + 21 * lot_size_x * lot_size_y) / 200.0)
+    let PCost = 100 * int(6 * (200 + 22 * lot_size_x * lot_size_y) / 200.0)
+    let BCost = 40 * int((200 + 45 * lot_size_x * lot_size_y) / 200.0)
+    let MCost = 5 * int(6 * (200 + 21 * lot_size_x * lot_size_y) / 200.0)
+
+    pollution_at_center = [
+        1 + int(15 * lot_size_x * lot_size_y / 200.0), 2 + int(2 * lot_size_x * lot_size_y / 100.0), 4 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 2 + int(5 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x15
+    construction_time = 0x60
+    pollution_radii = [22.0, 1.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 2]
+    water_consumed = 2 + int(5 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_3 in municipal_airport {
+    id   = 0x0c8fbd33
+    name = "Airport - Size 3"
+    help "This selection will filter the display to only show Small Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x16 }
+
+    let Jobs1 = 3 * int((300 + 26 * lot_size_x * lot_size_y + int(volume / 5000)) / 300.0)
+    let Jobs2 = 3 * int((300 + 26 * lot_size_x * lot_size_y + int(volume / 10000)) / 450.0)
+    let Jobs3 = 3 * int((300 + 26 * lot_size_x * lot_size_y + int(volume / 50000)) / 900.0)
+    let TSCap = 200 * int((300 + 50 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 3 * int((300 + 23 * lot_size_x * lot_size_y) / 300.0)
+    let PCost = 100 * int(9 * (300 + 26 * lot_size_x * lot_size_y) / 300.0)
+    let BCost = 60 * int((300 + 47 * lot_size_x * lot_size_y) / 300.0)
+    let MCost = 5 * int(9 * (300 + 23 * lot_size_x * lot_size_y) / 300.0)
+
+    pollution_at_center = [
+        1 + int(18 * lot_size_x * lot_size_y / 200.0), 3 + int(2 * lot_size_x * lot_size_y / 100.0), 5 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 3 + int(6 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x16
+    construction_time = 0x68
+    pollution_radii = [23.0, 2.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 3]
+    water_consumed = 3 + int(6 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_4 in municipal_airport {
+    id   = 0x0c8fbd34
+    name = "Airport - Size 4"
+    help "This selection will filter the display to only show Small Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x17 }
+
+    let Jobs1 = 4 * int((400 + 32 * lot_size_x * lot_size_y + int(volume / 5000)) / 400.0)
+    let Jobs2 = 4 * int((400 + 32 * lot_size_x * lot_size_y + int(volume / 10000)) / 600.0)
+    let Jobs3 = 4 * int((400 + 32 * lot_size_x * lot_size_y + int(volume / 50000)) / 1200.0)
+    let TSCap = 200 * int((400 + 80 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 4 * int((400 + 26 * lot_size_x * lot_size_y) / 400.0)
+    let PCost = 100 * int(12 * (400 + 32 * lot_size_x * lot_size_y) / 400.0)
+    let BCost = 80 * int((400 + 50 * lot_size_x * lot_size_y) / 400.0)
+    let MCost = 5 * int(12 * (400 + 26 * lot_size_x * lot_size_y) / 400.0)
+
+    pollution_at_center = [
+        1 + int(21 * lot_size_x * lot_size_y / 200.0), 4 + int(2 * lot_size_x * lot_size_y / 100.0), 6 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 4 + int(7 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x17
+    construction_time = 0x70
+    pollution_radii = [24.0, 3.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 4]
+    water_consumed = 4 + int(7 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_5 in municipal_airport {
+    id   = 0x0c8fbd35
+    name = "Airport - Size 5"
+    help "This selection will filter the display to only show Medium Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x18 }
+
+    let Jobs1 = 5 * int((500 + 40 * lot_size_x * lot_size_y + int(volume / 5000)) / 500.0)
+    let Jobs2 = 5 * int((500 + 40 * lot_size_x * lot_size_y + int(volume / 10000)) / 750.0)
+    let Jobs3 = 5 * int((500 + 40 * lot_size_x * lot_size_y + int(volume / 50000)) / 1500.0)
+    let TSCap = 200 * int((500 + 120 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 5 * int((500 + 30 * lot_size_x * lot_size_y) / 500.0)
+    let PCost = 100 * int(15 * (500 + 40 * lot_size_x * lot_size_y) / 500.0)
+    let BCost = 100 * int((500 + 54 * lot_size_x * lot_size_y) / 500.0)
+    let MCost = 5 * int(15 * (500 + 30 * lot_size_x * lot_size_y) / 500.0)
+
+    pollution_at_center = [
+        1 + int(24 * lot_size_x * lot_size_y / 200.0), 5 + int(2 * lot_size_x * lot_size_y / 100.0), 7 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 5 + int(8 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x18
+    construction_time = 0x78
+    pollution_radii = [25.0, 4.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 5]
+    water_consumed = 5 + int(8 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_6 in municipal_airport {
+    id   = 0x0c8fbd36
+    name = "Airport - Size 6"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x19 }
+
+    let Jobs1 = 6 * int((600 + 50 * lot_size_x * lot_size_y + int(volume / 5000)) / 600.0)
+    let Jobs2 = 6 * int((600 + 50 * lot_size_x * lot_size_y + int(volume / 10000)) / 900.0)
+    let Jobs3 = 6 * int((600 + 50 * lot_size_x * lot_size_y + int(volume / 50000)) / 1800.0)
+    let TSCap = 200 * int((600 + 170 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 6 * int((600 + 35 * lot_size_x * lot_size_y) / 600.0)
+    let PCost = 100 * int(18 * (600 + 50 * lot_size_x * lot_size_y) / 600.0)
+    let BCost = 120 * int((600 + 59 * lot_size_x * lot_size_y) / 600.0)
+    let MCost = 5 * int(18 * (600 + 35 * lot_size_x * lot_size_y) / 600.0)
+
+    pollution_at_center = [
+        1 + int(27 * lot_size_x * lot_size_y / 200.0), 6 + int(2 * lot_size_x * lot_size_y / 100.0), 8 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 6 + int(9 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x19
+    construction_time = 0x80
+    pollution_radii = [26.0, 5.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 6]
+    water_consumed = 6 + int(9 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_7 in municipal_airport {
+    id   = 0x0c8fbd37
+    name = "Airport - Size 7"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1A }
+
+    let Jobs1 = 7 * int((700 + 62 * lot_size_x * lot_size_y + int(volume / 5000)) / 700.0)
+    let Jobs2 = 7 * int((700 + 62 * lot_size_x * lot_size_y + int(volume / 10000)) / 1050.0)
+    let Jobs3 = 7 * int((700 + 62 * lot_size_x * lot_size_y + int(volume / 50000)) / 2100.0)
+    let TSCap = 200 * int((700 + 230 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 7 * int((700 + 41 * lot_size_x * lot_size_y) / 700.0)
+    let PCost = 100 * int(21 * (700 + 62 * lot_size_x * lot_size_y) / 700.0)
+    let BCost = 140 * int((700 + 65 * lot_size_x * lot_size_y) / 700.0)
+    let MCost = 5 * int(21 * (700 + 41 * lot_size_x * lot_size_y) / 700.0)
+
+    pollution_at_center = [
+        1 + int(30 * lot_size_x * lot_size_y / 200.0), 7 + int(2 * lot_size_x * lot_size_y / 100.0), 9 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 7 + int(10 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1A
+    construction_time = 0x88
+    pollution_radii = [27.0, 6.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 7]
+    water_consumed = 7 + int(10 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_8 in municipal_airport {
+    id   = 0x0c8fbd38
+    name = "Airport - Size 8"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1B }
+
+    let Jobs1 = 8 * int((800 + 76 * lot_size_x * lot_size_y + int(volume / 5000)) / 800.0)
+    let Jobs2 = 8 * int((800 + 76 * lot_size_x * lot_size_y + int(volume / 10000)) / 1200.0)
+    let Jobs3 = 8 * int((800 + 76 * lot_size_x * lot_size_y + int(volume / 50000)) / 2400.0)
+    let TSCap = 200 * int((800 + 300 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 8 * int((800 + 48 * lot_size_x * lot_size_y) / 800.0)
+    let PCost = 100 * int(24 * (800 + 76 * lot_size_x * lot_size_y) / 800.0)
+    let BCost = 160 * int((800 + 72 * lot_size_x * lot_size_y) / 800.0)
+    let MCost = 5 * int(24 * (800 + 48 * lot_size_x * lot_size_y) / 800.0)
+
+    pollution_at_center = [
+        1 + int(33 * lot_size_x * lot_size_y / 200.0), 8 + int(2 * lot_size_x * lot_size_y / 100.0), 10 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 8 + int(11 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1B
+    construction_time = 0x90
+    pollution_radii = [28.0, 7.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 8]
+    water_consumed = 8 + int(11 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_9 in municipal_airport {
+    id   = 0x0c8fbd39
+    name = "Airport - Size 9"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1C }
+
+    let Jobs1 = 9 * int((900 + 92 * lot_size_x * lot_size_y + int(volume / 5000)) / 900.0)
+    let Jobs2 = 9 * int((900 + 92 * lot_size_x * lot_size_y + int(volume / 10000)) / 1350.0)
+    let Jobs3 = 9 * int((900 + 92 * lot_size_x * lot_size_y + int(volume / 50000)) / 2700.0)
+    let TSCap = 200 * int((900 + 380 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 9 * int((900 + 56 * lot_size_x * lot_size_y) / 900.0)
+    let PCost = 100 * int(27 * (900 + 92 * lot_size_x * lot_size_y) / 900.0)
+    let BCost = 180 * int((900 + 80 * lot_size_x * lot_size_y) / 900.0)
+    let MCost = 5 * int(27 * (900 + 56 * lot_size_x * lot_size_y) / 900.0)
+
+    pollution_at_center = [
+        1 + int(36 * lot_size_x * lot_size_y / 200.0), 9 + int(2 * lot_size_x * lot_size_y / 100.0), 11 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 9 + int(12 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1C
+    construction_time = 0x98
+    pollution_radii = [29.0, 8.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 9]
+    water_consumed = 9 + int(12 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_10 in municipal_airport {
+    id   = 0x0c8fbd3A
+    name = "Airport - Size 10"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1D }
+
+    let Jobs1 = 10 * int((1000 + 110 * lot_size_x * lot_size_y + int(volume / 5000)) / 1000.0)
+    let Jobs2 = 10 * int((1000 + 110 * lot_size_x * lot_size_y + int(volume / 10000)) / 1500.0)
+    let Jobs3 = 10 * int((1000 + 110 * lot_size_x * lot_size_y + int(volume / 50000)) / 3000.0)
+    let TSCap = 200 * int((1000 + 470 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 10 * int((1000 + 65 * lot_size_x * lot_size_y) / 1000.0)
+    let PCost = 100 * int(30 * (1000 + 110 * lot_size_x * lot_size_y) / 1000.0)
+    let BCost = 200 * int((1000 + 89 * lot_size_x * lot_size_y) / 1000.0)
+    let MCost = 5 * int(30 * (1000 + 65 * lot_size_x * lot_size_y) / 1000.0)
+
+    pollution_at_center = [
+        1 + int(39 * lot_size_x * lot_size_y / 200.0), 10 + int(2 * lot_size_x * lot_size_y / 100.0), 12 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 10 + int(13 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1D
+    construction_time = 0xA0
+    pollution_radii = [30.0, 9.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 10]
+    water_consumed = 10 + int(13 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_11 in municipal_airport {
+    id   = 0x0c8fbd3B
+    name = "Airport - Size 11"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1E }
+
+    let Jobs1 = 11 * int((1100 + 130 * lot_size_x * lot_size_y + int(volume / 5000)) / 1100.0)
+    let Jobs2 = 11 * int((1100 + 130 * lot_size_x * lot_size_y + int(volume / 10000)) / 1650.0)
+    let Jobs3 = 11 * int((1100 + 130 * lot_size_x * lot_size_y + int(volume / 50000)) / 3300.0)
+    let TSCap = 200 * int((1100 + 570 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 11 * int((1100 + 75 * lot_size_x * lot_size_y) / 1100.0)
+    let PCost = 100 * int(33 * (1100 + 130 * lot_size_x * lot_size_y) / 1100.0)
+    let BCost = 220 * int((1100 + 99 * lot_size_x * lot_size_y) / 1100.0)
+    let MCost = 5 * int(33 * (1100 + 75 * lot_size_x * lot_size_y) / 1100.0)
+
+    pollution_at_center = [
+        1 + int(42 * lot_size_x * lot_size_y / 200.0), 11 + int(2 * lot_size_x * lot_size_y / 100.0), 13 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 11 + int(14 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1E
+    construction_time = 0xA8
+    pollution_radii = [31.0, 10.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 11]
+    water_consumed = 11 + int(14 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_12 in municipal_airport {
+    id   = 0x0c8fbd3C
+    name = "Airport - Size 12"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1F }
+
+    let Jobs1 = 12 * int((1200 + 152 * lot_size_x * lot_size_y + int(volume / 5000)) / 1200.0)
+    let Jobs2 = 12 * int((1200 + 152 * lot_size_x * lot_size_y + int(volume / 10000)) / 1800.0)
+    let Jobs3 = 12 * int((1200 + 152 * lot_size_x * lot_size_y + int(volume / 50000)) / 3600.0)
+    let TSCap = 200 * int((1200 + 680 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 12 * int((1200 + 86 * lot_size_x * lot_size_y) / 1200.0)
+    let PCost = 100 * int(36 * (1200 + 152 * lot_size_x * lot_size_y) / 1200.0)
+    let BCost = 240 * int((1200 + 110 * lot_size_x * lot_size_y) / 1200.0)
+    let MCost = 5 * int(36 * (1200 + 86 * lot_size_x * lot_size_y) / 1200.0)
+
+    pollution_at_center = [
+        1 + int(45 * lot_size_x * lot_size_y / 200.0), 12 + int(2 * lot_size_x * lot_size_y / 100.0), 14 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 12 + int(15 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x1F
+    construction_time = 0xB0
+    pollution_radii = [32.0, 11.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 12]
+    water_consumed = 12 + int(15 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_13 in municipal_airport {
+    id   = 0x0c8fbd3D
+    name = "Airport - Size 13"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x20 }
+
+    let Jobs1 = 13 * int((1300 + 176 * lot_size_x * lot_size_y + int(volume / 5000)) / 1300.0)
+    let Jobs2 = 13 * int((1300 + 176 * lot_size_x * lot_size_y + int(volume / 10000)) / 1950.0)
+    let Jobs3 = 13 * int((1300 + 176 * lot_size_x * lot_size_y + int(volume / 50000)) / 3900.0)
+    let TSCap = 200 * int((1300 + 800 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 13 * int((1300 + 98 * lot_size_x * lot_size_y) / 1300.0)
+    let PCost = 100 * int(39 * (1300 + 176 * lot_size_x * lot_size_y) / 1300.0)
+    let BCost = 260 * int((1300 + 122 * lot_size_x * lot_size_y) / 1300.0)
+    let MCost = 5 * int(39 * (1300 + 98 * lot_size_x * lot_size_y) / 1300.0)
+
+    pollution_at_center = [
+        1 + int(48 * lot_size_x * lot_size_y / 200.0), 13 + int(2 * lot_size_x * lot_size_y / 100.0), 15 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 13 + int(16 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x20
+    construction_time = 0xB8
+    pollution_radii = [33.0, 12.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 13]
+    water_consumed = 13 + int(16 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_14 in municipal_airport {
+    id   = 0x0c8fbd3E
+    name = "Airport - Size 14"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x21 }
+
+    let Jobs1 = 14 * int((1400 + 202 * lot_size_x * lot_size_y + int(volume / 5000)) / 1400.0)
+    let Jobs2 = 14 * int((1400 + 202 * lot_size_x * lot_size_y + int(volume / 10000)) / 2100.0)
+    let Jobs3 = 14 * int((1400 + 202 * lot_size_x * lot_size_y + int(volume / 50000)) / 4200.0)
+    let TSCap = 200 * int((1400 + 930 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 14 * int((1400 + 111 * lot_size_x * lot_size_y) / 1400.0)
+    let PCost = 100 * int(42 * (1400 + 202 * lot_size_x * lot_size_y) / 1400.0)
+    let BCost = 280 * int((1400 + 135 * lot_size_x * lot_size_y) / 1400.0)
+    let MCost = 5 * int(42 * (1400 + 111 * lot_size_x * lot_size_y) / 1400.0)
+
+    pollution_at_center = [
+        1 + int(51 * lot_size_x * lot_size_y / 200.0), 14 + int(2 * lot_size_x * lot_size_y / 100.0), 16 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 14 + int(17 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x21
+    construction_time = 0xC0
+    pollution_radii = [34.0, 13.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 14]
+    water_consumed = 14 + int(17 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_size_15 in municipal_airport {
+    id   = 0x0c8fbd3F
+    name = "Airport - Size 15"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x22 }
+
+    let Jobs1 = 15 * int((1500 + 230 * lot_size_x * lot_size_y + int(volume / 5000)) / 1500.0)
+    let Jobs2 = 15 * int((1500 + 230 * lot_size_x * lot_size_y + int(volume / 10000)) / 2250.0)
+    let Jobs3 = 15 * int((1500 + 230 * lot_size_x * lot_size_y + int(volume / 50000)) / 4500.0)
+    let TSCap = 200 * int((1500 + 1070 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 15 * int((1500 + 125 * lot_size_x * lot_size_y) / 1500.0)
+    let PCost = 100 * int(45 * (1500 + 230 * lot_size_x * lot_size_y) / 1500.0)
+    let BCost = 300 * int((1500 + 149 * lot_size_x * lot_size_y) / 1500.0)
+    let MCost = 5 * int(45 * (1500 + 125 * lot_size_x * lot_size_y) / 1500.0)
+
+    pollution_at_center = [
+        1 + int(54 * lot_size_x * lot_size_y / 200.0), 15 + int(2 * lot_size_x * lot_size_y / 100.0), 17 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 15 + int(18 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x22
+    construction_time = 0xC8
+    pollution_radii = [35.0, 14.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 15]
+    water_consumed = 15 + int(18 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category spaceport_size_30 in municipal_airport {
+    id   = 0x0c9fbd3F
+    name = "Spaceport - Size 30"
+    help "This selection will filter the display to only show Large Municipal Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x31 }
+
+    let Jobs1 = 15 * int((3000 + 890 * lot_size_x * lot_size_y + int(volume / 5000)) / 3000.0)
+    let Jobs2 = 15 * int((3000 + 890 * lot_size_x * lot_size_y + int(volume / 10000)) / 4500.0)
+    let Jobs3 = 15 * int((3000 + 890 * lot_size_x * lot_size_y + int(volume / 50000)) / 9000.0)
+    let TSCap = 200 * int((3000 + 4370 * lot_size_x * lot_size_y) / 100.0)
+    let FRCap = 15 * int((3000 + 455 * lot_size_x * lot_size_y) / 3000.0)
+    let PCost = 100 * int(45 * (3000 + 890 * lot_size_x * lot_size_y) / 3000.0)
+    let BCost = 300 * int((3000 + 479 * lot_size_x * lot_size_y) / 3000.0)
+    let MCost = 5 * int(45 * (3000 + 455 * lot_size_x * lot_size_y) / 3000.0)
+
+    pollution_at_center = [
+        1 + int(99 * lot_size_x * lot_size_y / 200.0), 30 + int(2 * lot_size_x * lot_size_y / 100.0), 32 + int(2 *
+        lot_size_x * lot_size_y / 100.0), 0x0
+    ]
+    power_consumed = 30 + int(33 * lot_size_x * lot_size_y / 200.0)
+    flammability = 0x31
+    construction_time = 0xFF
+    pollution_radii = [50.0, 29.0, 0.0, 0.0]
+    goofy_stat_response_curve = [0, 30]
+    water_consumed = 30 + int(33 * lot_size_x * lot_size_y / 100.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category international_airport in transportation_airport {
+    id   = 0x0c8fbd40
+    name = "International Airport"
+    help "This selection will filter the display to only show Municipal Airport plug-ins."
+
+    find {
+        demand_is_variable exists
+        max_fire_stage has 5
+    }
+
+    max_fire_stage = 0x5
+    default occupant_groups = [0x1508, 0x1903, 0x1003]
+}
+
+category small_international_airport in international_airport {
+    id   = 0x0c8fbd47
+    name = "Small International Airport"
+    help "This selection will filter the display to only show Small International Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1A }
+
+    let Jobs1 = 5 * int((40 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs2 = 5 * int((30 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let Jobs3 = 5 * int((15 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0)
+    let TSCap = 2400 * int((400 + 90 * lot_size_x * lot_size_y) / 400.0)
+    let FRCap = 5 * int((45 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((35000 + 50 * lot_size_x * lot_size_y) / 1000.0)
+    let BCost = 500 * int(1 + 15 * lot_size_x * lot_size_y / 500.0)
+    let MCost = 200 * int(1 + 3.5 * lot_size_x * lot_size_y / 100.0)
+
+    pollution_at_center = [
+        10 * int((4 + 0.1 * lot_size_x * lot_size_y) / 10.0), int(2 + 0.02 * lot_size_x * lot_size_y), int(6 + 0.02 *
+        lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = 5 * int((2 + 0.05 * lot_size_x * lot_size_y) / 5.0)
+    flammability = 0x1A
+    construction_time = 0xA0
+    pollution_radii = [32.0, 5.0, 0.0, 0.0]
+    water_consumed = 5 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 5.0)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category medium_international_airport in international_airport {
+    id   = 0x0c8fbd49
+    name = "Medium International Airport"
+    help "This selection will filter the display to only show Medium International Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1C }
+
+    let Jobs1 = 5 * int((40 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 20
+    let Jobs2 = 5 * int((30 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let Jobs3 = 5 * int((15 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 5
+    let TSCap = 2400 * int((500 + 160 * lot_size_x * lot_size_y) / 500.0)
+    let FRCap = 5 * int((70 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((35000 + 50 * lot_size_x * lot_size_y) / 1000.0) + 200 * int((3200 + 85 * lot_size_x * lot_size_y) / 200.0)
+    let BCost = 500 * int(1 + 15 * lot_size_x * lot_size_y / 500.0) + 500
+    let MCost = 200 * int(1 + 3.5 * lot_size_x * lot_size_y / 100.0) + 400
+
+    pollution_at_center = [
+        10 * int((4 + 0.1 * lot_size_x * lot_size_y) / 10.0) + 4, int(5 + 0.02 * lot_size_x * lot_size_y), int(8 +
+        0.02 * lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = 5 * int((2 + 0.05 * lot_size_x * lot_size_y) / 5.0) + 7
+    flammability = 0x1C
+    construction_time = 0xA0
+    pollution_radii = [33.0, 6.0, 0.0, 0.0]
+    water_consumed = 5 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 5.0) + 6
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category large_international_airport in international_airport {
+    id   = 0x0c8fbd4C
+    name = "Large International Airport"
+    help "This selection will filter the display to only show Medium International Airport plug-ins.  To create an Airport plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on PZ4x16_AirportLandingStrip3."
+
+    find { flammability has 0x1F }
+
+    let Jobs1 = 5 * int((40 + 4 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 40
+    let Jobs2 = 5 * int((30 + 2.5 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 20
+    let Jobs3 = 5 * int((15 + 1 * sqrt(lot_size_x * lot_size_y)) / 5.0) + 10
+    let TSCap = 2400 * int((600 + 280 * lot_size_x * lot_size_y) / 600.0)
+    let FRCap = 5 * int((110 + 0.2 * lot_size_x * lot_size_y) / 5.0)
+    let PCost = 1000 * int((35000 + 50 * lot_size_x * lot_size_y) / 1000.0) + 300 * int((3200 + 149 * lot_size_x * lot_size_y) / 300.0)
+    let BCost = 500 * int(1 + 15 * lot_size_x * lot_size_y / 500.0) + 1000
+    let MCost = 200 * int(1 + 3.5 * lot_size_x * lot_size_y / 100.0) + 900
+
+    pollution_at_center = [
+        10 * int((4 + 0.1 * lot_size_x * lot_size_y) / 10.0) + 8, int(8 + 0.02 * lot_size_x * lot_size_y), int(10 +
+        0.02 * lot_size_x * lot_size_y), 0x0
+    ]
+    power_consumed = 5 * int((2 + 0.05 * lot_size_x * lot_size_y) / 5.0) + 14
+    flammability = 0x1F
+    construction_time = 0xA0
+    pollution_radii = [35.0, 6.0, 0.0, 0.0]
+    water_consumed = 5 * int((2 + 0.0025 * (lot_size_x * lot_size_y) ^ 1.6) / 5.0) + 12
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category air_candy in transportation {
+    id   = 0x0c8fcc00
+    name = "Air-Candy"
+    icon = "img_airport.gif"
+    help "This selection will filter the display to only show Other Airport plug-ins."
+
+    find {
+        demand_is_variable missing
+        occupant_groups has 0x1508
+    }
+
+    let ParkAirPollution = 1 * int(lot_size_x * lot_size_y / 4.0)
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirRadius = 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 5 * int((lot_size_x + lot_size_y) / 2.0)
+
+    default wealth = 0x0
+    query_exemplar_guid = QueryForRunway
+    pollution_radii = [ParkAirRadius, ParkWaterRadius, 0.0, 0.0]
+    item_order = ItemOrderForRunway
+    default occupant_groups = [0x1003, 0x1508]
+    default sfx_query_sound = 0x6A8B7C86
+    default sfx_default_plop_sound = 0xEA5EC59F
+    default budget_item_department = 0x6A4119F0
+    default budget_item_line = 0x0
+    default budget_item_purpose = 0xAA59670C
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_building in air_candy {
+    id   = 0x0c8fcc10
+    name = "Airport Building"
+    help "This selection will filter the display to only show Airport building plug-ins."
+
+    find { demand_created exists }
+
+    let Jobs1 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 5000)) / 100.0)
+    let Jobs2 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 10000)) / 150.0)
+    let Jobs3 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 50000)) / 300.0)
+    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let PCost = 50 + 40 * lot_size_x * lot_size_y
+    let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
+
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [
+        ParkAirPollution + int(BiasedBC * AirPollutionFactor), ParkWaterPollution + int(BiasedBC *
+        WaterPollutionFactor), int(BiasedBC * GarbagePollutionFactor), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    flammability := 0x14
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    water_consumed = ParkWaterConsumed + int(0 + BiasedBC * WaterConsumedFactor)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category airport_object in air_candy {
+    id   = 0x0c8fcc20
+    name = "Airport Object"
+    help "This selection will filter the display to only show Airpot object plug-ins."
+
+    find {
+        occupant_size lacks 0x0  # Occupant Size
+        resource_key_type_0 lacks 0x0  # Resource Key Type 0
+        resource_key_type_1 lacks 0x0  # Resource Key Type 1
+        demand_created missing
+    }
+
+    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let PCost = 50 + 40 * lot_size_x * lot_size_y
+    let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
+
+    remove demand_created
+    pollution_at_center = [
+        ParkAirPollution + int(BiasedBC * AirPollutionFactor), ParkWaterPollution + int(BiasedBC *
+        WaterPollutionFactor), int(BiasedBC * GarbagePollutionFactor), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    flammability := 0xA
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    water_consumed = ParkWaterConsumed + int(0 + BiasedBC * WaterConsumedFactor)
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category runway in air_candy {
+    id   = 0x0c8fcc30
+    name = "Runway"
+    help "This selection will filter the display to only show Runway plug-ins. To create a plug-in of this type drag a model to Runway.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find {
+    }
+
+    remove resource_key_type_1
+
+    let BCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let PCost = 40 * lot_size_x * lot_size_y
+    let MCost = 5 + 5 * int(lot_size_x * lot_size_y / 5.0)
+
+    resource_key_type_0 := [0x0, 0x0, 0x0]
+    remove demand_created
+    pollution_at_center = [ParkAirPollution, ParkWaterPollution, 0x0, 0x0]
+    power_consumed := 0x0
+    flammability := 0x0
+    max_fire_stage := 0x0
+    water_consumed = ParkWaterConsumed
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}
+
+category network_enabling_dummy in transportation {
+    id   = 0x06e8a9ac
+    name = "Network Enabling Dummy"
+    help "This selection is a dummy ID for the Network Enabling Transit Switch Pre-Sets. Do NOT pull and drop any building exemplar here, it is just a dummy placeholder. For Network Enabling lots you will be able set up certain pre-sets for the transit switches and you need to manually set-up Capacity and Transit Switch Entry Cost (TSEC) following the guide."
+
+    find {
+        exemplar_type lacks 0x0  # Exemplar Type
+        exemplar_type lacks 0x2  # Exemplar Type
+    }
+
+    let TSCap = 0
+
+    transit_switch_point = [0x81, 0xF0, 0x0, 0x0, 0x82, 0xF0, 0x0, 0x0]
+    transit_switch_entry_cost = 0.0
+    transit_switch_traffic_capacity = TSCap
+    preset "Standard" type "Transit"
+}

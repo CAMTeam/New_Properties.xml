@@ -1,0 +1,314 @@
+category education in ploppable {
+    id   = 0x2c8fbc37
+    name = "Education"
+    icon = "img_education.gif"
+    help "This selection will filter the display to only show Education plug-ins."
+
+    bulldoze_cost = BCost
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = PCost
+    school_coverage_radius = Radius
+    school_student_capacity = Students
+}
+
+category elementary in education {
+    id   = 0x8c8fbc82
+    name = "Elementary"
+    help "This selection will filter the display to only show Elementary school plug-ins. To create a plug-in of this type drag a model to Elementary.  In the lot editor this plug-in building can be found by choosing and replacing the building on one of the following lots; CV3x3_K-8SmallSchool_0314 and CV4x3_9-12LargeSchool_0317"
+
+    find {
+        occupant_groups has 0x1503
+        occupant_groups has 0x150F
+    }
+
+    let Students = min(2500, max(SCCSElementary, 200 * int(1 + volume / 750.0)))  # at most 2,500 students: a large real elementary school; the average US public school has about 500
+    let CivicJobs = int(ceil(Students / 15.0))  # one job per 15 students (teachers and staff); the former int(ceil(Students/30)/4) gave one per 120, below the Maxis schools (9-12 School: 100 jobs for 750)
+    let Jobs1 = 5 + int(CivicJobs * 3.0 / 4.0)
+    let Jobs2 = 2 + int(CivicJobs * 1.0 / 4.0)
+    let Jobs3 = 0 + int(CivicJobs * 0.0 / 4.0)
+    let SvcResidents = 5 * Students  # students are 20% of the residents
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let SchoolCost = CostPerResident * 5.0 * 6600 * (Students / 6600.0) ^ 0.9  # students = 20% of residents
+    let TCost = 12.5 * int(1 + 0.25 * SchoolCost / 12.5)
+    let MCost = 3.0 * TCost
+    let CCost = TCost + MCost
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let BCost = int(1 + 0.003 * volume ^ 1.1)
+
+    sfx_alarm_sound_id = 0xCA3C8139
+    wealth = 0x2
+    flammability := 0x20
+    query_exemplar_guid = QueryForSchool
+    default sfx_activate_sound = 0x8A8B7DD1
+    catalog_capacity = Students
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    sfx_alarm_time = [9.32999992, 15.25]
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForElementary
+    school_eq_boost = 8.5
+    default occupant_groups = [0x1005, 0x1503, 0x150F, 0x1A03]
+    default sfx_query_sound = 0x4A55BA9D
+    school_effectiveness_vs_average_age = [
+        20.0, 5.0, 30.0, 5.0, 40.0, 1.1, 50.0, 0.0, 60.0, 0.0, 70.0, 0.0, 80.0, 0.0
+    ]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = [0x9188F4C, 0x4A538CC6]
+    budget_item_line = [0x0, 0x1]
+    budget_item_purpose = [0xEA5654B6, 0x4A5654BA]
+    budget_item_cost = [MCost, TCost]
+    building_submenus := 0x9FE5C428  # OccupantGroups for SubMenu
+}
+
+category high_school in education {
+    id   = 0xcc8fbc8c
+    name = "High School"
+    help "This selection will filter the display to only show High School plug-ins. To create a plug-in of this type drag a model to High School.  In the lot editor this plug-in building can be found by choosing and replacing the building on the CV4x3_9-12LargeSchool_0317 lot."
+
+    find {
+        occupant_groups has 0x1503
+        occupant_groups has 0x1510
+    }
+
+    let Students = min(4500, max(SCCSHighSchool, 200 * int(1 + volume / 1500.0)))  # at most 4,500 students, the Maxis Large High School
+    let CivicJobs = int(ceil(Students / 15.0))  # one job per 15 students (teachers and staff); the former int(ceil(Students/30)/4) gave one per 120, below the Maxis schools (9-12 School: 100 jobs for 750)
+    let Jobs1 = 5 + int(CivicJobs * 3.0 / 4.0)
+    let Jobs2 = 2 + int(CivicJobs * 1.0 / 4.0)
+    let Jobs3 = 0 + int(CivicJobs * 0.0 / 4.0)
+    let SvcResidents = 5 * Students  # students are 20% of the residents
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let SchoolCost = CostPerResident * 6.0 * 6600 * (Students / 6600.0) ^ 0.9  # 1.2 x elementary per student
+    let TCost = 12.5 * int(1 + SchoolCost / 7.5 / 12.5)
+    let MCost = 6.5 * TCost
+    let CCost = TCost + MCost
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let BCost = int(1 + 0.005 * volume ^ 1.1)
+
+    sfx_alarm_sound_id = 0xA376642
+    wealth = 0x2
+    flammability := 0x20
+    query_exemplar_guid = QueryForSchool
+    default sfx_activate_sound = 0x8A8B7DD1
+    catalog_capacity = Students
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    sfx_alarm_time = [9.32999992, 15.25]
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForHighSchool
+    school_eq_boost = 8.0
+    default occupant_groups = [0x1005, 0x1503, 0x1510, 0x1A03]
+    default sfx_query_sound = 0x4A55BA9D
+    school_effectiveness_vs_average_age = [
+        20.0, 0.0, 30.0, 2.5, 40.0, 5.0, 50.0, 0.5, 60.0, 0.0, 70.0, 0.0, 80.0, 0.0
+    ]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = [0x9188F4C, 0x4A538CC6]
+    budget_item_line = [0x0, 0x1]
+    budget_item_purpose = [0xEA5654B6, 0x4A5654BA]
+    budget_item_cost = [MCost, TCost]
+    building_submenus := 0xA08063D0  # OccupantGroups for SubMenu
+}
+
+category private_school in education {
+    id   = 0xcc8fba8c
+    name = "Private School"
+    help "This selection will filter the display to only show High School plug-ins. To create a plug-in of this type drag a model to High School.  In the lot editor this plug-in building can be found by choosing and replacing the building on the CV4x3_9-12LargeSchool_0317 lot."
+
+    find {
+        occupant_groups has 0x1503
+        occupant_groups has 0x1514
+    }
+
+    let Students = min(1500, max(SCCSPrivate, 200 * int(1 + volume / 1500.0)))  # at most 1,500 students
+    let CivicJobs = int(ceil(Students / 15.0))  # one job per 15 students (teachers and staff); the former int(ceil(Students/30)/4) gave one per 120, below the Maxis schools (9-12 School: 100 jobs for 750)
+    let Jobs1 = 5 + int(CivicJobs * 3.0 / 4.0)
+    let Jobs2 = 2 + int(CivicJobs * 1.0 / 4.0)
+    let Jobs3 = 0 + int(CivicJobs * 0.0 / 4.0)
+    let SvcResidents = 5 * Students  # students are 20% of the residents
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let SchoolCost = CostPerResident * 9.0 * 6600 * (Students / 6600.0) ^ 0.9  # 1.5 x high school per student
+    let TCost = 12.5 * int(1 + SchoolCost / 7.5 / 12.5)
+    let MCost = 6.5 * TCost
+    let CCost = TCost + MCost
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let BCost = 10 * int(1 + 0.005 * volume ^ 1.1)
+
+    sfx_alarm_sound_id = 0xA376642
+    wealth = 0x2
+    flammability := 0x20
+    query_exemplar_guid := 0x12121205
+    default sfx_activate_sound = 0x8A8B7DD1
+    catalog_capacity = Students
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    sfx_alarm_time = [9.32999992, 15.25]
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForHighSchool
+    school_eq_boost = 9.0
+    default occupant_groups = [0x1503, 0x150B, 0x1514, 0x1902, 0x1938]
+    default sfx_query_sound = 0x4A55BA9D
+    school_effectiveness_vs_average_age = [
+        20.0, 5.0, 30.0, 5.0, 40.0, 5.0, 50.0, 2.5, 60.0, 0.0, 70.0, 0.0, 80.0, 0.0
+    ]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = [0x9188F4C, 0x4A538CC6]
+    budget_item_line = [0x0, 0x1]
+    budget_item_purpose = [0xEA5654B6, 0x4A5654BA]
+    budget_item_cost = [MCost, TCost]
+    building_submenus := 0xA08063D0  # OccupantGroups for SubMenu
+}
+
+category library in education {
+    id   = 0xec8fbc96
+    name = "Library"
+    help "This selection will filter the display to only show Library plug-ins. To create a plug-in of this type drag a model to Library.  In the lot editor this plug-in building can be found by choosing and replacing the building on the CV2x2_SmallLibrary_0319 lot."
+
+    find { occupant_groups has 0x1505 }
+
+    let Students = max(SCCSLibrary, 10000 * int(2 + volume / 750.0))
+    let CivicJobs = int(ceil(Students / 6000.0))
+    let Jobs1 = 5 + int(CivicJobs * 3.0 / 10.0)
+    let Jobs2 = 2 + int(CivicJobs * 7.0 / 10.0)
+    let Jobs3 = 0 + int(CivicJobs * 0.0 / 10.0)
+    let Radius = 16 * int(0.5 + 1.45 * Students ^ 0.3)  # Maxis scale: the Maxis small library (30,000) covers 512 m; 40,000 -> 560 m, 480,000 -> 1,168 m. The former 40*int(1+0.75*Students^0.4) gave 4 times the Maxis radius
+    let MCost = 50 * int(1 + CostPerResident * 0.035 * 480000 * (Students / 480000.0) ^ 0.9 / 50.0)  # 0.035 x CostPerResident per resident served (Maxis Small Library: 30,000 for 250/month)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)
+    let BCost = 10 * int(2 + 0.00004 * volume ^ 1.4)
+
+    wealth = 0x2
+    flammability := 0x23
+    query_exemplar_guid = QueryForLibrary
+    default sfx_activate_sound = 0x2A8B7DB4
+    catalog_capacity = Students
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    item_order = ItemOrderForLibrary
+    school_eq_boost = 0.1
+    default occupant_groups = [0x1005, 0x1505]
+    default sfx_query_sound = 0x6A4C48B7
+    school_effectiveness_vs_average_age = [
+        20.0, 15.0, 30.0, 15.0, 40.0, 15.0, 50.0, 60.0, 60.0, 60.0, 70.0, 30.0, 80.0, 15.0
+    ]
+    school_population_vs_distance := [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = 0x9188F4C
+    budget_item_line = 0x0
+    budget_item_purpose = 0xEA5654B6
+    budget_item_cost = MCost
+    building_submenus := 0xAEDD9FAA  # OccupantGroups for SubMenu
+}
+
+category college in education {
+    id   = 0x0c8fbc9f
+    name = "College"
+    help "This selection will filter the display to only show College plug-ins. To create a plug-in of this type drag a model to College.  In the lot editor this plug-in building can be found by choosing and replacing the building on the CV4x4_CityCollege_031c lot."
+
+    find { occupant_groups has 0x1504 }
+
+    let Students = max(SCCSCollege, 200 * int(40 + volume / 750.0))
+    let CivicJobs = int(ceil(Students / 20.0))  # one job per 20 students (was one per 120)
+    let Jobs1 = 5 + int(CivicJobs * 3.0 / 9.0)
+    let Jobs2 = 2 + int(CivicJobs * 5.0 / 9.0)
+    let Jobs3 = 0 + int(CivicJobs * 1.0 / 9.0)
+    let Radius = 40 * int(120 + 0.75 * Students ^ 0.4)
+    let MCost = 50 * int(1 + 0.007 * Students ^ 0.9)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)
+    let BCost = 2.5 * int(1 + 0.0015 * volume ^ 1.1)
+
+    wealth = 0x2
+    flammability := 0x28
+    query_exemplar_guid = QueryForCollege
+    default sfx_activate_sound = 0x2A8B7DB4
+    catalog_capacity = Students
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    item_order = ItemOrderForCollege
+    school_eq_boost = 8.0
+    default occupant_groups = [0x1005, 0x1504, 0x1A03]
+    default sfx_query_sound = 0x4A55BB8E
+    school_effectiveness_vs_average_age = [
+        20.0, 0.0, 30.0, 0.5, 40.0, 1.5, 50.0, 5.0, 60.0, 2.5, 70.0, 0.5, 80.0, 0.0
+    ]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = 0x9188F4C
+    budget_item_line = 0x0
+    budget_item_purpose = 0xEA5654B6
+    budget_item_cost = MCost
+    building_submenus := 0xAC706063  # OccupantGroups for SubMenu
+}
+
+category museum in education {
+    id   = 0x8cb2360e
+    name = "Museum"
+    help "This selection will filter the display to only show Museum plug-ins. To create a plug-in of this type drag a model to Museum.  In the lot editor this plug-in building can be found by choosing and replacing the building on the CV2x3_ScienceHistoryArtMuseum_031d lot."
+
+    find { occupant_groups has 0x1506 }
+
+    let Students = max(SCCSMuseum, 100 * int(1 + volume ^ 1.5 / 20000.0))
+    let CatalogC = 7.5 * int(sqrt(Students) / 5.0)
+    let CivicJobs = CatalogC
+    let Jobs1 = 5 + int(CivicJobs * 1.0 / 10.0)
+    let Jobs2 = 2 + int(CivicJobs * 3.0 / 9.0)
+    let Jobs3 = 0 + int(CivicJobs * 2.0 / 10.0)
+    let Radius = 50 * int(140 + 0.75 * Students ^ 0.5)
+    let MCost = 50 * int(0.5 + CostPerResident * 1.0 * 26200 * (Students / 26200.0) ^ 0.9 / 50.0)  # by capacity, not volume (Maxis museum: 900 for 450/month)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)
+    let BCost = 10 * int(1 + 0.004 * volume ^ 1.1)
+
+    wealth = 0x2
+    flammability := 0x23
+    query_exemplar_guid = QueryForMuseum
+    default sfx_activate_sound = 0x2A8B7DB4
+    catalog_capacity = CatalogC
+    pollution_radii := [3.0, 4.0, 0.0, 0.0]
+    item_order = ItemOrderForMuseum
+    school_eq_boost = 1.0
+    default occupant_groups = [0x1005, 0x1506]
+    default sfx_query_sound = 0xEA55BBE7
+    school_effectiveness_vs_average_age = [
+        20.0, 1.0, 30.0, 1.0, 40.0, 1.0, 50.0, 1.0, 60.0, 2.0, 70.0, 3.5, 80.0, 3.5
+    ]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = 0x9188F4C
+    budget_item_line = 0x0
+    budget_item_purpose = 0xEA5654B6
+    budget_item_cost = MCost
+    building_submenus := 0xAEDD9FAA  # OccupantGroups for SubMenu
+}
+
+category opera in education {
+    id   = 0x8cb2360f
+    name = "Opera"
+    help "This selection will filter the display to only show Other School plug-ins. To create a plug-in of this type drag a model to Opera.  In the lot editor this plug-in building can be found by choosing and replacing the building on the Rw3x4_OperaHouse_032B."
+
+    find { occupant_groups has 0x151B }
+
+    let Students = max(SCCSOpera, 200 * int(1 + volume / 150))
+    let CivicJobs = int(ceil(Students / 600.0))
+    let Jobs1 = 5 + int(CivicJobs * 1.0 / 8.0)
+    let Jobs2 = 2 + int(CivicJobs * 5.0 / 8.0)
+    let Jobs3 = 0 + int(CivicJobs * 2.0 / 8.0)
+    let Radius = 32.584 * int(135 + 0.75 * Students ^ 0.4)
+    let MCost = 2 * int(13 + 0.035 * volume ^ 0.9)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)
+    let BCost = 1.25 * int(15 + 0.025 * volume ^ 1.1)
+
+    wealth = 0x3
+    flammability := 0x23
+    query_exemplar_guid := 0x12121201
+    default sfx_activate_sound = 0x2A8B7DB4
+    catalog_capacity = Students
+    pollution_radii := [3.0, 4.0, 0.0, 0.0]
+    item_order = ItemOrderForOpera
+    school_eq_boost = 2.4
+    default occupant_groups = [0x1005, 0x151B, 0x1900, 0x1903, 0x1909]
+    default sfx_query_sound = 0xEA55BC61
+    goofy_stat_response_curve = [-100.0, 13.0, 100.0, 0.0]
+    school_effectiveness_vs_average_age = [20.0, 0.0, 40.0, 0.0, 50.0, 0.0, 80.0, 5.0]
+    school_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    budget_item_department = 0x9188F4C
+    budget_item_line = 0x0
+    budget_item_purpose = 0xEA5654B6
+    budget_item_cost = MCost
+}

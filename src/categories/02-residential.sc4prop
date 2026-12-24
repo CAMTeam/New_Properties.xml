@@ -1,0 +1,193 @@
+category residential in r_c_i {
+    id   = 0x0c8fbb86
+    name = "Residential"
+    icon = "img_res.gif"
+    help "This seletion will filter the display to only show Residential plug-ins."
+
+    find { occupant_groups has 0x1000 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let CapacityR2 = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityR3 = round(3 + BiasedVol / (3 * 51.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+
+    query_exemplar_guid = QueryForResidential  # Query Examplar
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    purpose = 0x1
+    default sfx_query_sound_abandoned = 0x4A890F5B
+}
+
+category r_low_wealth in residential {
+    id   = 0x2c8fbb95
+    name = "(R $) Low Wealth"
+    help "This selection will filter the display to only show Residential Low Wealth plug-ins.  To create a Residential Low Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x11010 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    wealth = 0x1
+    occupant_types = 0x1010
+    default occupant_groups = [0x1000, 0x11010, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x2C8FBB95  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category r_low_wealth_w2w in residential {
+    id   = 0xf6a23754
+    name = "(R $) Low Wealth W2W"
+    help "This selection will filter the display to only show Residential Low Wealth W2W plug-ins.  To create a Residential Low Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x11010
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    wealth = 0x1
+    occupant_types = 0x1010
+    default occupant_groups = [0x1000, 0x11010, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00B05]
+    exemplar_category = 0xF6A23754  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category r_medium_wealth in residential {
+    id   = 0x6c8fbba5
+    name = "(R $$) Medium Wealth"
+    help "This selection will filter the display to only show Residential Medium Wealth plug-ins.  To create a Residential Medium Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x11020 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020]
+    default occupant_groups = [0x1000, 0x11020, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x6C8FBBA5  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category r_medium_wealth_w2w in residential {
+    id   = 0xce253a47
+    name = "(R $$) Medium Wealth W2W"
+    help "This selection will filter the display to only show Residential Medium Wealth W2W plug-ins.  To create a Residential Medium Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x11020
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020]
+    default occupant_groups = [0x1000, 0x11020, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00B05]
+    exemplar_category = 0xCE253A47  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category r_high_wealth in residential {
+    id   = 0x0c8fbbae
+    name = "(R $$$) High Wealth"
+    help "This selection will filter the display to only show Residential High Wealth plug-ins.  To create a Residential High Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x11030 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 15.27
+    let AirPollutionFactor = 0.006 * 3.0 / 5.0
+    let WaterPollutionFactor = 0.002 * 3.0 / 5.0
+    let GarbagePollutionFactor = 0.002 * 3.0 / 5.0
+    let PowerConsumedFactor = 0.0304
+    let WaterConsumedFactor = 0.04
+    let WaterConsumedConstant = 4.0
+
+    wealth = 0x3
+    occupant_types = [0x1010, 0x1020, 0x1030]
+    default occupant_groups = [0x1000, 0x11030, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0xC8FBBAE  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2, 0x1030, CapacityR3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category r_high_wealth_w2w in residential {
+    id   = 0x4ec7d949
+    name = "(R $$$) High Wealth W2W"
+    help "This selection will filter the display to only show Residential High Wealth W2W plug-ins.  To create a Residential High Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x11030
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 15.27
+    let AirPollutionFactor = 0.006 * 3.0 / 5.0
+    let WaterPollutionFactor = 0.002 * 3.0 / 5.0
+    let GarbagePollutionFactor = 0.002 * 3.0 / 5.0
+    let PowerConsumedFactor = 0.0304
+    let WaterConsumedFactor = 0.04
+    let WaterConsumedConstant = 4.0
+
+    wealth = 0x3
+    occupant_types = [0x1010, 0x1020, 0x1030]
+    default occupant_groups = [0x1000, 0x11030, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00B05]
+    exemplar_category = 0x4EC7D949  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x1010, BaseCapacity, 0x1020, CapacityR2, 0x1030, CapacityR3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}

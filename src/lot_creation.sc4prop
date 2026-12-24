@@ -1,0 +1,50 @@
+# Lots created by PIM-X: growth stage by density, zones and slopes.
+
+lot_creation {
+    density R wealth 0 = [4.8, 6.8, 11.0, 23.0, 50.7, 94.7, 159, 249, 354, 463, 575, 692, 812, 937]
+        texture = 0x261a0000
+    density R wealth 1 = [2.4, 3.4, 5.5, 11.5, 28.4, 62.8, 112, 176, 250, 327, 407, 489, 574, 662]
+        texture = 0x25f40000
+    density R wealth 2 = [1.2, 1.7, 2.8, 5.8, 16, 42, 79.5, 125, 177, 231, 288, 346, 406, 468]
+        texture = 0x252b3000
+    density CO wealth 1 = [4.8, 7.8, 12.6, 22.8, 54, 108, 170, 237, 311, 393, 490, 604, 741, 908]
+        texture = 0x258f2000
+    density CO wealth 2 = [4, 6.5, 10.5, 19, 46, 90, 142, 198, 259, 328, 408, 503, 618, 757]
+        texture = 0x258e3000
+    density CS wealth 0 = [16, 28, 40.6, 53.4, 67.3, 84.7, 107, 135, 169, 214, 269, 339, 427, 538]
+        texture = 0x26353000
+    density CS wealth 1 = [8, 14, 20.3, 26.7, 33.6, 42.4, 53.4, 67.3, 84.7, 107, 135, 169, 214, 269]
+        texture = 0x262f3000
+    density CS wealth 2 = [4, 7, 10.2, 13.3, 16.8, 21.2, 26.7, 33.6, 42.4, 53.4, 67.3, 84.7, 107, 135]
+        texture = 0x262e3000
+    density IR wealth 0 = [16, 32, 60, 100, 135, 169, 214, 269, 328]
+        texture = 0x25db0000
+    density ID wealth 1 = [5, 8.1, 12.7, 19.2, 28.1, 39.6, 53.9, 70.9, 90]
+        texture = 0x25fb1000
+    density IM wealth 1 = [6.3, 10.2, 15.9, 24, 35.1, 49.5, 67.4, 88.6, 112.5]
+        texture = 0x25fb1100
+    density IHT wealth 2 = [7.5, 12.2, 19.1, 28.9, 42.1, 59.4, 80.9, 106, 135]
+        texture = 0x258d1000
+    density None wealth 0 = [1000000]
+        texture = 0x258d1000
+    zoning R zone 1 height 25 = [1, 2, 3]
+    zoning R zone 2 height 100 = [1, 2, 3, 4, 5, 6]
+    zoning R zone 3 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    zoning CO zone 4 height 25 = [1, 2, 3]
+    zoning CO zone 5 height 100 = [1, 2, 3, 4, 5, 6]
+    zoning CO zone 6 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    zoning CS zone 4 height 25 = [1, 2, 3]
+    zoning CS zone 5 height 100 = [1, 2, 3, 4, 5, 6]
+    zoning CS zone 6 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    zoning IR zone 7 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    zoning ID zone 8 height 10 = [1, 2, 3, 4, 5]
+    zoning ID zone 9 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    zoning IM zone 8 height 10 = [1, 2, 3, 4, 5]
+    zoning IM zone 9 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    zoning IHT zone 8 height 10 = [1, 2, 3, 4, 5]
+    zoning IHT zone 9 height 10000 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+    max_slope_before_foundation = int(90.0 * max(1.0 - pow(max(width, depth) / min(16 * lot_size_x, 16 * lot_size_y), 2), 0))
+
+    max_slope_allowed = min(8 + 8 * min(lot_size_x, lot_size_y), 90)
+}

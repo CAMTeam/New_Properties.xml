@@ -1,0 +1,276 @@
+category water in ploppable {
+    id   = 0x6c8fbc50
+    name = "Water"
+    icon = "img_water.gif"
+    help "This selection will filter the display to only show Water plug-ins."
+
+    find { occupant_groups has 0x1401 }
+
+    let WaterCostFactor = 1.0
+    let WaterCost = WaterCostFactor * 0.2 * CostPerResident * 31000 * (WaterOutput / 31000.0) ^ 0.9  # 0.05 x CostPerResident per resident at 0.25 units per resident (aquifer: 0.026 per unit, Maxis pumps 0.016-0.021)
+    let CivicJobs = int(volume / 1000.0)
+    let Jobs1 = 0 + int(CivicJobs * 1.0 / 8.0)
+    let Jobs2 = 1 + int(CivicJobs * 5.0 / 8.0)
+    let Jobs3 = 0 + int(CivicJobs * 2.0 / 8.0)
+
+    age_to_maintenance_cost_multiplier_response_curve = [
+        0.0, 1.0, 0.5, 1.03, 0.65, 1.1, 0.75, 1.2, 0.9, 1.5, 1.0, 1.75, 1.1, 2.2
+    ]
+    default wealth = 0x2
+    pollution_at_center = [int(WaterOutput / 20000.0), 0x0, 0x0, 0x0]
+    query_exemplar_guid = QueryForPump
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    pollution_radii = [int(sqrt(CivicJobs)), 0.0, 0.0, 0.0]
+    hard_failure_type = 0x0
+    water_produced = WaterOutput
+    age_to_output_level_response_curve = [0.0, 1.0, 0.5, 0.95, 0.65, 0.9, 0.75, 0.8, 0.9, 0.55, 1.0, 0.3, 1.1, 0.0]
+    default occupant_groups = [0x1004, 0x1401]
+    soft_failure_threshold = 1.0
+    hard_failure_threshold = 1.10000002
+    budget_item_department = 0xAA4014B4
+    budget_item_line = 0x0
+    budget_item_purpose = 0xCA58C9D5
+    budget_item_cost = max(25, 25 * int(0.5 + WaterCost / 25.0))
+}
+
+category fresh_water_pump in water {
+    id   = 0x4c8fbcc1
+    name = "Fresh Water Pump"
+    help "This selection will filter the display to only show Fresh Water Pump plug-ins.  To create a Fresh Water Pump plug-in drag a model to this category."
+
+    find {
+        water_source has 0x0
+        occupant_groups lacks 0x1402
+    }
+
+    let WaterCostFactor = 0.8
+    let WaterOutput = 100 * int(1 + 400 * volume / 100.0)
+    let PmpStaff = min(10, max(3, int(WaterOutput / 15000.0)))  # pumping stations: 3 to 10 operators (the water parent CivicJobs stays for the pollution radius)
+    let PmpLow = int(PmpStaff / 4.0)
+    let PmpMid = PmpStaff - 2 * int(PmpStaff / 4.0)
+    let PmpHigh = int(PmpStaff / 4.0)
+
+    demand_created = [
+        0x2010, PmpLow, 0x2020, PmpMid, 0x2030, PmpHigh, 0x1810, PmpLow, 0x1820, PmpMid, 0x1830, PmpHigh
+    ]
+    bulldoze_cost = 10 * int(1 + 0.003 * WaterOutput / 10.0)
+    power_consumed = int(1 + WaterOutput / 6000.0)
+    flammability := 0x2D
+    water_source = 0x0
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0xA55AAEC
+    default building_foundation = 0x0
+    default item_description = "A fresh water pump needs to be placed in a city having a lake or sea"
+    default item_order = 0x1
+    default sfx_query_sound = 0x5F860F00
+    age_degradation_rate = 0.00041667
+    default occupant_groups = [0x1004, 0x1401, 0x90F367A]
+    building_submenus := 0xE75D823A  # OccupantGroups for SubMenu
+}
+
+category aquifer_water_tower in water {
+    id   = 0x4c8fbcc2
+    name = "Aquifer Water Tower"
+    help "This selection will filter the display to only show Aquifer Water Tower plug-ins.  To create a Aquifer Water Tower plug-in drag a model to this category."
+
+    find {
+        water_source has 0x2
+        item_order has 0x2
+        occupant_groups lacks 0x1402
+    }
+
+    let WaterOutput = 100 * int(1 + 1.5 * volume / 100.0)
+
+    bulldoze_cost = 10 * int(1 + 0.003 * WaterOutput / 10)
+    power_consumed = int(1 + WaterOutput / 6000.0)
+    flammability := 0x2D
+    water_source = 0x2
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0xA55AAEC
+    default building_foundation = 0x0
+    default item_order = 0x2
+    default sfx_query_sound = 0xCA62C919
+    age_degradation_rate = 0.00041667
+    default occupant_groups = [0x1004, 0x1401, 0x4D53CEE]
+    building_submenus := 0xE3AF24A0  # OccupantGroups for SubMenu
+}
+
+category aquifer_water_pump in water {
+    id   = 0x4c8fbcc3
+    name = "Aquifer Water Pump"
+    help "This selection will filter the display to only show Water Pump plug-ins.  To create a Water Pump plug-in drag a model to this category."
+
+    find {
+        water_source has 0x2
+        item_order lacks 0x2
+        item_order lacks 0x4
+        occupant_groups lacks 0x1402
+    }
+
+    let WaterOutput = 1000 * int(1 + 30 * volume / 1000.0)
+    let PmpStaff = min(10, max(3, int(WaterOutput / 15000.0)))  # pumping stations: 3 to 10 operators (the water parent CivicJobs stays for the pollution radius)
+    let PmpLow = int(PmpStaff / 4.0)
+    let PmpMid = PmpStaff - 2 * int(PmpStaff / 4.0)
+    let PmpHigh = int(PmpStaff / 4.0)
+
+    demand_created = [
+        0x2010, PmpLow, 0x2020, PmpMid, 0x2030, PmpHigh, 0x1810, PmpLow, 0x1820, PmpMid, 0x1830, PmpHigh
+    ]
+    bulldoze_cost = 10 * int(1 + 0.003 * WaterOutput / 10)
+    default sfx_ambience_decayed_sound = 0x2A55AACA
+    power_consumed = int(1 + WaterOutput / 6000.0)
+    flammability := 0x28
+    water_source = 0x2
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0xA55AAEC
+    default sfx_query_sound = 0xAA5B1452
+    default building_foundation = 0x2A711000
+    default item_order = 0x3
+    default sfx_ambience_good_sound = 0xEA5B166E
+    age_degradation_rate = 0.00055556
+    default occupant_groups = [0x1004, 0x1401, 0x1E50150D]
+    building_submenus := 0xD547C3D3  # OccupantGroups for SubMenu
+}
+
+category large_aquifer_pump in water {
+    id   = 0x4c8fbcc4
+    name = "Large Aquifer Pump"
+    help "This selection will filter the display to only show Large Water Pump plug-ins.  To create a Large Water Pump plug-in drag a model to this category."
+
+    find {
+        water_source has 0x2
+        item_order has 0x4
+        occupant_groups lacks 0x1402
+    }
+
+    let WaterOutput = 1000 * int(1 + 50 * volume / 1000.0)
+    let PmpStaff = min(10, max(3, int(WaterOutput / 15000.0)))  # pumping stations: 3 to 10 operators (the water parent CivicJobs stays for the pollution radius)
+    let PmpLow = int(PmpStaff / 4.0)
+    let PmpMid = PmpStaff - 2 * int(PmpStaff / 4.0)
+    let PmpHigh = int(PmpStaff / 4.0)
+
+    demand_created = [
+        0x2010, PmpLow, 0x2020, PmpMid, 0x2030, PmpHigh, 0x1810, PmpLow, 0x1820, PmpMid, 0x1830, PmpHigh
+    ]
+    bulldoze_cost = 10 * int(1 + 0.003 * WaterOutput / 10)
+    default sfx_ambience_decayed_sound = 0x2A55AACA
+    power_consumed = int(1 + WaterOutput / 6000.0)
+    flammability := 0x28
+    water_source = 0x2
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0xA55AAEC
+    default building_foundation = 0x2A711000
+    default item_order = 0x4
+    default sfx_query_sound = 0xAA5B1452
+    default sfx_ambience_good_sound = 0xEA5B166E
+    age_degradation_rate = 0.00055556
+    default occupant_groups = [0x1004, 0x1401, 0x714F13AC]
+    building_submenus := 0xD547C3D3  # OccupantGroups for SubMenu
+}
+
+category desalination_plant in water {
+    id   = 0x4c8fbcc6
+    name = "Desalination Plant"
+    help "This selection will filter the display to only show Desalination Plant plug-ins.  To create a Desalination Plant plug-in drag a model to this category."
+
+    find {
+        water_source has 0x1
+        occupant_groups lacks 0x1402
+    }
+
+    let WaterCostFactor = 2.5
+    let WaterOutput = 1000 * int(1 + 200 * volume / 1000.0)
+    let CivicJobs = int(volume / 300.0)
+
+    bulldoze_cost = 10 * int(1 + 0.06 * WaterOutput / 10) / 5
+    sfx_ambience_decayed_sound = 0x2A55AACA
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [int(WaterOutput / 20000.0), -10 * (1 + int(sqrt(WaterOutput) / 100.0)), 0x0, 0x0]
+    power_consumed = int(1 + WaterOutput / 400.0)
+    flammability := 0x2D
+    water_source = 0x1
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0x2A55B1B1
+    pollution_radii = [int(sqrt(CivicJobs)), 2 * int(sqrt(WaterOutput) / 20.0), 0.0, 0.0]
+    default building_foundation = 0x2A711000
+    default item_description = "A desalination plant needs to be placed in a city having seawater"
+    default item_order = 0x6
+    default sfx_query_sound = 0x5F860F01
+    pollution_at_outer_edge_of_circle := [0x0, 0xFFFFFFF6, 0x0, 0x0]
+    default sfx_ambience_good_sound = 0x8A55B1A2
+    age_degradation_rate = 0.00055556
+    default occupant_groups = [0x1004, 0x1401, 0xFAD01ECF]
+    building_submenus := 0x2CBE97D3  # OccupantGroups for SubMenu
+}
+
+category treatment_plant in water {
+    id   = 0xac8fbcd7
+    name = "Treatment Plant"
+    help "This selection will filter the display to only show Treatment plug-ins.  To create a Treatment plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Uw3x5_WaterPurificationPlant."
+
+    find { occupant_groups has 0x1402 }
+
+    let WaterOutput = 100 * int(1 + 1.5 * volume / 100.0)
+    let CivicJobs = int(volume / 600.0)  # about 30 jobs for the SC4SIM treatment plant (Maxis 16); Volume/150 gave 114
+
+    bulldoze_cost = 10 * int(1 + 0.06 * WaterOutput / 10)
+    default sfx_ambience_decayed_sound = 0x2A55B192
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [int(WaterOutput / 20000.0), -10 * (15 + int(sqrt(WaterOutput) / 10.0)), 0x0, 0x0]
+    power_consumed = int(1 + WaterOutput / 400.0)
+    flammability := 0x32
+    query_exemplar_guid = QueryForTreatment
+    water_source = 0x2
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0x2A55B1B1
+    pollution_radii = [int(sqrt(CivicJobs)), 2 * int(sqrt(WaterOutput) / 2.0), 0.0, 0.0]
+    water_produced = 0x0
+    default building_foundation = 0x2A711000
+    default item_order = 0x5
+    default occupant_groups = [0x1004, 0x1401, 0x1402, 0x16A71A32]
+    default sfx_query_sound = 0x4A5B146D
+    pollution_at_outer_edge_of_circle = [0x0, -10 * (10 + int(sqrt(WaterOutput) / 10.0)), 0x0, 0x0]
+    water_treatment_monthly_capacity = 0x0
+    water_consumed = 10 * int(1 + WaterOutput / 2000.0)
+    default sfx_ambience_good_sound = 0x8A55B1A2
+    age_degradation_rate = 0.001111
+    building_submenus := 0x231186A6  # OccupantGroups for SubMenu
+}
+
+category sewage_sanitizer in water {
+    id   = 0x64673b59
+    name = "Sewage Sanitizer"
+    help "This selection will filter the display to only show Sanitizer plug-ins.  To create a Sanitizer plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Uw3x5_WaterPurificationPlant."
+
+    find { occupant_groups has 0x1402 }
+
+    let WaterOutput = 100 * int(1 + 1.5 * volume / 100.0)
+    let CivicJobs = int(volume / 600.0)  # about 30 jobs for the SC4SIM treatment plant (Maxis 16); Volume/150 gave 114
+
+    bulldoze_cost = 10 * int(1 + 0.06 * WaterOutput / 10)
+    default sfx_ambience_decayed_sound = 0x2A55B192
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [int(WaterOutput / 20000.0), -10 * (15 + int(sqrt(WaterOutput) / 10.0)), 0x0, 0x0]
+    power_consumed = int(1 + WaterOutput / 400.0)
+    flammability := 0x32
+    query_exemplar_guid = QueryForTreatment
+    water_source = 0x2
+    plop_cost = 50 * int(0.5 + PaybackWater * max(25, WaterCost) / 50.0)
+    default sfx_activate_sound = 0x2A55B1B1
+    pollution_radii = [int(sqrt(CivicJobs)), 2 * int(sqrt(WaterOutput) / 2.0), 0.0, 0.0]
+    default building_foundation = 0x2A711000
+    default item_order = 0x5
+    default occupant_groups = [0x1004, 0x1401, 0x1402, 0x16A71A32, 0x280C60E3]
+    default sfx_query_sound = 0x5F860F07
+    pollution_at_outer_edge_of_circle = [0x0, -10 * (10 + int(sqrt(WaterOutput) / 10.0)), 0x0, 0x0]
+    water_consumed = 10 * int(1 + WaterOutput / 2000.0)
+    default sfx_ambience_good_sound = 0x8A55B1A2
+    age_degradation_rate = 0.001111
+    building_submenus := 0x8E5B2F9C  # OccupantGroups for SubMenu
+}

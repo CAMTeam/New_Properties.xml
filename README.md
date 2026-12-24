@@ -172,9 +172,13 @@ with it reports no differences.
 
 | Path | Content |
 |---|---|
-| `new_properties.xml` | Property definitions, generators and occupant groups (PIM-X, iLive Reader 1.5.4) |
+| `new_properties.xml` | Property definitions, generators and occupant groups (PIM-X, iLive Reader 1.5.4). **Generated from `src/`: do not edit it** |
+| `src/` | The sources of `new_properties.xml`, in the format of [docs/source-format.md](docs/source-format.md) |
 | `tropod_Properties.xml` | Property definitions for iLive Reader 0.9.3 |
 | `docs/balance-model.md` | The civic and utility balance model: formulas, reference values, revision history |
+| `docs/source-format.md` | The format of the sources and the build workflow |
+| `tools/sc4prop.py` | Builds `new_properties.xml` from `src/` |
+| `tools/import_xml.py` | Turns an XML file into sources; compares two XML files by content |
 | `tools/check_pimx.py` | Headless check of the generators with the PIM-X code |
 | `LICENSE` | GNU Lesser General Public License 2.1 |
 
@@ -205,6 +209,8 @@ Details in [docs/balance-model.md](docs/balance-model.md). Earlier versions are 
 
 Issues and pull requests are welcome. For a change to a generator:
 
+- edit the files in `src/`, not `new_properties.xml` ([format](docs/source-format.md)); the workflow builds the XML, or
+  run `python tools/sc4prop.py build`;
 - keep the constants of the balance model in the Ploppable category rather than numbers inside single formulas;
 - run `tools/check_pimx.py` and include its result in the pull request;
 - describe the effect on a few real buildings (before and after) and, if the model changes, update

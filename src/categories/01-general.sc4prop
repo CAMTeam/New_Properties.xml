@@ -1,0 +1,147 @@
+category all {
+    id   = 0xec8fba75
+    name = "All"
+    icon = "img_all.gif"
+    help "This selection will display all of the descriptor plug-ins found in the plug-in manager."
+}
+
+category flora in all {
+    id   = 0x6d155e57
+    name = "Flora"
+    icon = "img_flora.gif"
+    help "This selection will filter the display to only show foundation plug-ins.  To create a foundation, drag a model on to this category."
+
+    find { exemplar_type has 0xF }
+
+    exemplar_type = 0xF
+    default exemplar_id = IID
+    ksc4_flora_parameters_property = [3.0, 2.0, 10.0, 1.0, 32.0, 2.0, 3.0, 0.40000001, 0.1, 1.5, 2.0, 1.0, 2.0, 5.0]
+    ksc4_flora_preferences_property = [
+        1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+        1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+        1.0, 1.0, 1.0, 1.0, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+        1.0, 0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.2,
+        0.40000001, 0.60000002, 0.80000001
+    ]
+    ksc4_flora_cursor_property = 0x66DB0502
+    shadow_texture_id = 0x69D3A23B
+    shadow_strength = 0.40000001
+    pollution_at_center = [-3, 0x0, 0x0, 0x0]
+    flammability = 0xA
+    flora_cluster_type = 0x2A0C8213
+    flora_cluster_max_radius = 18.0
+    flora_cluster_max_height = 10.0
+    max_fire_stage = 0x1
+    pollution_radii = [3.0, 0.0, 0.0, 0.0]
+    flora_wild = true
+    ksc4_flora_family_property = [0xE8F02106, 0x48F02107]
+    special_case_only = false
+}
+
+category foundation in all {
+    id   = 0x6d055e57
+    name = "Foundation"
+    icon = "img_found.gif"
+    help "This selection will filter the display to only show foundation plug-ins.  To create a foundation, drag a model on to this category."
+
+    find { exemplar_type has 0x11 }
+
+    exemplar_type = 0x11
+    default exemplar_id = IID
+}
+
+category building in all {
+    id   = 0x0c8fbb55
+    name = "Building"
+    help "This selection will filter the display to only show building plug-ins."
+
+    find { exemplar_type has 0x2 }
+
+    let CalculatedElevation = max(height, volume / (width * depth))
+    let BiasedVol = volume * min(1, 0.51 + (volume / 26000.0) ^ 2)
+
+    exemplar_type = 0x2
+    default filling_degree = 0.5
+    crane_hints = by height {
+      below 29:  0x0
+      otherwise: 0x3
+    }
+}
+
+category unknown in building {
+    id   = 0xD30E71DF
+    name = "Unknown"
+    icon = "img_unknown.gif"
+
+    find { exemplar_type has 0x3 }
+}
+
+category unused in building {
+    id   = 0xcc8abc2d
+    name = "Unused"
+    icon = "img_unused.gif"
+    help "This selection will filter the display to only show plug-ins that are ploppable in game."
+
+    find { lot_resource_key has 0x0 }
+}
+
+category agricultural_field in building {
+    id   = 0x2caa4e2a
+    name = "Agricultural Field"
+    icon = "img_ind.gif"
+    help "This selection will filter the display to only show Agricultrual plug-ins.  To create an Agricultural plug-in drag a model to this category."
+
+    find {
+        growth_stage exists
+        purpose has 5
+    }
+
+    bulldoze_cost := 0xA
+    growth_stage := 0xFF
+    monopoly_piece = true
+    pollution_at_center := [0xFFFFFFFF, 0x1, 0x0, 0x0]
+    pollution_radii := [2.0, 1.0, 0.0, 0.0]
+    default building_foundation = 0x194B1000
+    wealth := 0x1
+    purpose := 0x5
+    capacity_satisfied := [0x4100, 0x1]
+    remove crane_hints
+    remove max_fire_stage
+}
+
+category r_c_i in building {
+    id   = 0xac8fbb73
+    name = "R-C-I"
+    icon = "img_rci.gif"
+    help "This selection will filter the display to only show Residential, Commercial and Industrial plug-ins."
+
+    find { item_icon missing }
+
+    worth = Worth
+    bulldoze_cost = Worth
+    construction_time = Worth / 10.0
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    building_value = int(BiasedBC * BuildingValueFactor)
+    pollution_at_center = [
+        max(1, int(BiasedBC * AirPollutionFactor)), max(1, int(BiasedBC * WaterPollutionFactor)), max(4, int(BiasedBC
+        * GarbagePollutionFactor)), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    water_consumed = int(WaterConsumedConstant + BiasedBC * WaterConsumedFactor)
+}

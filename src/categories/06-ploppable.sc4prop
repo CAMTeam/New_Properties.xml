@@ -1,0 +1,46 @@
+category ploppable in building {
+    id   = 0xcc8fbc2d
+    name = "Ploppable"
+    icon = "img_plop.gif"
+    help "This selection will filter the display to only show plug-ins that are ploppable in game."
+
+    find {
+        occupant_groups lacks 0x1000
+        occupant_groups lacks 0x1001
+        occupant_groups lacks 0x1002
+    }
+
+    # SC4SIM balance (2026-11, revised): monthly cost of a service per resident it serves, and plop cost as months
+    # of monthly cost. CostPerResident is anchored to the Maxis buildings of SimCity_1.dat, on which the game's tax
+    # income is balanced: with it the K-12 schools cost what the Maxis schools cost per student (K-8 School 500 students
+    # 400/month, Larger Elementary 3,000 students 2,000/month, 9-12 School 750 students 750/month, Large High School
+    # 4,500 students 3,750/month), and every family is scaled from it to the cost per unit of its Maxis buildings.
+    # Capacities stay the SIM ones. PaybackCivic 30 months is close to the 35 months of a real school.
+    let CostPerResident = 0.125
+    let SvcDensity = 5000  # residents per km2 of a typical SC4 district: the coverage radius of schools and hospitals is the circle that holds the residents they serve at this density
+    let PaybackCivic = 30  # plop = 30 months of monthly cost (police, education, health)
+    let PaybackPower = 50  # power plants without their own PaybackFuel (each fuel category sets its own, 20 to 80 months)
+    let PaybackWater = 12  # water works serve very large populations: 12 months keeps the largest plants playable
+    let PaybackGarbage = 25
+
+    pollution_at_center = [
+        int(BiasedBC * AirPollutionFactor), int(BiasedBC * WaterPollutionFactor), int(BiasedBC *
+        GarbagePollutionFactor), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    default plugin_packid = IID
+    default item_name = "examplarName"
+    default item_description = "This building was made by a Typing Monkey"
+    default item_icon = 0x0  # Icon
+    water_consumed = int(0 + BiasedBC * WaterConsumedFactor)
+    default sfx_default_plop_sound = 0x4A5EC571
+    default lot_resource_key = 0x0
+
+    let BaseCapacity = round(3 + volume / (3 * 15))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let AirPollutionFactor = 0.006
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.01
+    let WaterConsumedFactor = 0.04
+}
