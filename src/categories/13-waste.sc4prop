@@ -1,0 +1,246 @@
+category incinerator in ploppable {
+    id   = 0x1f909363
+    name = "Incinerator"
+    help "This selection will filter the display to only show Incinerator plug-ins.  To create a Incinerator plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find {
+        occupant_groups has 0x1402
+        occupant_groups has 0x56B2F397
+        occupant_groups lacks 0x1401
+    }
+
+    let GarbageCost = max(25, 25 * int(0.5 + 0.1 * CostPerResident * 6.25 * PopulationServed / 25.0))  # 0.1 x CostPerResident per resident at 20% reduction (RecycleFactor 1)
+    let PopulationServed = 500 * (4 + int(2 * volume / 500.0))
+    let CivicJobs = int(PopulationServed / 750.0)  # one job per 750 residents served (was 1,500): recycling center 27,500 -> 39 jobs (Maxis 18 for 25,000)
+    let Jobs1 = 3 + int(CivicJobs * 95 / 100.0)
+    let Jobs2 = 0 + int(CivicJobs * 4 / 100.0)
+    let Jobs3 = 0 + int(CivicJobs * 1 / 100.0)
+    let AirPollutionFactor = int(1 + PopulationServed * 6.25 / 8000.0)
+    let WaterPollutionFactor = int(1 + PopulationServed * 6.25 / 6000.0)
+
+    age_to_maintenance_cost_multiplier_response_curve := [
+        0.0, 1.0, 0.5, 1.02999997, 0.64999998, 1.10000002, 0.75, 1.20000005, 0.89999998, 1.5, 1.0, 1.75, 1.10000002,
+        2.20000005
+    ]
+    bulldoze_cost = 50 * int(2 + PopulationServed * 6.25 / 3333.3)
+    sfx_ambience_decayed_sound := 0x8A8CC849
+    default wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [AirPollutionFactor, WaterPollutionFactor, 0, 0]
+    power_consumed = int(1 + PopulationServed * 6.25 / 3000.0)
+    query_exemplar_guid := 0x2A5621EE
+    max_fire_stage := 0x5
+    plop_cost = 500 * int(0.5 + PaybackGarbage * GarbageCost / 500.0)
+    default sfx_activate_sound = 0x8A8CC865
+    catalog_capacity = PopulationServed
+    pollution_radii := [20.0, 19.0, 0.0, 0.0]
+    age_to_output_level_response_curve := [
+        0.0, 1.0, 0.5, 0.94999999, 0.64999998, 0.89999998, 0.75, 0.80000001, 0.89999998, 0.55000001, 1.0, 0.30000001,
+        1.10000002, 0.0
+    ]
+    item_order = ItemOrderForRecycle
+    incinerator_monthly_capacity = PopulationServed
+    health_effect_radius := 12.0
+    health_effect_strength := -75.0
+    default occupant_groups = [0x1004, 0x1402, 0x56B2F397]
+    default sfx_query_sound = 0xEA62C936
+    water_consumed = 50 * int(1 + PopulationServed * 6.25 / 10000.0)
+    default sfx_default_plop_sound = 0x6A5EC589
+    default sfx_ambience_good_sound = 0x2A62D4EF
+    age_degradation_rate := 0.00055556
+    soft_failure_threshold := 1.0
+    hard_failure_threshold := 1.10000002
+    budget_item_department := 0x6A42A8F5
+    budget_item_line := 0xA
+    budget_item_purpose := 0xCA58EDC7
+    budget_item_cost = GarbageCost
+    building_submenus := 0x37FFA051  # OccupantGroups for SubMenu
+}
+
+category recycle in ploppable {
+    id   = 0xecb23761
+    name = "Recycle"
+    icon = "img_recycle.gif"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find {
+        occupant_groups has 0x1402
+        occupant_groups has 0x1404
+        occupant_groups lacks 0x1401
+    }
+
+    let GarbageCost = max(25, 25 * int(0.5 + 0.1 * CostPerResident * RecycleFactor * PopulationServed / 25.0))  # 0.1 x CostPerResident per resident at 20% reduction (RecycleFactor 1)
+    let PopulationServed = 500 * (4 + int(2 * volume / 500.0))
+    let CivicJobs = int(PopulationServed / 750.0)  # one job per 750 residents served (was 1,500): recycling center 27,500 -> 39 jobs (Maxis 18 for 25,000)
+    let Jobs1 = 3 + int(CivicJobs * 95 / 100.0)
+    let Jobs2 = 0 + int(CivicJobs * 4 / 100.0)
+    let Jobs3 = 0 + int(CivicJobs * 1 / 100.0)
+    let AirPollutionFactor = int(1 + PopulationServed * RecycleFactor / 8000.0)
+    let WaterPollutionFactor = int(1 + PopulationServed * RecycleFactor / 6000.0)
+
+    age_to_maintenance_cost_multiplier_response_curve := [
+        0.0, 1.0, 0.5, 1.02999997, 0.64999998, 1.10000002, 0.75, 1.20000005, 0.89999998, 1.5, 1.0, 1.75, 1.10000002,
+        2.20000005
+    ]
+    bulldoze_cost = 50 * int(2 + PopulationServed * RecycleFactor / 3333.3)
+    sfx_ambience_decayed_sound := 0x8A8CC849
+    default wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [AirPollutionFactor, WaterPollutionFactor, 0, 0]
+    power_consumed = int(1 + PopulationServed * RecycleFactor / 3000.0)
+    query_exemplar_guid = QueryForRecycle
+    max_fire_stage := 0x5
+    plop_cost = 500 * int(0.5 + PaybackGarbage * GarbageCost / 500.0)
+    default sfx_activate_sound = 0x8A8CC865
+    catalog_capacity = PopulationServed
+    recycling_center_population_served = PopulationServed
+    pollution_radii := [3.0, 4.0, 0.0, 0.0]
+    age_to_output_level_response_curve := [
+        0.0, 1.0, 0.5, 0.94999999, 0.64999998, 0.89999998, 0.75, 0.80000001, 0.89999998, 0.55000001, 1.0, 0.30000001,
+        1.10000002, 0.0
+    ]
+    item_order = ItemOrderForRecycle
+    default occupant_groups = [0x1004, 0x1402, 0x1404, 0x73788D43]
+    default sfx_query_sound = 0xEA62C936
+    water_consumed = 50 * int(1 + PopulationServed * RecycleFactor / 10000.0)
+    default sfx_default_plop_sound = 0x6A5EC589
+    default sfx_ambience_good_sound = 0x2A62D4EF
+    age_degradation_rate := 0.00055556
+    soft_failure_threshold := 1.0
+    hard_failure_threshold := 1.10000002
+    budget_item_department := 0x6A42A8F5
+    budget_item_line := 0xA
+    budget_item_purpose := 0xCA58EDC7
+    budget_item_cost = GarbageCost
+    building_submenus := 0x93CFB7D6  # OccupantGroups for SubMenu
+}
+
+category n100_percent_reduction in recycle {
+    id   = 0xecb23766
+    name = "100% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x64 }
+
+    let RecycleFactor = 25
+
+    flammability := 0x6E
+    recycling_center_percent_reduction := 0x64
+}
+
+category n90_percent_reduction in recycle {
+    id   = 0xecb23767
+    name = "90% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x5A }
+
+    let RecycleFactor = 20.25
+
+    flammability := 0x69
+    recycling_center_percent_reduction := 0x5A
+}
+
+category n80_percent_reduction in recycle {
+    id   = 0xecb23768
+    name = "80% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x50 }
+
+    let RecycleFactor = 16
+
+    flammability := 0x64
+    recycling_center_percent_reduction := 0x50
+}
+
+category n70_percent_reduction in recycle {
+    id   = 0xecb23769
+    name = "70% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x46 }
+
+    let RecycleFactor = 12.25
+
+    flammability := 0x60
+    recycling_center_percent_reduction := 0x46
+}
+
+category n60_percent_reduction in recycle {
+    id   = 0xecb2376a
+    name = "60% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x3C }
+
+    let RecycleFactor = 9
+
+    flammability := 0x5C
+    recycling_center_percent_reduction := 0x3C
+}
+
+category n50_percent_reduction in recycle {
+    id   = 0xecb2376b
+    name = "50% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x32 }
+
+    let RecycleFactor = 6.25
+
+    flammability := 0x58
+    recycling_center_percent_reduction := 0x32
+}
+
+category n40_percent_reduction in recycle {
+    id   = 0xecb2376c
+    name = "40% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x28 }
+
+    let RecycleFactor = 4
+
+    flammability := 0x54
+    recycling_center_percent_reduction := 0x28
+}
+
+category n30_percent_reduction in recycle {
+    id   = 0xecb2376d
+    name = "30% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x1E }
+
+    let RecycleFactor = 2.25
+
+    flammability := 0x50
+    recycling_center_percent_reduction := 0x1E
+}
+
+category n20_percent_reduction in recycle {
+    id   = 0xecb2376e
+    name = "20% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0x14 }
+
+    let RecycleFactor = 1
+
+    flammability := 0x4D
+    recycling_center_percent_reduction := 0x14
+}
+
+category n10_percent_reduction in recycle {
+    id   = 0xecb2376f
+    name = "10% Reduction"
+    help "This selection will filter the display to only show Recycling plug-ins.  To create a Recycling plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find { recycling_center_percent_reduction has 0xA }
+
+    let RecycleFactor = 0.5
+
+    flammability := 0x4A
+    recycling_center_percent_reduction := 0xA
+}

@@ -1,0 +1,386 @@
+category ploppable_park in ploppable {
+    id   = 0x8c8fbc47
+    name = "Park"
+    help "This selection will filter the display to only show Park plug-ins. To create a plug-in of this type drag a model to Park.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0x1006 }
+
+    # SC4SIM balance (2026-11): a park costs what it gives. Monthly cost from its park effect (magnitude x radius / 45),
+    # its landmark effect (/ 90) and its cap relief (per wealth / 2000), at least ParkMinCost, in steps of 5; the former
+    # fixed 5 + int(50 + Worth/10) made every 1x1 park cost about 60 whatever its effect. Plop cost = PaybackCivic months.
+    # Effects, radii and cap relief are unchanged.
+    let ParkMinCost = 5
+    let ParkCost = max(ParkMinCost, 5 * round((max(0, ParkEffectValue) * ParkEffectRadius / 45.0 + max(0, LandmarkEffectConst + LandmarkEffectValue) * LandmarkEffectRadius / 90.0 + ParkCAPRelief / 2000.0) / 5.0))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+
+    bulldoze_cost = Worth + ParkBulldozeCost
+    demand_satisfied = [0x1810, ParkCAPRelief, 0x1820, ParkCAPRelief, 0x1830, ParkCAPRelief]
+    landmark_effect_2781284f = [LandmarkEffectConst + LandmarkEffectValue, LandmarkEffectRadius]
+    park_effect_27812850 = [ParkEffectValue, ParkEffectRadius]
+    pollution_at_center = [
+        ParkAirPollution + int(BiasedBC * AirPollutionFactor), ParkWaterPollution + int(BiasedBC *
+        WaterPollutionFactor), int(BiasedBC * GarbagePollutionFactor), 0
+    ]
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)
+    flammability := 0xA
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = 50 * int(0.5 + PaybackCivic * ParkCost / 50.0)
+    pollution_radii = [ParkAirRadius, ParkWaterRadius, 0.0, 0.0]
+    water_consumed = ParkWaterConsumed + int(0 + BiasedBC * WaterConsumedFactor)
+    budget_item_cost = ParkCost
+    query_exemplar_guid = QueryForPark
+    exemplar_category := 0x8C8FBC47
+    building_foundation := 0x0
+    item_order = ItemOrderForPark
+    sfx_query_sound := 0xCA9B8233
+    sfx_default_plop_sound := 0xEA5EC59F
+    budget_item_department := 0x8A4260A6
+    budget_item_line := 0x0
+    budget_item_purpose := 0xCA639989
+}
+
+category stadium in ploppable_park {
+    id   = 0x8c8fbc51
+    name = "Stadium"
+    help "This selection will filter the display to only show Stadium plug-ins. To create a Stadium plug-in of this type drag a model to Stadium.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find {
+        occupant_groups has 0x1906  # Occupant Group
+    }
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 4000 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 5 * round(lot_size_x * lot_size_y / 5.0)
+    let LandmarkEffectRadius = 3 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectConst = 0
+    let ParkEffectValue = -5 * int(lot_size_x * lot_size_y / 10.0)
+    let ParkEffectRadius = 2 + 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = -1 * int(lot_size_x * lot_size_y / 5.0)
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 4.0)
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 1 * int((lot_size_x + lot_size_y) / 4.0)
+    let ParkWaterRadius = 1 + 1 * int((lot_size_x + lot_size_y) / 4.0)
+    let ParkWaterConsumed = int(lot_size_x * lot_size_y / 2.0)
+    let ParkMonthlyCost = 3 * lot_size_x * lot_size_y
+    let GarbagePollutionFactor = 0.03
+
+    budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for the stadiums)
+    plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
+    bulldoze_cost = Worth
+    wealth := 0x2
+    demand_satisfied = [0x1810, ParkCAPRelief, 0x1820, ParkCAPRelief]
+    query_exemplar_guid = QueryForStadium
+    item_order = ItemOrderForStadium
+    default occupant_groups = [0x1005, 0x1006, 0x1906]
+    sfx_query_sound := 0x2A4C64E2
+}
+
+category sports_court in ploppable_park {
+    id   = 0x8c8fbc52
+    name = "Sports Court"
+    help "This selection will filter the display to only show Sports Court plug-ins. To create a Sports Court plug-in of this type drag a model to Sports Court.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0x38B2414D }
+
+    wealth := 0x2
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 2000 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectConst = 25
+    let ParkEffectValue = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 30 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = 0
+    let ParkWaterPollution = 0
+    let ParkPlopInitial = 20
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 0
+    let ParkWaterRadius = 0
+    let ParkWaterConsumed = 0
+    let ParkMonthlyCost = 10 * lot_size_x * lot_size_y
+
+    remove landmark_effect_2781284f
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    water_consumed = 0
+    default occupant_groups = [0x1005, 0x1006, 0x38B2414D]
+    building_submenus := 0xCE21DBEB  # OccupantGroups for SubMenu
+}
+
+category plaza_with_statue in ploppable_park {
+    id   = 0x8c8fbc53
+    name = "Plaza with Statue"
+    help "This selection will filter the display to only show Plaza with Statue plug-ins. To create a Plaza with Statue plug-in of this type drag a model to Plaza with Statue.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0x9BA2A232 }
+
+    wealth := 0x3
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 1000 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 20
+    let LandmarkEffectValue = 20 * int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 10
+    let ParkEffectConst = 20
+    let ParkEffectValue = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = 0
+    let ParkWaterPollution = 0
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 0
+    let ParkWaterRadius = 0
+    let ParkWaterConsumed = 0
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    water_consumed = 0
+    default occupant_groups = [0x1005, 0x1006, 0x9BA2A232]
+    building_submenus := 0xEB75882C  # OccupantGroups for SubMenu
+}
+
+category open_plaza in ploppable_park {
+    id   = 0x8c8fbc63
+    name = "Open Plaza"
+    help "This selection will filter the display to only show Open Plaza plug-ins. To create a Open Plaza plug-in of this type drag a model to Open Plaza.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xB212B998 }
+
+    remove resource_key_type_1
+    wealth := 0x3
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 1000 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 20
+    let LandmarkEffectValue = 20 * int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 10
+    let ParkEffectConst = 20
+    let ParkEffectValue = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = 0
+    let ParkWaterPollution = 0
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 0
+    let ParkWaterRadius = 0
+    let ParkWaterConsumed = 0
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    default occupant_groups = [0x1005, 0x1006, 0xB212B998]
+    building_submenus := 0xEB75882C  # OccupantGroups for SubMenu
+}
+
+category community_garden in ploppable_park {
+    id   = 0x8c8fbc64
+    name = "Community Garden"
+    help "This selection will filter the display to only show Playground plug-ins. To create a Playground plug-in of this type drag a model to Playground.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xECB66959 }
+
+    remove resource_key_type_1
+    wealth := 0x2
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 250 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectConst = 30
+    let ParkEffectValue = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 35 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = -2 * lot_size_x * lot_size_y
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkPlopInitial = 40
+    let ParkPlopCost = 30 * lot_size_x * lot_size_y
+    let ParkAirRadius = 3 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 15 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove landmark_effect_2781284f
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    default occupant_groups = [0x1005, 0x1006, 0xECB66959]
+    building_submenus := 0x8D93AA33  # OccupantGroups for SubMenu
+}
+
+category playground in ploppable_park {
+    id   = 0x8c8fbc54
+    name = "Playground"
+    help "This selection will filter the display to only show Community Garden plug-ins. To create a Community Garden plug-in of this type drag a model to Community Garden.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0x8D415070 }
+
+    wealth := 0x2
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 750 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectConst = 45
+    let ParkEffectValue = 15 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = -1 * lot_size_x * lot_size_y
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove landmark_effect_2781284f
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    default occupant_groups = [0x1005, 0x1006, 0x8D415070]
+    building_submenus := 0xBF776D40  # OccupantGroups for SubMenu
+}
+
+category park_park in ploppable_park {
+    id   = 0x8c8fbc55
+    name = "Park"
+    help "This selection will filter the display to only show Park or Field plug-ins. To create a Park or Field plug-in of this type drag a model to Park or Field.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xDAE344BD }
+
+    wealth := 0x2
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 500 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 10
+    let LandmarkEffectValue = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 10
+    let ParkEffectConst = 35
+    let ParkEffectValue = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 15 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = -1 * lot_size_x * lot_size_y
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    default occupant_groups = [0x1005, 0x1006, 0xDAE344BD]
+    building_submenus := 0xBF776D40  # OccupantGroups for SubMenu
+}
+
+category beaches in ploppable_park {
+    id   = 0xbe9f3bbc
+    name = "Beaches"
+    help "This selection will filter the display to only show Park or Field plug-ins. To create a Park or Field plug-in of this type drag a model to Park or Field.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xE2800EC }
+
+    wealth := 0x2
+
+    let ParkBulldozeCost = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkCAPRelief = 500 * lot_size_x * lot_size_y
+    let LandmarkEffectConst = 10
+    let LandmarkEffectValue = 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let LandmarkEffectRadius = 10
+    let ParkEffectConst = 35
+    let ParkEffectValue = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkEffectRadius = 15 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkAirPollution = -1 * lot_size_x * lot_size_y
+    let ParkWaterPollution = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkPlopInitial = 50
+    let ParkPlopCost = 40 * lot_size_x * lot_size_y
+    let ParkAirRadius = 2 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterRadius = 1 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkWaterConsumed = 5 * int((lot_size_x + lot_size_y) / 2.0)
+    let ParkMonthlyCost = 5 * lot_size_x * lot_size_y
+
+    remove park_effect_87cd6341
+    remove landmark_effect_87cd6399
+    default occupant_groups = [0x1005, 0x1006, 0xE2800EC]
+    building_submenus := 0x1C3780E4  # OccupantGroups for SubMenu
+}
+
+category neutral_park in ploppable_park {
+    id   = 0x8c8fbc59
+    name = "Neutral Park"
+    help "This selection will filter the display to only show Neutral plug-ins. To create a Neutral plug-in of this type drag a model to Neutral.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xEEBCA738 }
+
+    budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for this category)
+    plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
+    wealth := 0x0
+
+    let ParkBulldozeCost = 0
+    let ParkCAPRelief = 0
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectConst = 0
+    let ParkEffectValue = 0
+    let ParkEffectRadius = 0
+    let ParkAirPollution = 0
+    let ParkWaterPollution = 0
+    let ParkPlopInitial = 0
+    let ParkPlopCost = 0
+    let ParkAirRadius = 0
+    let ParkWaterRadius = 0
+    let ParkWaterConsumed = 0
+    let ParkMonthlyCost = 0
+
+    remove landmark_effect_2781284f
+    remove park_effect_27812850
+    remove park_effect_87cd6341
+    default occupant_groups = [0x1005, 0x1006, 0xEEBCA738]
+    remove landmark_effect_87cd6399
+}
+
+category watercrafts in ploppable_park {
+    id   = 0x745ed12c
+    name = "Watercrafts"
+    help "This selection will filter the display to only show Neutral plug-ins. To create a Neutral plug-in of this type drag a model to Neutral.  In the lot editor this plug-in building can be found by choosing and replacing the building on any Park lot."
+
+    find { occupant_groups has 0xAC4A6915 }
+
+    budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for this category)
+    plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
+    wealth := 0x0
+
+    let ParkBulldozeCost = 0
+    let ParkCAPRelief = 0
+    let LandmarkEffectConst = 0
+    let LandmarkEffectValue = 0
+    let LandmarkEffectRadius = 0
+    let ParkEffectConst = 0
+    let ParkEffectValue = 0
+    let ParkEffectRadius = 0
+    let ParkAirPollution = 0
+    let ParkWaterPollution = 0
+    let ParkPlopInitial = 0
+    let ParkPlopCost = 0
+    let ParkAirRadius = 0
+    let ParkWaterRadius = 0
+    let ParkWaterConsumed = 0
+    let ParkMonthlyCost = 0
+
+    remove landmark_effect_2781284f
+    remove park_effect_27812850
+    remove park_effect_87cd6341
+    default occupant_groups = [0x1005, 0x1519, 0xAC4A6915]
+    remove landmark_effect_87cd6399
+    building_submenus := 0xDD5DC0E7  # OccupantGroups for SubMenu
+}

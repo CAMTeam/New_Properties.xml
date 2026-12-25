@@ -216,6 +216,8 @@ def main():
     vd = load_pimx(os.path.abspath(args.pimx), os.path.abspath(args.xml))
     evaluated, failures = check_categories(vd)
     unexpected = [f for f in failures if f[0] not in PLACEHOLDERS]
+    if not evaluated:
+        sys.exit('no generator found: the category tree is broken')
     print('Categories: %d evaluations, %d failures (%d expected placeholders)' %
           (evaluated, len(failures), len(failures) - len(unexpected)))
     for name, vol, err in unexpected:

@@ -1,0 +1,1775 @@
+category lots in all {
+    id   = 0x0c85bd24
+    name = "Lots"
+    icon = "img_lot.gif"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find { exemplar_type has 0x10 }
+
+    exemplar_type = 0x10
+}
+
+category stage_1 in lots {
+    id   = 0xC96D2131
+    name = "Stage 1"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x1
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_1_r in stage_1 {
+    id   = 0xC96D2231
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_1_r_r_low in stage_1_r {
+    id   = 0xCA6D2231
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_1_r_r_medium in stage_1_r {
+    id   = 0xCB6D2231
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_1_r_r_high in stage_1_r {
+    id   = 0xCC6D2231
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_1_cs in stage_1 {
+    id   = 0xC96D2331
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_1_cs_cs_low in stage_1_cs {
+    id   = 0xCA6D2331
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_1_cs_cs_medium in stage_1_cs {
+    id   = 0xCB6D2331
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_1_cs_cs_high in stage_1_cs {
+    id   = 0xCC6D2331
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_1_co in stage_1 {
+    id   = 0xC96D2431
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_1_co_co_medium in stage_1_co {
+    id   = 0xCB6D2431
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_1_co_co_high in stage_1_co {
+    id   = 0xCC6D2431
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_1_ir in stage_1 {
+    id   = 0xC96D2531
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_1_id in stage_1 {
+    id   = 0xC96D2631
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_1_im in stage_1 {
+    id   = 0xC96D2731
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_1_iht in stage_1 {
+    id   = 0xC96D2831
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_2 in lots {
+    id   = 0xC96D2132
+    name = "Stage 2"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x2
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_2_r in stage_2 {
+    id   = 0xC96D2232
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_2_r_r_low in stage_2_r {
+    id   = 0xCA6D2232
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_2_r_r_medium in stage_2_r {
+    id   = 0xCB6D2232
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_2_r_r_high in stage_2_r {
+    id   = 0xCC6D2232
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_2_cs in stage_2 {
+    id   = 0xC96D2332
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_2_cs_cs_low in stage_2_cs {
+    id   = 0xCA6D2332
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_2_cs_cs_medium in stage_2_cs {
+    id   = 0xCB6D2332
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_2_cs_cs_high in stage_2_cs {
+    id   = 0xCC6D2332
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_2_co in stage_2 {
+    id   = 0xC96D2432
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_2_co_co_medium in stage_2_co {
+    id   = 0xCB6D2432
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_2_co_co_high in stage_2_co {
+    id   = 0xCC6D2432
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_2_ir in stage_2 {
+    id   = 0xC96D2532
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_2_id in stage_2 {
+    id   = 0xC96D2632
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_2_im in stage_2 {
+    id   = 0xC96D2732
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_2_iht in stage_2 {
+    id   = 0xC96D2832
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_3 in lots {
+    id   = 0xC96D2133
+    name = "Stage 3"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x3
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_3_r in stage_3 {
+    id   = 0xC96D2233
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_3_r_r_low in stage_3_r {
+    id   = 0xCA6D2233
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_3_r_r_medium in stage_3_r {
+    id   = 0xCB6D2233
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_3_r_r_high in stage_3_r {
+    id   = 0xCC6D2233
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_3_cs in stage_3 {
+    id   = 0xC96D2333
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_3_cs_cs_low in stage_3_cs {
+    id   = 0xCA6D2333
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_3_cs_cs_medium in stage_3_cs {
+    id   = 0xCB6D2333
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_3_cs_cs_high in stage_3_cs {
+    id   = 0xCC6D2333
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_3_co in stage_3 {
+    id   = 0xC96D2433
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_3_co_co_medium in stage_3_co {
+    id   = 0xCB6D2433
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_3_co_co_high in stage_3_co {
+    id   = 0xCC6D2433
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_3_ir in stage_3 {
+    id   = 0xC96D2533
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_3_id in stage_3 {
+    id   = 0xC96D2633
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_3_im in stage_3 {
+    id   = 0xC96D2733
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_3_iht in stage_3 {
+    id   = 0xC96D2833
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_4 in lots {
+    id   = 0xC96D2134
+    name = "Stage 4"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x4
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_4_r in stage_4 {
+    id   = 0xC96D2234
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_4_r_r_low in stage_4_r {
+    id   = 0xCA6D2234
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_4_r_r_medium in stage_4_r {
+    id   = 0xCB6D2234
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_4_r_r_high in stage_4_r {
+    id   = 0xCC6D2234
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_4_cs in stage_4 {
+    id   = 0xC96D2334
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_4_cs_cs_low in stage_4_cs {
+    id   = 0xCA6D2334
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_4_cs_cs_medium in stage_4_cs {
+    id   = 0xCB6D2334
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_4_cs_cs_high in stage_4_cs {
+    id   = 0xCC6D2334
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_4_co in stage_4 {
+    id   = 0xC96D2434
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_4_co_co_medium in stage_4_co {
+    id   = 0xCB6D2434
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_4_co_co_high in stage_4_co {
+    id   = 0xCC6D2434
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_4_ir in stage_4 {
+    id   = 0xC96D2534
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_4_id in stage_4 {
+    id   = 0xC96D2634
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_4_im in stage_4 {
+    id   = 0xC96D2734
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_4_iht in stage_4 {
+    id   = 0xC96D2834
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_5 in lots {
+    id   = 0xC96D2135
+    name = "Stage 5"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x5
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_5_r in stage_5 {
+    id   = 0xC96D2235
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_5_r_r_low in stage_5_r {
+    id   = 0xCA6D2235
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_5_r_r_medium in stage_5_r {
+    id   = 0xCB6D2235
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_5_r_r_high in stage_5_r {
+    id   = 0xCC6D2235
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_5_cs in stage_5 {
+    id   = 0xC96D2335
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_5_cs_cs_low in stage_5_cs {
+    id   = 0xCA6D2335
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_5_cs_cs_medium in stage_5_cs {
+    id   = 0xCB6D2335
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_5_cs_cs_high in stage_5_cs {
+    id   = 0xCC6D2335
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_5_co in stage_5 {
+    id   = 0xC96D2435
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_5_co_co_medium in stage_5_co {
+    id   = 0xCB6D2435
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_5_co_co_high in stage_5_co {
+    id   = 0xCC6D2435
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_5_ir in stage_5 {
+    id   = 0xC96D2535
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_5_id in stage_5 {
+    id   = 0xC96D2635
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_5_im in stage_5 {
+    id   = 0xC96D2735
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_5_iht in stage_5 {
+    id   = 0xC96D2835
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_6 in lots {
+    id   = 0xC96D2136
+    name = "Stage 6"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x6
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_6_r in stage_6 {
+    id   = 0xC96D2236
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_6_r_r_low in stage_6_r {
+    id   = 0xCA6D2236
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_6_r_r_medium in stage_6_r {
+    id   = 0xCB6D2236
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_6_r_r_high in stage_6_r {
+    id   = 0xCC6D2236
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_6_cs in stage_6 {
+    id   = 0xC96D2336
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_6_cs_cs_low in stage_6_cs {
+    id   = 0xCA6D2336
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_6_cs_cs_medium in stage_6_cs {
+    id   = 0xCB6D2336
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_6_cs_cs_high in stage_6_cs {
+    id   = 0xCC6D2336
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_6_co in stage_6 {
+    id   = 0xC96D2436
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_6_co_co_medium in stage_6_co {
+    id   = 0xCB6D2436
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_6_co_co_high in stage_6_co {
+    id   = 0xCC6D2436
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_6_ir in stage_6 {
+    id   = 0xC96D2536
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_6_id in stage_6 {
+    id   = 0xC96D2636
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_6_im in stage_6 {
+    id   = 0xC96D2736
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_6_iht in stage_6 {
+    id   = 0xC96D2836
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_7 in lots {
+    id   = 0xC96D2137
+    name = "Stage 7"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x7
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_7_r in stage_7 {
+    id   = 0xC96D2237
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_7_r_r_low in stage_7_r {
+    id   = 0xCA6D2237
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_7_r_r_medium in stage_7_r {
+    id   = 0xCB6D2237
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_7_r_r_high in stage_7_r {
+    id   = 0xCC6D2237
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_7_cs in stage_7 {
+    id   = 0xC96D2337
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_7_cs_cs_low in stage_7_cs {
+    id   = 0xCA6D2337
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_7_cs_cs_medium in stage_7_cs {
+    id   = 0xCB6D2337
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_7_cs_cs_high in stage_7_cs {
+    id   = 0xCC6D2337
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_7_co in stage_7 {
+    id   = 0xC96D2437
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_7_co_co_medium in stage_7_co {
+    id   = 0xCB6D2437
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_7_co_co_high in stage_7_co {
+    id   = 0xCC6D2437
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_7_ir in stage_7 {
+    id   = 0xC96D2537
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_7_id in stage_7 {
+    id   = 0xC96D2637
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_7_im in stage_7 {
+    id   = 0xC96D2737
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_7_iht in stage_7 {
+    id   = 0xC96D2837
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_8 in lots {
+    id   = 0xC96D2138
+    name = "Stage 8"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x8
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_8_r in stage_8 {
+    id   = 0xC96D2238
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_8_r_r_low in stage_8_r {
+    id   = 0xCA6D2238
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_8_r_r_medium in stage_8_r {
+    id   = 0xCB6D2238
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_8_r_r_high in stage_8_r {
+    id   = 0xCC6D2238
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_8_cs in stage_8 {
+    id   = 0xC96D2338
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_8_cs_cs_low in stage_8_cs {
+    id   = 0xCA6D2338
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_8_cs_cs_medium in stage_8_cs {
+    id   = 0xCB6D2338
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_8_cs_cs_high in stage_8_cs {
+    id   = 0xCC6D2338
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_8_co in stage_8 {
+    id   = 0xC96D2438
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_8_co_co_medium in stage_8_co {
+    id   = 0xCB6D2438
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_8_co_co_high in stage_8_co {
+    id   = 0xCC6D2438
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_8_ir in stage_8 {
+    id   = 0xC96D2538
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_8_id in stage_8 {
+    id   = 0xC96D2638
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_8_im in stage_8 {
+    id   = 0xC96D2738
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_8_iht in stage_8 {
+    id   = 0xC96D2838
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_9 in lots {
+    id   = 0xC96D2139
+    name = "Stage 9"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0x9
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_9_r in stage_9 {
+    id   = 0xC96D2239
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_9_r_r_low in stage_9_r {
+    id   = 0xCA6D2239
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_9_r_r_medium in stage_9_r {
+    id   = 0xCB6D2239
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_9_r_r_high in stage_9_r {
+    id   = 0xCC6D2239
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_9_cs in stage_9 {
+    id   = 0xC96D2339
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_9_cs_cs_low in stage_9_cs {
+    id   = 0xCA6D2339
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_9_cs_cs_medium in stage_9_cs {
+    id   = 0xCB6D2339
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_9_cs_cs_high in stage_9_cs {
+    id   = 0xCC6D2339
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_9_co in stage_9 {
+    id   = 0xC96D2439
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_9_co_co_medium in stage_9_co {
+    id   = 0xCB6D2439
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_9_co_co_high in stage_9_co {
+    id   = 0xCC6D2439
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_9_ir in stage_9 {
+    id   = 0xC96D2539
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_9_id in stage_9 {
+    id   = 0xC96D2639
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_9_im in stage_9 {
+    id   = 0xC96D2739
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_9_iht in stage_9 {
+    id   = 0xC96D2839
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_10 in lots {
+    id   = 0xC96D213A
+    name = "Stage 10"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xA
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_10_r in stage_10 {
+    id   = 0xC96D223A
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_10_r_r_low in stage_10_r {
+    id   = 0xCA6D223A
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_10_r_r_medium in stage_10_r {
+    id   = 0xCB6D223A
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_10_r_r_high in stage_10_r {
+    id   = 0xCC6D223A
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_10_cs in stage_10 {
+    id   = 0xC96D233A
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_10_cs_cs_low in stage_10_cs {
+    id   = 0xCA6D233A
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_10_cs_cs_medium in stage_10_cs {
+    id   = 0xCB6D233A
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_10_cs_cs_high in stage_10_cs {
+    id   = 0xCC6D233A
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_10_co in stage_10 {
+    id   = 0xC96D243A
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_10_co_co_medium in stage_10_co {
+    id   = 0xCB6D243A
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_10_co_co_high in stage_10_co {
+    id   = 0xCC6D243A
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_10_ir in stage_10 {
+    id   = 0xC96D253A
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_10_id in stage_10 {
+    id   = 0xC96D263A
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_10_im in stage_10 {
+    id   = 0xC96D273A
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_10_iht in stage_10 {
+    id   = 0xC96D283A
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_11 in lots {
+    id   = 0xC96D213B
+    name = "Stage 11"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xB
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_11_r in stage_11 {
+    id   = 0xC96D223B
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_11_r_r_low in stage_11_r {
+    id   = 0xCA6D223B
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_11_r_r_medium in stage_11_r {
+    id   = 0xCB6D223B
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_11_r_r_high in stage_11_r {
+    id   = 0xCC6D223B
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_11_cs in stage_11 {
+    id   = 0xC96D233B
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_11_cs_cs_low in stage_11_cs {
+    id   = 0xCA6D233B
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_11_cs_cs_medium in stage_11_cs {
+    id   = 0xCB6D233B
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_11_cs_cs_high in stage_11_cs {
+    id   = 0xCC6D233B
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_11_co in stage_11 {
+    id   = 0xC96D243B
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_11_co_co_medium in stage_11_co {
+    id   = 0xCB6D243B
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_11_co_co_high in stage_11_co {
+    id   = 0xCC6D243B
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_11_ir in stage_11 {
+    id   = 0xC96D253B
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_11_id in stage_11 {
+    id   = 0xC96D263B
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_11_im in stage_11 {
+    id   = 0xC96D273B
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_11_iht in stage_11 {
+    id   = 0xC96D283B
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_12 in lots {
+    id   = 0xC96D213C
+    name = "Stage 12"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xC
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_12_r in stage_12 {
+    id   = 0xC96D223C
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_12_r_r_low in stage_12_r {
+    id   = 0xCA6D223C
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_12_r_r_medium in stage_12_r {
+    id   = 0xCB6D223C
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_12_r_r_high in stage_12_r {
+    id   = 0xCC6D223C
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_12_cs in stage_12 {
+    id   = 0xC96D233C
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_12_cs_cs_low in stage_12_cs {
+    id   = 0xCA6D233C
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_12_cs_cs_medium in stage_12_cs {
+    id   = 0xCB6D233C
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_12_cs_cs_high in stage_12_cs {
+    id   = 0xCC6D233C
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_12_co in stage_12 {
+    id   = 0xC96D243C
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_12_co_co_medium in stage_12_co {
+    id   = 0xCB6D243C
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_12_co_co_high in stage_12_co {
+    id   = 0xCC6D243C
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_12_ir in stage_12 {
+    id   = 0xC96D253C
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_12_id in stage_12 {
+    id   = 0xC96D263C
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_12_im in stage_12 {
+    id   = 0xC96D273C
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_12_iht in stage_12 {
+    id   = 0xC96D283C
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_13 in lots {
+    id   = 0xC96D213D
+    name = "Stage 13"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xD
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_13_r in stage_13 {
+    id   = 0xC96D223D
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_13_r_r_low in stage_13_r {
+    id   = 0xCA6D223D
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_13_r_r_medium in stage_13_r {
+    id   = 0xCB6D223D
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_13_r_r_high in stage_13_r {
+    id   = 0xCC6D223D
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_13_cs in stage_13 {
+    id   = 0xC96D233D
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_13_cs_cs_low in stage_13_cs {
+    id   = 0xCA6D233D
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_13_cs_cs_medium in stage_13_cs {
+    id   = 0xCB6D233D
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_13_cs_cs_high in stage_13_cs {
+    id   = 0xCC6D233D
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_13_co in stage_13 {
+    id   = 0xC96D243D
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_13_co_co_medium in stage_13_co {
+    id   = 0xCB6D243D
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_13_co_co_high in stage_13_co {
+    id   = 0xCC6D243D
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_13_ir in stage_13 {
+    id   = 0xC96D253D
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_13_id in stage_13 {
+    id   = 0xC96D263D
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_13_im in stage_13 {
+    id   = 0xC96D273D
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_13_iht in stage_13 {
+    id   = 0xC96D283D
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_14 in lots {
+    id   = 0xC96D213E
+    name = "Stage 14"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xE
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_14_r in stage_14 {
+    id   = 0xC96D223E
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_14_r_r_low in stage_14_r {
+    id   = 0xCA6D223E
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_14_r_r_medium in stage_14_r {
+    id   = 0xCB6D223E
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_14_r_r_high in stage_14_r {
+    id   = 0xCC6D223E
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_14_cs in stage_14 {
+    id   = 0xC96D233E
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_14_cs_cs_low in stage_14_cs {
+    id   = 0xCA6D233E
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_14_cs_cs_medium in stage_14_cs {
+    id   = 0xCB6D233E
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_14_cs_cs_high in stage_14_cs {
+    id   = 0xCC6D233E
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_14_co in stage_14 {
+    id   = 0xC96D243E
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_14_co_co_medium in stage_14_co {
+    id   = 0xCB6D243E
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_14_co_co_high in stage_14_co {
+    id   = 0xCC6D243E
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_14_ir in stage_14 {
+    id   = 0xC96D253E
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_14_id in stage_14 {
+    id   = 0xC96D263E
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_14_im in stage_14 {
+    id   = 0xC96D273E
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_14_iht in stage_14 {
+    id   = 0xC96D283E
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category stage_15 in lots {
+    id   = 0xC96D213F
+    name = "Stage 15"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+        growth_stage has 0xF
+        lot_config_property_zone_types lacks 0xF
+    }
+}
+
+category stage_15_r in stage_15 {
+    id   = 0xC96D223F
+    name = "R"
+
+    find { lot_config_property_purpose_types has 0x1 }
+}
+
+category lots_stage_15_r_r_low in stage_15_r {
+    id   = 0xCA6D223F
+    name = "R$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_15_r_r_medium in stage_15_r {
+    id   = 0xCB6D223F
+    name = "R$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_15_r_r_high in stage_15_r {
+    id   = 0xCC6D223F
+    name = "R$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_15_cs in stage_15 {
+    id   = 0xC96D233F
+    name = "CS"
+
+    find { lot_config_property_purpose_types has 0x2 }
+}
+
+category lots_stage_15_cs_cs_low in stage_15_cs {
+    id   = 0xCA6D233F
+    name = "CS$"
+
+    find { lot_config_property_wealth_types has 0x1 }
+}
+
+category lots_stage_15_cs_cs_medium in stage_15_cs {
+    id   = 0xCB6D233F
+    name = "CS$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_15_cs_cs_high in stage_15_cs {
+    id   = 0xCC6D233F
+    name = "CS$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_15_co in stage_15 {
+    id   = 0xC96D243F
+    name = "CO"
+
+    find { lot_config_property_purpose_types has 0x3 }
+}
+
+category lots_stage_15_co_co_medium in stage_15_co {
+    id   = 0xCB6D243F
+    name = "CO$$"
+
+    find { lot_config_property_wealth_types has 0x2 }
+}
+
+category lots_stage_15_co_co_high in stage_15_co {
+    id   = 0xCC6D243F
+    name = "CO$$$"
+
+    find { lot_config_property_wealth_types has 0x3 }
+}
+
+category stage_15_ir in stage_15 {
+    id   = 0xC96D253F
+    name = "IR"
+
+    find { lot_config_property_purpose_types has 0x5 }
+}
+
+category stage_15_id in stage_15 {
+    id   = 0xC96D263F
+    name = "ID"
+
+    find { lot_config_property_purpose_types has 0x6 }
+}
+
+category stage_15_im in stage_15 {
+    id   = 0xC96D273F
+    name = "IM"
+
+    find { lot_config_property_purpose_types has 0x7 }
+}
+
+category stage_15_iht in stage_15 {
+    id   = 0xC96D283F
+    name = "IHT"
+
+    find { lot_config_property_purpose_types has 0x8 }
+}
+
+category lots_airport in lots {
+    id   = 0xC96D2150
+    name = "Airport"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find { lot_config_property_zone_types has 0xB }
+}
+
+category lots_seaport in lots {
+    id   = 0xC96D2160
+    name = "Seaport"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find { lot_config_property_zone_types has 0xC }
+}
+
+category all_others in lots {
+    id   = 0xd897c110
+    name = "All others"
+    help "This selection will filter the display to only show lots plug-ins."
+
+    find {
+    }
+}

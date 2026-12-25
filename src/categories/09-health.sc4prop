@@ -1,0 +1,239 @@
+category hospital in ploppable {
+    id   = 0xccb23662
+    name = "Hospital"
+    icon = "img_health.gif"
+    help "This selection will filter the display to only show Hospital plug-ins.  To create a Hospital plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on CV3x4_LargeMedicalCenter_0313 or CV1x2_UrgentCareClinic_0311."
+
+    find { occupant_groups has 0x1507 }
+
+    let CivicJobs = int(ceil(Patients / 60.0))  # one job per 60 residents served, the Maxis clinic ratio (8 jobs for 500); was one per 120
+    let Jobs1 = 5 + int(CivicJobs * 1.0 / 5.0)
+    let Jobs2 = 2 + int(CivicJobs * 3.0 / 5.0)
+    let Jobs3 = 0 + int(CivicJobs * 1.0 / 5.0)
+    let PCost = 20 * int(1 + 0.028 * volume ^ 0.9)
+
+    hospital_coverage_radius = Radius
+    bulldoze_cost = BCost
+    wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    hospital_population_vs_distance = [0.0, 100.0, 100.0, 100.0]
+    flammability := 0x24
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = PCost
+    default sfx_activate_sound = 0x8A8B7DD1
+    catalog_capacity = Patients
+    pollution_radii := [3.0, 4.0, 0.0, 0.0]
+    hospital_patient_capacity = Patients
+    default sfx_query_sound = 0xAA55BA71
+    budget_item_department = [0x9188F42, 0xAA538CB3]
+    budget_item_line = [0x0, 0x1]
+    budget_item_purpose = [0xCA565486, 0xEA56549E]
+    budget_item_cost = [MCost, TCost]
+}
+
+category medical_clinic in hospital {
+    id   = 0xccb23664
+    name = "Medical Clinic"
+
+    find {
+        occupant_groups has 0x1513
+        occupant_groups lacks 0x151A
+        occupant_groups lacks 0x151C
+    }
+
+    let Patients = 200 * round(2 + volume ^ 0.75 / 37.5)
+    let SvcResidents = Patients  # patients = residents served
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let HealthCost = CostPerResident * 3.5 * 18400 * (Patients / 18400.0) ^ 0.9  # patients = residents served; 3.5 x matches the Maxis clinic (500 for 400/month) and medical center (3,000 for 1,200/month)
+    let MCost = 10 * int(1 + HealthCost * 6.0 / 7.0 / 10.0)
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let TCost = 10 * int(1 + HealthCost / 7.0 / 10.0)
+    let CCost = TCost + MCost
+    let BCost = 6.75 * int(2.5 + 0.006 * volume ^ 0.9)
+
+    query_exemplar_guid = QueryForHospital
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForClinic
+    hospital_effectiveness_vs_average_age = [0.0, 8.0, 100.0, 8.0]
+    occupant_groups := [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904]
+    hospital_hq_boost = 11.52000046
+    building_submenus := 0xB1F7AC5B  # OccupantGroups for SubMenu
+}
+
+category hospital_with_helicopter in hospital {
+    id   = 0xccb23665
+    name = "Hospital with Helicopter"
+
+    find {
+        occupant_groups has 0x1513
+        occupant_groups has 0x151A
+        occupant_groups lacks 0x151C
+    }
+
+    let Patients = 200 * round(2 + volume ^ 0.75 / 37.5)
+    let SvcResidents = Patients  # patients = residents served
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let HealthCost = 1.1 * CostPerResident * 3.5 * 18400 * (Patients / 18400.0) ^ 0.9  # patients = residents served; 3.5 x matches the Maxis clinic (500 for 400/month) and medical center (3,000 for 1,200/month)
+    let MCost = 10 * int(1 + HealthCost * 6.0 / 7.0 / 10.0)
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let TCost = 10 * int(1 + HealthCost / 7.0 / 10.0)
+    let CCost = TCost + MCost
+    let BCost = 10 * int(2.5 + 0.006 * volume ^ 0.9)
+
+    query_exemplar_guid = QueryForHospital
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForHospital
+    hospital_effectiveness_vs_average_age = [0.0, 8.0, 100.0, 8.0]
+    occupant_groups := [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A]
+    hospital_hq_boost = 11.52000046
+    building_submenus := 0xB7B594D6  # OccupantGroups for SubMenu
+}
+
+category medical_center_with_helicopter in hospital {
+    id   = 0xccb23666
+    name = "Medical Center with Helicopter"
+
+    find {
+        occupant_groups has 0x151C
+        budget_item_department has 0xAA538CB3
+    }
+
+    let Patients = 2500 * round(2 + volume ^ 0.75 / 37.5)
+    let Jobs1 = 5 + int(ceil(Patients / 120.0) * 1.0 / 5.0)
+    let Jobs2 = 2 + int(ceil(Patients / 150.0) * 3.0 / 5.0)
+    let Jobs3 = 0 + int(ceil(Patients / 140.0) * 1.0 / 5.0)
+    let SvcResidents = Patients  # patients = residents served
+    let Radius = 16 * int(0.5 + 1000 * (SvcResidents / (3.14159 * SvcDensity)) ^ 0.5 / 16.0)  # the circle that holds the residents served at SvcDensity
+    let HealthCost = 1.1 * CostPerResident * 3.5 * 18400 * (Patients / 18400.0) ^ 0.9  # patients = residents served; 3.5 x matches the Maxis clinic (500 for 400/month) and medical center (3,000 for 1,200/month)
+    let MCost = 10 * int(1 + HealthCost * 6.0 / 7.0 / 10.0)
+    let PCost = 50 * int(0.5 + PaybackCivic * CCost / 50.0)
+    let TCost = 10 * int(1 + HealthCost / 7.0 / 10.0)
+    let CCost = TCost + MCost
+    let BCost = 20 * int(2.5 + 0.006 * volume ^ 0.9)
+
+    query_exemplar_guid = QueryForHospital
+    catalog_monthly_cost = CCost
+    item_order = ItemOrderForHospital
+    hospital_effectiveness_vs_average_age = [0.0, 4.0, 100.0, 4.0]
+    occupant_groups = [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A, 0x151C]
+    hospital_hq_boost = 11.52000046
+    building_submenus := 0xBC251B69  # OccupantGroups for SubMenu
+}
+
+category disease_center in hospital {
+    id   = 0xccb23668
+    name = "Disease Center"
+
+    find { occupant_groups has 0x151C }
+
+    let Patients = 2500 * round(2 + volume ^ 0.75 / 37.5)
+    let Radius = 11600
+    let CivicJobs = int(ceil(Patients / 1500.0))  # research centre staff; the Hospital formula (Patients/120) gave 1,214 jobs for its 145,000 patients
+    let MCost = 3 * int(1 + 0.0009 * Patients ^ 0.9)
+    let BCost = 50 * int(2.5 + 0.006 * volume ^ 0.9)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months; without it the Disease Center took the volume formula of the Hospital category (45 months)
+
+    query_exemplar_guid = QueryForDisease
+    item_order = ItemOrderForDisease
+    hospital_effectiveness_vs_average_age = [0.0, 3.0, 100.0, 3.0]
+    occupant_groups = [0x1005, 0x1507, 0x151C, 0x1917, 0x1928]
+    goofy_stat_response_curve = [-100.0, 23.0, 100.0, 0.0]
+    hospital_hq_boost = 3.20000005
+    budget_item_department = 0x9188F42
+    budget_item_line = 0x0
+    budget_item_purpose = 0xCA565486
+    budget_item_cost = MCost
+    building_submenus := 0xBC251B69  # OccupantGroups for SubMenu
+}
+
+category cemetery_sc4sim_deathcare in hospital {
+    id   = 0xccb23669
+    name = "Cemetery (SC4SIM Deathcare)"
+    help "This selection will filter the display to only show deathcare Cemetery plug-ins (SC4SIM.dll 1.9.4 or later). To create one drag a model to this category. A cemetery buries the dead of the neighborhoods in its radius, one grave each, until it is full. The building is not a hospital: it has no Health occupant group (the residential simulator would count it as one), appears in the Deathcare submenu of the Health menu (requires the Submenus DLL: without it the building is in no menu). Its monthly cost is a line of the Deathcare budget department (Health and Education window) with the Custom Budget Departments DLL."
+
+    find { occupant_groups has 0x5C4DD101 }
+
+    let Graves = 40 * lot_size_x * lot_size_y
+    let Jobs1 = 1 + int(lot_size_x * lot_size_y / 8.0)
+    let Jobs2 = int(lot_size_x * lot_size_y / 16.0)
+    let Jobs3 = 0
+    let Radius = 0  # evaluated by the Health parent for the hospital radius, which this category removes
+    let Patients = 0  # same: hospital patients, removed
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months, as the other civic buildings (the Hospital default comes from volume)
+    let MCost = 10 * int(1 + lot_size_x * lot_size_y / 4.0)
+    let BCost = 200 + 40 * int(lot_size_x * lot_size_y / 1.0)
+
+    remove hospital_coverage_radius  # Hospital Coverage Radius: not a hospital
+    remove hospital_population_vs_distance  # Hospital Population vs. Distance: not a hospital
+    remove hospital_patient_capacity  # Hospital Patient Capacity: not a hospital
+    remove conditional_building  # Conditional Building: removed
+    pollution_at_center = [int(-lot_size_x * lot_size_y), int(1 + lot_size_x * lot_size_y / 8.0), 1, 0]
+    query_exemplar_guid := 0xCA8B96C2  # Query exemplar GUID: cemetery query with the SC4SIM deathcare rows
+    catalog_capacity = int(Graves)  # Catalog Capacity: graves
+    sc4sim_deathcare_type = 0x1  # SC4SIM Deathcare Type: Cemetery
+    sc4sim_deathcare_capacity = int(Graves)  # SC4SIM Deathcare Capacity: graves
+    sc4sim_deathcare_radius = 768.0 + 64.0 * int(sqrt(lot_size_x * lot_size_y))  # SC4SIM Deathcare Radius (meters)
+    pollution_radii = [3, 3, 0, 0]
+    catalog_monthly_cost = MCost
+    item_order := 0x50
+    default occupant_groups = 0x5C4DD101  # OccupantGroups: Cemetery (SC4SIM Deathcare)
+    default sfx_query_sound = 0x4A4C65C6
+    building_submenus := 0x5C4DD200  # Building Submenus: Cemeteries (SC4SIM Deathcare)
+    default goofy_stat_response_curve = [-100, 12, 100, 0]
+    budget_item_department = 0x5C4DD400  # Budget Item: Department: Deathcare (Custom Budget Departments DLL)
+    budget_item_line = 0x5C4DD401
+    budget_item_purpose = 0x87BD3990  # Budget Item: Purpose: custom department expense
+    budget_item_cost = MCost
+    budget_custom_department_budget_group = [0x5C4DD400, 0x6A357B7F]  # Budget: Custom Department Budget Group: Health and Education
+    budget_custom_department_name_key = [0x5C4DD400, 0x26350A44, 0x5C4DD400]  # Budget: Custom Department Name Key: "Deathcare" (CAM_Locale_en.dat)
+    budget_custom_line_item_cost_algorithm = [0x5C4DD401, 0x0]  # Budget: Custom Line Item Cost Algorithm: Fixed
+}
+
+category crematorium_sc4sim_deathcare in hospital {
+    id   = 0xccb2366A
+    name = "Crematorium (SC4SIM Deathcare)"
+    help "This selection will filter the display to only show Crematorium plug-ins (SC4SIM.dll 1.9.4 or later). To create one drag a model to this category. A crematorium takes the dead of the neighborhoods in its radius up to its monthly capacity and never fills up, unlike a cemetery. The building is not a hospital: it has no Health occupant group, appears in the Deathcare submenu of the Health menu (requires the Submenus DLL: without it the building is in no menu). Its monthly cost is a line of the Deathcare budget department (Health and Education window) with the Custom Budget Departments DLL."
+
+    find { occupant_groups has 0x5C4DD100 }
+
+    let Cremations = 25 * (1 + int(lot_size_x * lot_size_y / 4.0))
+    let Jobs1 = int(6 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs2 = int(6 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Jobs3 = int(2 * (1 + lot_size_x * lot_size_y / 4.0) / 16.0)
+    let Radius = 0  # evaluated by the Health parent for the hospital radius, which this category removes
+    let Patients = 0  # same: hospital patients, removed
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months, as the other civic buildings (the Hospital default comes from volume)
+    let MCost = 20 * int(1 + Cremations / 25.0)
+    let BCost = 1500 + 100 * int(lot_size_x * lot_size_y / 1.0)
+
+    remove hospital_coverage_radius  # Hospital Coverage Radius: not a hospital
+    remove hospital_population_vs_distance  # Hospital Population vs. Distance: not a hospital
+    remove hospital_patient_capacity  # Hospital Patient Capacity: not a hospital
+    remove conditional_building  # Conditional Building: removed
+    pollution_at_center = [int(4 + lot_size_x * lot_size_y / 2.0), 0, 1, 0]  # Pollution at center: air, water, garbage, radiation
+    query_exemplar_guid := 0x5C4DD300  # Query exemplar GUID: crematorium query (SC4SIM, CAM_UI.dat)
+    catalog_capacity = int(Cremations)  # Catalog Capacity: bodies per month
+    sc4sim_deathcare_type = 0x2  # SC4SIM Deathcare Type: Crematorium
+    sc4sim_deathcare_capacity = int(Cremations)  # SC4SIM Deathcare Capacity: bodies per month
+    sc4sim_deathcare_radius = 1024.0 + 64.0 * int(sqrt(lot_size_x * lot_size_y))  # SC4SIM Deathcare Radius (meters)
+    pollution_radii = [4, 0, 2, 0]
+    catalog_monthly_cost = MCost
+    item_order := 0x51
+    default occupant_groups = 0x5C4DD100  # OccupantGroups: Crematorium (SC4SIM)
+    default sfx_query_sound = 0x4A4C65C6
+    building_submenus := 0x5C4DD201  # Building Submenus: Crematoria (SC4SIM Deathcare)
+    default goofy_stat_response_curve = [-100, 12, 100, 0]
+    budget_item_department = 0x5C4DD400  # Budget Item: Department: Deathcare (Custom Budget Departments DLL)
+    budget_item_line = 0x5C4DD402
+    budget_item_purpose = 0x87BD3990  # Budget Item: Purpose: custom department expense
+    budget_item_cost = MCost
+    budget_custom_department_budget_group = [0x5C4DD400, 0x6A357B7F]  # Budget: Custom Department Budget Group: Health and Education
+    budget_custom_department_name_key = [0x5C4DD400, 0x26350A44, 0x5C4DD400]  # Budget: Custom Department Name Key: "Deathcare" (CAM_Locale_en.dat)
+    budget_custom_line_item_cost_algorithm = [0x5C4DD402, 0x0]  # Budget: Custom Line Item Cost Algorithm: Fixed
+}

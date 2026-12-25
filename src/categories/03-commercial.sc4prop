@@ -1,0 +1,324 @@
+category commercial_service in r_c_i {
+    id   = 0xac8fbbbb
+    name = "Commercial Service"
+    icon = "img_com.gif"
+    help "This selection will filter the display to only show Commercial Service plug-ins."
+
+    find { occupant_groups has 0x1001 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let CapacityC2 = round(3 + BiasedVol / (3 * 40.0))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 100.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+}
+
+category cs_low_wealth in commercial_service {
+    id   = 0x8c8fbbcc
+    name = "(CS $) Low Wealth"
+    help "This selection will filter the display to only show Commercial Service Low Wealth plug-ins.  To create a Commercial Service Low Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x13110 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 7.659996
+    let AirPollutionFactor = 0.01
+    let WaterPollutionFactor = 0.005
+    let GarbagePollutionFactor = 0.03
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 2.0
+
+    wealth = 0x1
+    occupant_types = 0x3110
+    default occupant_groups = [0x1001, 0x13110, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x8C8FBBCC  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category cs_low_wealth_w2w in commercial_service {
+    id   = 0xbcd2c7e1
+    name = "(CS $) Low Wealth W2W"
+    help "This selection will filter the display to only show Commercial Service Low Wealth W2W plug-ins.  To create a Commercial Service Low Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x13110
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 7.659996
+    let AirPollutionFactor = 0.01
+    let WaterPollutionFactor = 0.005
+    let GarbagePollutionFactor = 0.03
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 2.0
+
+    wealth = 0x1
+    occupant_types = 0x3110
+    default occupant_groups = [0x1001, 0x13110, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00A05]
+    exemplar_category = 0xBCD2C7E1  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category cs_medium_wealth in commercial_service {
+    id   = 0x0c8fbbdc
+    name = "(CS $$) Medium Wealth"
+    help "This selection will filter the display to only show Commercial Service Medium Wealth W2W plug-ins.  To create a Commercial Service Medium Wealth W2W plug-in drag a model to this category."
+
+    find { occupant_groups has 0x13120 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 8.579998
+    let AirPollutionFactor = 0.015 * 5.0 / 8.0
+    let WaterPollutionFactor = 0.01 * 5.0 / 8.0
+    let GarbagePollutionFactor = 0.02 * 5.0 / 8.0
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.24
+    let WaterConsumedConstant = 4.0
+
+    wealth = 0x2
+    occupant_types = [0x3110, 0x3120]
+    default occupant_groups = [0x1001, 0x13120, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0xC8FBBDC  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category cs_medium_wealth_w2w in commercial_service {
+    id   = 0x539f3c1d
+    name = "(CS $$) Medium Wealth W2W"
+    help "This selection will filter the display to only show Commercial Service Medium Wealth W2W plug-ins.  To create a Commercial Service Medium Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x13120
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 8.579998
+    let AirPollutionFactor = 0.015 * 5.0 / 8.0
+    let WaterPollutionFactor = 0.01 * 5.0 / 8.0
+    let GarbagePollutionFactor = 0.02 * 5.0 / 8.0
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.24
+    let WaterConsumedConstant = 4.0
+
+    wealth = 0x2
+    occupant_types = [0x3110, 0x3120]
+    default occupant_groups = [0x1001, 0x13120, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00A05]
+    exemplar_category = 0x539F3C1D  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category cs_high_wealth in commercial_service {
+    id   = 0xac8fbbeb
+    name = "(CS $$$) High Wealth"
+    help "This selection will filter the display to only show Commercial Service High Wealth plug-ins.  To create a Commercial Service High Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x13130 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 9.72
+    let AirPollutionFactor = 0.015 * 9.0 / 20.0
+    let WaterPollutionFactor = 0.01 * 9.0 / 20.0
+    let GarbagePollutionFactor = 0.02 * 9.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 6.0
+
+    wealth = 0x3
+    occupant_types = [0x3110, 0x3120, 0x3130]
+    default occupant_groups = [0x1001, 0x13130, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0xAC8FBBEB  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2, 0x3130, CapacityC3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category cs_high_wealth_w2w in commercial_service {
+    id   = 0x3b3f3641
+    name = "(CS $$$) High Wealth W2W"
+    help "This selection will filter the display to only show Commercial Service High Wealth W2W plug-ins.  To create a Commercial Service High Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x13130
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 9.72
+    let AirPollutionFactor = 0.015 * 9.0 / 20.0
+    let WaterPollutionFactor = 0.01 * 9.0 / 20.0
+    let GarbagePollutionFactor = 0.02 * 9.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 6.0
+
+    wealth = 0x3
+    occupant_types = [0x3110, 0x3120, 0x3130]
+    default occupant_groups = [0x1001, 0x13130, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00A05]
+    exemplar_category = 0x3B3F3641  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3110, BaseCapacity, 0x3120, CapacityC2, 0x3130, CapacityC3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category commercial_office in r_c_i {
+    id   = 0xccaa4cce
+    name = "Commercial Office"
+    icon = "img_com.gif"
+    help "This selection will filter the display to only show Commercial Office plug-ins."
+
+    find { occupant_groups has 0x1001 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let CapacityC3 = round(3 + BiasedVol / (3 * 32.169998))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+
+    query_exemplar_guid = QueryForCommercial  # Query Examplar
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+}
+
+category co_medium_wealth in commercial_office {
+    id   = 0x6c8fbbf5
+    name = "(CO $$) Medium Wealth"
+    help "This selection will filter the display to only show Commercial Office Medium Wealth plug-ins.  To create a Commercial Office Medium Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x13320 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0999997)
+    let BuildingValueFactor = 6.989995
+    let AirPollutionFactor = 0.004
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.002
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 10.0
+
+    wealth = 0x2
+    occupant_types = 0x3320
+    default occupant_groups = [0x1001, 0x13320, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x6C8FBBF5  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category co_medium_wealth_w2w in commercial_office {
+    id   = 0x452925b6
+    name = "(CO $$) Medium Wealth W2W"
+    help "This selection will filter the display to only show Commercial Office Medium Wealth W2W plug-ins.  To create a Commercial Office Medium Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x13320
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0999997)
+    let BuildingValueFactor = 6.989995
+    let AirPollutionFactor = 0.004
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.002
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 10.0
+
+    wealth = 0x2
+    occupant_types = 0x3320
+    default occupant_groups = [0x1001, 0x13320, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00A05]
+    exemplar_category = 0x452925B6  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category co_high_wealth in commercial_office {
+    id   = 0xcc8fbc01
+    name = "(CO $$$) High Wealth"
+    help "This selection will filter the display to only show Commercial Office High Wealth plug-ins.  To create a Commercial Office High Wealth plug-in drag a model to this category."
+
+    find { occupant_groups has 0x13330 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 7.82
+    let AirPollutionFactor = 0.005 * 17.0 / 20.0
+    let WaterPollutionFactor = 0.005 * 17.0 / 20.0
+    let GarbagePollutionFactor = 0.002 * 17.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.3
+    let WaterConsumedConstant = 15.0
+
+    wealth = 0x3
+    occupant_types = [0x3320, 0x3330]
+    default occupant_groups = [0x1001, 0x13330, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0xCC8FBC01  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity, 0x3330, CapacityC3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category co_high_wealth_w2w in commercial_office {
+    id   = 0x8840bc41
+    name = "(CO $$$) High Wealth W2W"
+    help "This selection will filter the display to only show Commercial Office High Wealth W2W plug-ins.  To create a Commercial Office High Wealth W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x13330
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 7.82
+    let AirPollutionFactor = 0.005 * 17.0 / 20.0
+    let WaterPollutionFactor = 0.005 * 17.0 / 20.0
+    let GarbagePollutionFactor = 0.002 * 17.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.3
+    let WaterConsumedConstant = 15.0
+
+    wealth = 0x3
+    occupant_types = [0x3320, 0x3330]
+    default occupant_groups = [0x1001, 0x13330, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00A05]
+    exemplar_category = 0x8840BC41  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3320, BaseCapacity, 0x3330, CapacityC3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}

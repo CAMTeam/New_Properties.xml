@@ -1,0 +1,52 @@
+category fire_station in ploppable {
+    id   = 0x2cb2368c
+    name = "Fire Station"
+    help "This selection will filter the display to only show Fire Station plug-ins.  To create a Fire Station plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on CV1x2_2engineStationHouse or CV3x2_4engineStaionHouse_030b."
+
+    find { occupant_groups has 0x1502 }
+
+    let Jobs1 = 5 + int(volume / 600.0)  # Maxis stations: 7 / 28 / 28 jobs; Volume/1500 gave 5 / 15 / 24
+    let Jobs2 = 0 + int(volume / 3000.0)
+    let Jobs3 = 0 + int(volume / 25000.0)
+    let Radius = 16 * int(0.5 + 5.6 * volume ^ 0.2)  # anchored to the Maxis stations: 2-engine 384 m, 4-engine 576 m (Maxis 585), deluxe 640 m (Maxis 685). The former formula had a 640 m minimum (the constant 160) and gave 3 to 4 times the Maxis radius
+    let CntrSt = min(20 * int((100 + sqrt(2.0 * volume)) / 5.0), 255)
+    let ExtrSt = min(20 * int((50 + 0.1 * sqrt(2.0 * volume)) / 5.0), 100)
+    let Dispat = int(1 + 0.01 * sqrt(2.0 * volume))
+    let MCost = 10 * int(6 + 0.03 * volume ^ 0.65)
+    let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months, as police, education and health (the old 10*int(8+0.065*Volume^0.7) made a fire station cost less than two months of upkeep)
+    let BCost = 10 * int(2 + 0.005 * volume ^ 0.65)
+
+    fire_station_center_strength = CntrSt
+    fire_station_exterior_strength = ExtrSt
+    fire_station_radius = Radius
+    fire_station_total_dispatches = Dispat
+    bulldoze_cost = BCost
+    default wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    default power_generated = 0x1
+    fire_station_dispatch_center_strength := 0x60
+    fire_station_dispatch_exterior_strength := 0x0
+    fire_station_dispatch_radius := 200.0
+    flammability := 0x20
+    query_exemplar_guid = QueryForFire
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = PCost
+    default sfx_activate_sound = 0x8A8B7DD1
+    pollution_radii := [2.0, 3.0, 0.0, 0.0]
+    item_order = ItemOrderForFire
+    default occupant_groups = [0x1005, 0x1502, 0x1A00]
+    default sfx_query_sound = 0xBFCCBAB
+    default response_vehicle_type = 0x4202
+    response_vehicle_count = Dispat
+    budget_item_department = 0x28F55A9F
+    budget_item_line = 0x1
+    budget_item_purpose = 0xEA567BC3
+    budget_item_cost = MCost
+    building_submenus := 0x0  # OccupantGroups for SubMenu
+}

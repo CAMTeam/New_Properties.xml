@@ -1,0 +1,419 @@
+category prop in all {
+    id   = 0x0c8fbd24
+    name = "Prop"
+    help "This selection will filter the display to only show Prop plug-ins."
+
+    find {
+        exemplar_type has 0x1E
+        visual_effect_name missing
+    }
+
+    exemplar_type = 0x1E
+
+    let peri = width + height + depth
+
+    appearance_zooms_flag = by peri {
+      below 8:   0x1C
+      below 20:  0x1E
+      otherwise: 0x1F
+    }  # AppearanceZoomFlags
+    exemplar_category = 0xC8FBD24  # examplar category
+    requester_satisfaction = 0x49A1E995
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    previewable = true  # Previable
+    light = true
+    orient_to_slope = 0
+    query_as_main_building = true
+    is_ground_model = true
+    user_visible_name_key = [0, 0, 0]
+}
+
+category zot in prop {
+    id   = 0x0c8fbd21
+    name = "Zot"
+    help "This selection will filter the display to only show Zot plug-ins."
+
+    find { occupant_groups has 0x5001 }
+
+    ignore_lot_state_effects = true
+    occupant_groups = 0x5001
+    self_illuminated = true
+    remove requester_satisfaction
+    remove max_fire_stage
+    remove previewable  # Previable
+    remove light
+    remove orient_to_slope
+    remove query_as_main_building
+    remove is_ground_model
+}
+
+category stoplight in prop {
+    id   = 0x0c8fbd31
+    name = "Stoplight"
+    help "This selection will filter the display to only show Zot plug-ins."
+
+    find { occupant_groups has 0x5002 }
+
+    exemplar_type = CannotCreateStoplight
+}
+
+category rr_crossing in prop {
+    id   = 0x0c8fbd41
+    name = "RR Crossing"
+    help "This selection will filter the display to only show Zot plug-ins."
+
+    find { occupant_groups has 0x5003 }
+
+    exemplar_type = CannotCreateRRCrossing
+}
+
+category flora_prop in prop {
+    id   = 0x0c8fbd22
+    name = "Flora Prop"
+    help "This selection will filter the display to only show Flora Prop plug-ins."
+
+    find {
+        orient_to_slope has 1
+        occupant_groups has 0x5004
+    }
+
+    light = false
+    orient_to_slope = 1
+    occupant_groups = 0x5004
+}
+
+category flora_prop_high_wealth in flora_prop {
+    id   = 0x1c8fbd32
+    name = "($$$) High Wealth"
+    help "This selection will filter the display to only show $$$ Flora Prop plug-ins.  To create a $$$ Flora Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x3
+    }
+
+    prop_wealth = 0x3
+}
+
+category flora_prop_medium_wealth in flora_prop {
+    id   = 0x1c8fbd42
+    name = "($$) Medium Wealth"
+    help "This selection will filter the display to only show $$ Flora Prop plug-ins.  To create a $$ Flora Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x2
+    }
+
+    prop_wealth = 0x2
+}
+
+category flora_prop_low_wealth in flora_prop {
+    id   = 0x1c8fbd52
+    name = "($) Low Wealth"
+    help "This selection will filter the display to only show $ Flora Prop plug-ins.  To create a $ Flora Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x1
+    }
+
+    prop_wealth = 0x1
+}
+
+category flora_prop_no_wealth in flora_prop {
+    id   = 0x1c8fbd62
+    name = "No Wealth"
+    help "This selection will filter the display to only show Other Flora Prop plug-ins.  To create an Other Flora Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction lacks 0x49A1E996 }
+
+    prop_wealth = 0x0
+}
+
+category flora_prop_crime in flora_prop {
+    id   = 0x1c8fbd72
+    name = "Crime"
+    help "This selection will filter the display to only show Crime Flora Prop plug-ins.  To create an Crime Flora Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction has 0x49A1E996 }
+
+    requester_satisfaction = 0x49A1E996
+    prop_wealth = 0x0
+}
+
+category tree_prop in prop {
+    id   = 0x0c8fbd23
+    name = "Tree Prop"
+    help "This selection will filter the display to only show Tree Prop plug-ins."
+
+    find { occupant_groups has 0x5004 }
+
+    light = false
+    occupant_groups = 0x5004
+}
+
+category tree_prop_high_wealth in tree_prop {
+    id   = 0x1c8fbd33
+    name = "($$$) High Wealth"
+    help "This selection will filter the display to only show $$$ Tree Prop plug-ins.  To create a $$$ Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x3
+    }
+
+    prop_wealth = 0x3
+}
+
+category tree_prop_medium_wealth in tree_prop {
+    id   = 0x1c8fbd43
+    name = "($$) Medium Wealth"
+    help "This selection will filter the display to only show $$ Tree Prop plug-ins.  To create a $$ Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x2
+    }
+
+    prop_wealth = 0x2
+}
+
+category low_weath in tree_prop {
+    id   = 0x1c8fbd53
+    name = "($) Low Weath"
+    help "This selection will filter the display to only show $ Tree Prop plug-ins.  To create a $ Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x1
+    }
+
+    prop_wealth = 0x1
+}
+
+category tree_prop_no_wealth in tree_prop {
+    id   = 0x1c8fbd63
+    name = "No Wealth"
+    help "This selection will filter the display to only show Other Tree Prop plug-ins.  To create an Other Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction lacks 0x49A1E996 }
+
+    prop_wealth = 0x0
+}
+
+category tree_prop_crime in tree_prop {
+    id   = 0x1c8fbd73
+    name = "Crime"
+    help "This selection will filter the display to only show Crime Tree Prop plug-ins.  To create an Crime Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction has 0x49A1E996 }
+
+    requester_satisfaction = 0x49A1E996
+    prop_wealth = 0x0
+}
+
+category building_as_prop in prop {
+    id   = 0x0c8fbd25
+    name = "Building as Prop"
+    help "This selection will filter the display to only show Building as Prop plug-ins."
+
+    find {
+        flammability exists
+        flammability lacks 0x0
+    }
+}
+
+category building_as_prop_high_wealth in building_as_prop {
+    id   = 0x1c8fbd35
+    name = "($$$) High Wealth"
+    help "This selection will filter the display to only show $$$ Building as Prop plug-ins.  To create a $$$ Building as Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x3
+    }
+
+    flammability = 35
+    prop_wealth = 0x3
+}
+
+category building_as_prop_medium_wealth in building_as_prop {
+    id   = 0x1c8fbd45
+    name = "($$) Medium Wealth"
+    help "This selection will filter the display to only show $$ Building as Prop plug-ins.  To create a $$ Building as Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x2
+    }
+
+    flammability = 40
+    prop_wealth = 0x2
+}
+
+category building_as_prop_low_wealth in building_as_prop {
+    id   = 0x1c8fbd55
+    name = "($) Low Wealth"
+    help "This selection will filter the display to only show $ Building as Prop plug-ins.  To create a $ Building as Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x1
+    }
+
+    flammability = 45
+    prop_wealth = 0x1
+}
+
+category building_as_prop_no_wealth in building_as_prop {
+    id   = 0x3224b476
+    name = "No Wealth"
+    help "This selection will filter the display to only show Other Building as Prop plug-ins.  To create an Other Building as Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction lacks 0x49A1E996 }
+
+    flammability = 50
+    prop_wealth = 0x0
+}
+
+category building_as_prop_crime in building_as_prop {
+    id   = 0x1c8fbd65
+    name = "Crime"
+    help "This selection will filter the display to only show Crime Building as Prop plug-ins.  To create an Crime Building as Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction has 0x49A1E996 }
+
+    flammability = 50
+    requester_satisfaction = 0x49A1E996
+    prop_wealth = 0x0
+}
+
+category invisible_prop in prop {
+    id   = 0x0c8fbd2a
+    name = "Invisible Prop"
+    help "This selection will filter the display to only show Invisible Prop plug-ins."
+
+    find { resource_key_type_0 has 0x0 }
+
+    resource_key_type_0 := [0x0, 0x0, 0x0]
+    remove resource_key_type_1
+    remove requester_satisfaction
+    remove max_fire_stage
+    remove previewable  # Previable
+    remove light
+    remove orient_to_slope
+    remove is_ground_model
+    default prop_wealth = 0x0
+}
+
+category ordinary_prop in prop {
+    id   = 0x0c8fbd26
+    name = "Ordinary Prop"
+    help "This selection will filter the display to only show Ordinary Prop plug-ins."
+
+    find {
+    }
+
+    flammability = 0
+}
+
+category ordinary_prop_high_wealth in ordinary_prop {
+    id   = 0x1c8fbd36
+    name = "($$$) High Wealth"
+    help "This selection will filter the display to only show $$$ Ordinary Prop plug-ins.  To create a $$$ Ordinary Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x3
+    }
+
+    prop_wealth = 0x3
+}
+
+category ordinary_prop_medium_wealth in ordinary_prop {
+    id   = 0x1c8fbd46
+    name = "($$) Medium Wealth"
+    help "This selection will filter the display to only show $$ Ordinary Prop plug-ins.  To create a $$ Ordinary Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x2
+    }
+
+    prop_wealth = 0x2
+}
+
+category ordinary_prop_low_wealth in ordinary_prop {
+    id   = 0x1c8fbd56
+    name = "($) Low Wealth"
+    help "This selection will filter the display to only show $ Ordinary Prop plug-ins.  To create a $ Ordinary Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find {
+        requester_satisfaction lacks 0x49A1E996
+        prop_wealth has 0x1
+    }
+
+    prop_wealth = 0x1
+}
+
+category ordinary_prop_no_wealth in ordinary_prop {
+    id   = 0x1c8fbd66
+    name = "No Wealth"
+    help "This selection will filter the display to only show Other Ordinary Prop plug-ins.  To create an Other Ordinary Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction lacks 0x49A1E996 }
+
+    prop_wealth = 0x0
+}
+
+category ordinary_prop_crime in ordinary_prop {
+    id   = 0x1c8fbd76
+    name = "Crime"
+    help "This selection will filter the display to only show Crime Ordinary Prop plug-ins.  To create an Crime Ordinary Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
+
+    find { requester_satisfaction has 0x49A1E996 }
+
+    requester_satisfaction = 0x49A1E996
+    prop_wealth = 0x0
+}
+
+category effect in all {
+    id   = 0x0c8fbc00
+    name = "Effect"
+    help "This selection will filter the display to only show Effect plug-ins."
+
+    find {
+        exemplar_type has 0x1E
+        visual_effect_name exists
+    }
+
+    exemplar_type = CannotCreateEffect
+}
+
+category families in all {
+    id   = 0xF3BA7221
+    name = "Families"
+    icon = "img_family.gif"
+    help ""
+
+    find { exemplar_type has 0x0 }
+}
+
+category named_families in families {
+    id   = 0xF3BA8221
+    name = "Named Families"
+    help ""
+}
+
+category unnamed_families in families {
+    id   = 0xF3BA8521
+    name = "Unnamed Families"
+    help ""
+}

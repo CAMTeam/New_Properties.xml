@@ -1,0 +1,1155 @@
+category mixed_use_r_c_i in r_c_i {
+    id   = 0x5C4DE100
+    name = "Mixed-Use (R-C-I)"
+    icon = "img_rci.gif"
+    help "This selection will filter the display to only show mixed-use growables: buildings that house residents and give jobs at the same time (Capacity Satisfied with more than one demand). They are grouped like the R-C-I growables by the use that leads: the Purpose and the first demand of Capacity Satisfied decide in which zone the building grows, and the lot's zone types must match it. They need SC4SIM.dll (MixedOccupancy, 1.7.1 or later): Allow Joint Occupancy is true, and the secondary uses have the building's own wealth (I-A $, I-M $$, I-HT $$$), the only wealth the game fills. The query (CAM_UI.dat, 0x5C4DE200-0x5C4DE20B, with SC4QueryUIHooks.dll) shows the leading use and adds one row per secondary use."
+
+    find { occupant_groups has 0x5C4DE000 }
+}
+
+category mixed_use_residential in mixed_use_r_c_i {
+    id   = 0x5C4DE110
+    name = "Mixed-Use Residential"
+    icon = "img_res.gif"
+    help "This selection will filter the display to only show mixed-use growables that grow as residential (Purpose Residence) in residential zones."
+
+    find { occupant_groups has 0x5C4DE010 }
+}
+
+category r_cs_low_wealth in mixed_use_residential {
+    id   = 0x5C4DE111
+    name = "(R/CS $) Low Wealth"
+    help "Mixed-use low wealth: homes above shops. 75% of the floor space is homes (R $), 25% shops (CS $ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE011 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 10.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    query_exemplar_guid := 0x5C4DE200  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x1
+    occupant_types = [0x1010, 0x3110]
+    default occupant_groups = [
+        0x1000, 0x11010, 0x13110, 0x5C4DE000, 0x5C4DE010, 0x5C4DE011, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE111  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x3110, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_cs_medium_wealth in mixed_use_residential {
+    id   = 0x5C4DE112
+    name = "(R/CS $$) Medium Wealth"
+    help "Mixed-use medium wealth: homes above shops. 75% of the floor space is homes (R $$), 25% shops (CS $$ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE012 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 40.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE201  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020, 0x3120]
+    default occupant_groups = [
+        0x1000, 0x11020, 0x13120, 0x5C4DE000, 0x5C4DE010, 0x5C4DE012, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE112  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x3120, Cap3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_cs_high_wealth in mixed_use_residential {
+    id   = 0x5C4DE113
+    name = "(R/CS $$$) High Wealth"
+    help "Mixed-use high wealth: homes above shops. 75% of the floor space is homes (R $$$), 25% shops (CS $$$ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE013 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 51.5)))
+    let Cap4 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 100.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 15.27
+    let AirPollutionFactor = 0.006 * 3.0 / 5.0
+    let WaterPollutionFactor = 0.002 * 3.0 / 5.0
+    let GarbagePollutionFactor = 0.002 * 3.0 / 5.0
+    let PowerConsumedFactor = 0.0304
+    let WaterConsumedFactor = 0.04
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid := 0x5C4DE202  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x3
+    occupant_types = [0x1010, 0x1020, 0x1030, 0x3130]
+    default occupant_groups = [
+        0x1000, 0x11030, 0x13130, 0x5C4DE000, 0x5C4DE010, 0x5C4DE013, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE113  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x1030, Cap3, 0x3130, Cap4]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_i_m_medium_live_work in mixed_use_residential {
+    id   = 0x5C4DE114
+    name = "(R/I-m $$) Live-Work"
+    help "Mixed-use medium wealth: homes with workshops. 75% of the floor space is homes (R $$), 25% small manufacturing (I-m jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE014 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, 2 + int(BiasedVol * 0.25 / (3 * 30)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE203  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020, 0x4300]
+    default occupant_groups = [0x1000, 0x11020, 0x5C4DE000, 0x5C4DE010, 0x5C4DE014, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x5C4DE114  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x4300, Cap3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_i_a_low_farmstead in mixed_use_residential {
+    id   = 0x5C4DE115
+    name = "(R/I-a $) Farmstead"
+    help "Mixed-use low wealth: a farmhouse with a small farm. 75% of the floor space is homes (R $), 25% agriculture (I-a jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE015 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, 2 + int(BiasedVol * 0.25 / (3 * 250)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    query_exemplar_guid := 0x5C4DE204  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x1
+    occupant_types = [0x1010, 0x4100]
+    default occupant_groups = [0x1000, 0x11010, 0x5C4DE000, 0x5C4DE010, 0x5C4DE015, 0x2000, 0x2001, 0x2002, 0x2003]
+    exemplar_category = 0x5C4DE115  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x4100, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_cs_low_wealth_w2w in mixed_use_residential {
+    id   = 0x5C4DE116
+    name = "(R/CS $) Low Wealth W2W"
+    help "Mixed-use low wealth wall-to-wall: homes above shops. 75% of the floor space is homes (R $), 25% shops (CS $ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE011
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 10.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    query_exemplar_guid := 0x5C4DE200  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x1
+    occupant_types = [0x1010, 0x3110]
+    default occupant_groups = [
+        0x1000, 0x11010, 0x13110, 0x5C4DE000, 0x5C4DE010, 0x5C4DE011, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00B05
+    ]
+    exemplar_category = 0x5C4DE116  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x3110, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_cs_medium_wealth_w2w in mixed_use_residential {
+    id   = 0x5C4DE117
+    name = "(R/CS $$) Medium Wealth W2W"
+    help "Mixed-use medium wealth wall-to-wall: homes above shops. 75% of the floor space is homes (R $$), 25% shops (CS $$ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE012
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 40.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE201  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020, 0x3120]
+    default occupant_groups = [
+        0x1000, 0x11020, 0x13120, 0x5C4DE000, 0x5C4DE010, 0x5C4DE012, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00B05
+    ]
+    exemplar_category = 0x5C4DE117  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x3120, Cap3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_cs_high_wealth_w2w in mixed_use_residential {
+    id   = 0x5C4DE118
+    name = "(R/CS $$$) High Wealth W2W"
+    help "Mixed-use high wealth wall-to-wall: homes above shops. 75% of the floor space is homes (R $$$), 25% shops (CS $$$ jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE013
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 51.5)))
+    let Cap4 = max(1, round(3 * 0.25 + BiasedVol * 0.25 / (3 * 100.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 15.27
+    let AirPollutionFactor = 0.006 * 3.0 / 5.0
+    let WaterPollutionFactor = 0.002 * 3.0 / 5.0
+    let GarbagePollutionFactor = 0.002 * 3.0 / 5.0
+    let PowerConsumedFactor = 0.0304
+    let WaterConsumedFactor = 0.04
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid := 0x5C4DE202  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x3
+    occupant_types = [0x1010, 0x1020, 0x1030, 0x3130]
+    default occupant_groups = [
+        0x1000, 0x11030, 0x13130, 0x5C4DE000, 0x5C4DE010, 0x5C4DE013, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00B05
+    ]
+    exemplar_category = 0x5C4DE118  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x1030, Cap3, 0x3130, Cap4]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_i_m_medium_live_work_w2w in mixed_use_residential {
+    id   = 0x5C4DE119
+    name = "(R/I-m $$) Live-Work W2W"
+    help "Mixed-use medium wealth wall-to-wall: homes with workshops. 75% of the floor space is homes (R $$), 25% small manufacturing (I-m jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE014
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 22.5)))
+    let Cap3 = max(1, 2 + int(BiasedVol * 0.25 / (3 * 30)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 14.43
+    let AirPollutionFactor = 0.006 * 7.0 / 9.0
+    let WaterPollutionFactor = 0.003 * 7.0 / 9.0
+    let GarbagePollutionFactor = 0.003 * 7.0 / 9.0
+    let PowerConsumedFactor = 0.0074999
+    let WaterConsumedFactor = 0.02
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE203  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x2
+    occupant_types = [0x1010, 0x1020, 0x4300]
+    default occupant_groups = [
+        0x1000, 0x11020, 0x5C4DE000, 0x5C4DE010, 0x5C4DE014, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00B05
+    ]
+    exemplar_category = 0x5C4DE119  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x1020, Cap2, 0x4300, Cap3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category r_i_a_low_farmstead_w2w in mixed_use_residential {
+    id   = 0x5C4DE11A
+    name = "(R/I-a $) Farmstead W2W"
+    help "Mixed-use low wealth wall-to-wall: a farmhouse with a small farm. 75% of the floor space is homes (R $), 25% agriculture (I-a jobs).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE015
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00B05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 12.42))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.75 + BiasedVol * 0.75 / (3 * 12.42)))
+    let Cap2 = max(1, 2 + int(BiasedVol * 0.25 / (3 * 250)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 13.59
+    let AirPollutionFactor = 0.005
+    let WaterPollutionFactor = 0.002
+    let GarbagePollutionFactor = 0.003
+    let PowerConsumedFactor = 0.0041999
+    let WaterConsumedFactor = 0.01
+    let WaterConsumedConstant = 1.0
+
+    query_exemplar_guid := 0x5C4DE204  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x6A63BBA2
+    default sfx_query_sound_decayed = 0xA8916C8
+    default sfx_query_sound_abandoned = 0x4A890F5B
+    purpose = 0x1
+    wealth = 0x1
+    occupant_types = [0x1010, 0x4100]
+    default occupant_groups = [
+        0x1000, 0x11010, 0x5C4DE000, 0x5C4DE010, 0x5C4DE015, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE, 0xB5C00B05
+    ]
+    exemplar_category = 0x5C4DE11A  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x1010, Cap1, 0x4100, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category mixed_use_commercial in mixed_use_r_c_i {
+    id   = 0x5C4DE120
+    name = "Mixed-Use Commercial"
+    icon = "img_com.gif"
+    help "This selection will filter the display to only show mixed-use growables that grow as commercial (Purpose Services or Office) in commercial zones."
+
+    find { occupant_groups has 0x5C4DE020 }
+}
+
+category cs_r_low_wealth in mixed_use_commercial {
+    id   = 0x5C4DE121
+    name = "(CS/R $) Low Wealth"
+    help "Mixed-use low wealth: shops with apartments. 60% of the floor space is shops (CS $ jobs), 40% homes (R $).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE021 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 12.42)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 7.659996
+    let AirPollutionFactor = 0.01
+    let WaterPollutionFactor = 0.005
+    let GarbagePollutionFactor = 0.03
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE205  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x1
+    occupant_types = [0x3110, 0x1010]
+    default occupant_groups = [
+        0x1001, 0x13110, 0x11010, 0x5C4DE000, 0x5C4DE020, 0x5C4DE021, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE121  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x1010, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category cs_r_medium_wealth in mixed_use_commercial {
+    id   = 0x5C4DE122
+    name = "(CS/R $$) Medium Wealth"
+    help "Mixed-use medium wealth: shops with apartments. 60% of the floor space is shops (CS $$ jobs), 40% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE022 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 40.0)))
+    let Cap3 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 8.579998
+    let AirPollutionFactor = 0.015 * 5.0 / 8.0
+    let WaterPollutionFactor = 0.01 * 5.0 / 8.0
+    let GarbagePollutionFactor = 0.02 * 5.0 / 8.0
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.24
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid := 0x5C4DE206  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x2
+    occupant_types = [0x3110, 0x3120, 0x1020]
+    default occupant_groups = [
+        0x1001, 0x13120, 0x11020, 0x5C4DE000, 0x5C4DE020, 0x5C4DE022, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE122  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x3120, Cap2, 0x1020, Cap3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category cs_r_high_wealth in mixed_use_commercial {
+    id   = 0x5C4DE123
+    name = "(CS/R $$$) High Wealth"
+    help "Mixed-use high wealth: shops with apartments. 60% of the floor space is shops (CS $$$ jobs), 40% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE023 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 40.0)))
+    let Cap3 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 100.0)))
+    let Cap4 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 9.72
+    let AirPollutionFactor = 0.015 * 9.0 / 20.0
+    let WaterPollutionFactor = 0.01 * 9.0 / 20.0
+    let GarbagePollutionFactor = 0.02 * 9.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 6.0
+
+    query_exemplar_guid := 0x5C4DE207  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x3
+    occupant_types = [0x3110, 0x3120, 0x3130, 0x1030]
+    default occupant_groups = [
+        0x1001, 0x13130, 0x11030, 0x5C4DE000, 0x5C4DE020, 0x5C4DE023, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE123  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x3120, Cap2, 0x3130, Cap3, 0x1030, Cap4]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category co_r_medium_wealth in mixed_use_commercial {
+    id   = 0x5C4DE124
+    name = "(CO/R $$) Medium Wealth"
+    help "Mixed-use medium wealth: offices with apartments. 60% of the floor space is offices (CO $$ jobs), 40% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE024 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 22.5)))
+    let Cap2 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0999997)
+    let BuildingValueFactor = 6.989995
+    let AirPollutionFactor = 0.004
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.002
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 10.0
+
+    query_exemplar_guid := 0x5C4DE206  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x2
+    occupant_types = [0x3320, 0x1020]
+    default occupant_groups = [
+        0x1001, 0x13320, 0x11020, 0x5C4DE000, 0x5C4DE020, 0x5C4DE024, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE124  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3320, Cap1, 0x1020, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category co_r_high_wealth in mixed_use_commercial {
+    id   = 0x5C4DE125
+    name = "(CO/R $$$) High Wealth"
+    help "Mixed-use high wealth: offices with apartments. 60% of the floor space is offices (CO $$$ jobs), 40% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE025 }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 22.5)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 32.169998)))
+    let Cap3 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 7.82
+    let AirPollutionFactor = 0.005 * 17.0 / 20.0
+    let WaterPollutionFactor = 0.005 * 17.0 / 20.0
+    let GarbagePollutionFactor = 0.002 * 17.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.3
+    let WaterConsumedConstant = 15.0
+
+    query_exemplar_guid := 0x5C4DE207  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x3
+    occupant_types = [0x3320, 0x3330, 0x1030]
+    default occupant_groups = [
+        0x1001, 0x13330, 0x11030, 0x5C4DE000, 0x5C4DE020, 0x5C4DE025, 0x2000, 0x2001, 0x2002, 0x2003
+    ]
+    exemplar_category = 0x5C4DE125  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3320, Cap1, 0x3330, Cap2, 0x1030, Cap3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category cs_r_low_wealth_w2w in mixed_use_commercial {
+    id   = 0x5C4DE126
+    name = "(CS/R $) Low Wealth W2W"
+    help "Mixed-use low wealth wall-to-wall: shops with apartments. 60% of the floor space is shops (CS $ jobs), 40% homes (R $).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE021
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 12.42)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0)
+    let BuildingValueFactor = 7.659996
+    let AirPollutionFactor = 0.01
+    let WaterPollutionFactor = 0.005
+    let GarbagePollutionFactor = 0.03
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 2.0
+
+    query_exemplar_guid := 0x5C4DE205  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x1
+    occupant_types = [0x3110, 0x1010]
+    default occupant_groups = [
+        0x1001, 0x13110, 0x11010, 0x5C4DE000, 0x5C4DE020, 0x5C4DE021, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00A05
+    ]
+    exemplar_category = 0x5C4DE126  # Examplar Category
+    flammability = 45
+    pollution_radii = [5, 5, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x1010, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category cs_r_medium_wealth_w2w in mixed_use_commercial {
+    id   = 0x5C4DE127
+    name = "(CS/R $$) Medium Wealth W2W"
+    help "Mixed-use medium wealth wall-to-wall: shops with apartments. 60% of the floor space is shops (CS $$ jobs), 40% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE022
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 40.0)))
+    let Cap3 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.099997)
+    let BuildingValueFactor = 8.579998
+    let AirPollutionFactor = 0.015 * 5.0 / 8.0
+    let WaterPollutionFactor = 0.01 * 5.0 / 8.0
+    let GarbagePollutionFactor = 0.02 * 5.0 / 8.0
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.24
+    let WaterConsumedConstant = 4.0
+
+    query_exemplar_guid := 0x5C4DE206  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x2
+    occupant_types = [0x3110, 0x3120, 0x1020]
+    default occupant_groups = [
+        0x1001, 0x13120, 0x11020, 0x5C4DE000, 0x5C4DE020, 0x5C4DE022, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00A05
+    ]
+    exemplar_category = 0x5C4DE127  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x3120, Cap2, 0x1020, Cap3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category cs_r_high_wealth_w2w in mixed_use_commercial {
+    id   = 0x5C4DE128
+    name = "(CS/R $$$) High Wealth W2W"
+    help "Mixed-use high wealth wall-to-wall: shops with apartments. 60% of the floor space is shops (CS $$$ jobs), 40% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE023
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 10.0))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 10.0)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 40.0)))
+    let Cap3 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 100.0)))
+    let Cap4 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 9.72
+    let AirPollutionFactor = 0.015 * 9.0 / 20.0
+    let WaterPollutionFactor = 0.01 * 9.0 / 20.0
+    let GarbagePollutionFactor = 0.02 * 9.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.25
+    let WaterConsumedConstant = 6.0
+
+    query_exemplar_guid := 0x5C4DE207  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0x2A8916AB
+    purpose = 0x2
+    wealth = 0x3
+    occupant_types = [0x3110, 0x3120, 0x3130, 0x1030]
+    default occupant_groups = [
+        0x1001, 0x13130, 0x11030, 0x5C4DE000, 0x5C4DE020, 0x5C4DE023, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00A05
+    ]
+    exemplar_category = 0x5C4DE128  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3110, Cap1, 0x3120, Cap2, 0x3130, Cap3, 0x1030, Cap4]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category co_r_medium_wealth_w2w in mixed_use_commercial {
+    id   = 0x5C4DE129
+    name = "(CO/R $$) Medium Wealth W2W"
+    help "Mixed-use medium wealth wall-to-wall: offices with apartments. 60% of the floor space is offices (CO $$ jobs), 40% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE024
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 22.5)))
+    let Cap2 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.0999997)
+    let BuildingValueFactor = 6.989995
+    let AirPollutionFactor = 0.004
+    let WaterPollutionFactor = 0.004
+    let GarbagePollutionFactor = 0.002
+    let PowerConsumedFactor = 0.019999
+    let WaterConsumedFactor = 0.2
+    let WaterConsumedConstant = 10.0
+
+    query_exemplar_guid := 0x5C4DE206  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x2
+    occupant_types = [0x3320, 0x1020]
+    default occupant_groups = [
+        0x1001, 0x13320, 0x11020, 0x5C4DE000, 0x5C4DE020, 0x5C4DE024, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00A05
+    ]
+    exemplar_category = 0x5C4DE129  # Examplar Category
+    flammability = 40
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x3320, Cap1, 0x1020, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category co_r_high_wealth_w2w in mixed_use_commercial {
+    id   = 0x5C4DE12A
+    name = "(CO/R $$$) High Wealth W2W"
+    help "Mixed-use high wealth wall-to-wall: offices with apartments. 60% of the floor space is offices (CO $$$ jobs), 40% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE025
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xB5C00A05
+    }
+
+    let BaseCapacity = round(3 + BiasedVol / (3 * 22.5))
+    let BiasedBC = int(round(min(5000.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 5000.0))))
+    let Cap1 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 22.5)))
+    let Cap2 = max(1, round(3 * 0.6 + BiasedVol * 0.6 / (3 * 32.169998)))
+    let Cap3 = max(1, round(3 * 0.4 + BiasedVol * 0.4 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
+    let BuildingValueFactor = 7.82
+    let AirPollutionFactor = 0.005 * 17.0 / 20.0
+    let WaterPollutionFactor = 0.005 * 17.0 / 20.0
+    let GarbagePollutionFactor = 0.002 * 17.0 / 20.0
+    let PowerConsumedFactor = 0.028
+    let WaterConsumedFactor = 0.3
+    let WaterConsumedConstant = 15.0
+
+    query_exemplar_guid := 0x5C4DE207  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BDEB
+    purpose = 0x3
+    wealth = 0x3
+    occupant_types = [0x3320, 0x3330, 0x1030]
+    default occupant_groups = [
+        0x1001, 0x13330, 0x11030, 0x5C4DE000, 0x5C4DE020, 0x5C4DE025, 0x2000, 0x2001, 0x2002, 0x2003, 0xB5C00DDE,
+        0xB5C00A05
+    ]
+    exemplar_category = 0x5C4DE12A  # Examplar Category
+    flammability = 35
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x3320, Cap1, 0x3330, Cap2, 0x1030, Cap3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category mixed_use_industrial in mixed_use_r_c_i {
+    id   = 0x5C4DE130
+    name = "Mixed-Use Industrial"
+    icon = "img_ind.gif"
+    help "This selection will filter the display to only show mixed-use growables that grow as industry or agriculture (Purpose Agriculture, Manufacturing or High Tech) in industrial and agricultural zones."
+
+    find { occupant_groups has 0x5C4DE030 }
+}
+
+category i_a_r_low_farm_with_farmhouse in mixed_use_industrial {
+    id   = 0x5C4DE131
+    name = "(I-a/R $) Farm with Farmhouse"
+    help "Mixed-use agriculture: a farm with the farmer's home. 85% of the floor space is agriculture (I-a jobs), 15% homes (R $). Uses the I-a field lots.  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE031 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 250))
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.85 / (3 * 250)))
+    let Cap2 = max(1, round(3 * 0.15 + BiasedVol * 0.15 / (3 * 12.42)))
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE208  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xAA8A4B05
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = [0x4100, 0x1010]
+    default occupant_groups = [0x1002, 0x14100, 0x3002, 0x11010, 0x5C4DE000, 0x5C4DE030, 0x5C4DE031]
+    exemplar_category = 0x5C4DE131  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, Cap1, 0x1010, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_m_r_medium_workshop_with_flats in mixed_use_industrial {
+    id   = 0x5C4DE132
+    name = "(I-m/R $$) Workshop with Flats"
+    help "Mixed-use manufacturing: workshops with flats. 70% of the floor space is manufacturing (I-m jobs), 30% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE032 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 30))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.7 / (3 * 30)))
+    let Cap2 = max(1, round(3 * 0.3 + BiasedVol * 0.3 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.599997)
+    let BuildingValueFactor = 7.63
+    let AirPollutionFactor = 0.06
+    let WaterPollutionFactor = 0.04
+    let GarbagePollutionFactor = 0.01
+    let PowerConsumedFactor = 0.06
+    let WaterConsumedFactor = 0.9
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE209  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x7
+    wealth = 0x2
+    occupant_types = [0x4300, 0x1020]
+    default occupant_groups = [0x1002, 0x14300, 0x11020, 0x5C4DE000, 0x5C4DE030, 0x5C4DE032]
+    exemplar_category = 0x5C4DE132  # Examplar Category
+    flammability = 70
+    pollution_radii = [9, 13, 0, 0]
+    capacity_satisfied = [0x4300, Cap1, 0x1020, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_ht_r_high_tech_campus in mixed_use_industrial {
+    id   = 0x5C4DE133
+    name = "(I-ht/R $$$) Tech Campus"
+    help "Mixed-use high tech: a research campus with residences. 70% of the floor space is high tech (I-ht jobs), 30% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE033 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 25))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.7 / (3 * 25)))
+    let Cap2 = max(1, round(3 * 0.3 + BiasedVol * 0.3 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.9)
+    let BuildingValueFactor = 7.86
+    let AirPollutionFactor = 0.025
+    let WaterPollutionFactor = 0.01
+    let GarbagePollutionFactor = 0.008
+    let PowerConsumedFactor = 0.18
+    let WaterConsumedFactor = 0.17
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE20A  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x8
+    wealth = 0x3
+    occupant_types = [0x4400, 0x1030]
+    default occupant_groups = [0x1002, 0x14400, 0x11030, 0x5C4DE000, 0x5C4DE030, 0x5C4DE033]
+    exemplar_category = 0x5C4DE133  # Examplar Category
+    flammability = 45
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x4400, Cap1, 0x1030, Cap2]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_a_r_low_farm_with_farmhouse_w2w in mixed_use_industrial {
+    id   = 0x5C4DE134
+    name = "(I-a/R $) Farm with Farmhouse W2W"
+    help "Mixed-use agriculture wall-to-wall: a farm with the farmer's home. 85% of the floor space is agriculture (I-a jobs), 15% homes (R $). Uses the I-a field lots.  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE031
+        occupant_groups has 0xB5C00DDE
+    }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 250))
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.85 / (3 * 250)))
+    let Cap2 = max(1, round(3 * 0.15 + BiasedVol * 0.15 / (3 * 12.42)))
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE208  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xAA8A4B05
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = [0x4100, 0x1010]
+    default occupant_groups = [0x1002, 0x14100, 0x3002, 0x11010, 0x5C4DE000, 0x5C4DE030, 0x5C4DE031, 0xB5C00DDE]
+    exemplar_category = 0x5C4DE134  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, Cap1, 0x1010, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_m_r_medium_workshop_with_flats_w2w in mixed_use_industrial {
+    id   = 0x5C4DE135
+    name = "(I-m/R $$) Workshop with Flats W2W"
+    help "Mixed-use manufacturing wall-to-wall: workshops with flats. 70% of the floor space is manufacturing (I-m jobs), 30% homes (R $$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE032
+        occupant_groups has 0xB5C00DDE
+    }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 30))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.7 / (3 * 30)))
+    let Cap2 = max(1, round(3 * 0.3 + BiasedVol * 0.3 / (3 * 22.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.599997)
+    let BuildingValueFactor = 7.63
+    let AirPollutionFactor = 0.06
+    let WaterPollutionFactor = 0.04
+    let GarbagePollutionFactor = 0.01
+    let PowerConsumedFactor = 0.06
+    let WaterConsumedFactor = 0.9
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE209  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x7
+    wealth = 0x2
+    occupant_types = [0x4300, 0x1020]
+    default occupant_groups = [0x1002, 0x14300, 0x11020, 0x5C4DE000, 0x5C4DE030, 0x5C4DE032, 0xB5C00DDE]
+    exemplar_category = 0x5C4DE135  # Examplar Category
+    flammability = 70
+    pollution_radii = [9, 13, 0, 0]
+    capacity_satisfied = [0x4300, Cap1, 0x1020, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_ht_r_high_tech_campus_w2w in mixed_use_industrial {
+    id   = 0x5C4DE136
+    name = "(I-ht/R $$$) Tech Campus W2W"
+    help "Mixed-use high tech wall-to-wall: a research campus with residences. 70% of the floor space is high tech (I-ht jobs), 30% homes (R $$$).  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE033
+        occupant_groups has 0xB5C00DDE
+    }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 25))
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.7 / (3 * 25)))
+    let Cap2 = max(1, round(3 * 0.3 + BiasedVol * 0.3 / (3 * 51.5)))
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.9)
+    let BuildingValueFactor = 7.86
+    let AirPollutionFactor = 0.025
+    let WaterPollutionFactor = 0.01
+    let GarbagePollutionFactor = 0.008
+    let PowerConsumedFactor = 0.18
+    let WaterConsumedFactor = 0.17
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE20A  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x8
+    wealth = 0x3
+    occupant_types = [0x4400, 0x1030]
+    default occupant_groups = [0x1002, 0x14400, 0x11030, 0x5C4DE000, 0x5C4DE030, 0x5C4DE033, 0xB5C00DDE]
+    exemplar_category = 0x5C4DE136  # Examplar Category
+    flammability = 45
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x4400, Cap1, 0x1030, Cap2]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_a_r_cs_low_farm_with_farmhouse_and_farm_shop in mixed_use_industrial {
+    id   = 0x5C4DE137
+    name = "(I-a/R/CS $) Farm with Farmhouse and Farm Shop"
+    help "Mixed-use agriculture: a farm with the farmer's home and a farm shop. 80% of the floor space is agriculture (I-a jobs), 10% homes (R $), 10% shop (CS $ jobs). Uses the I-a field lots.  To create this mixed-use plug-in drag a model to this category."
+
+    find { occupant_groups has 0x5C4DE034 }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 250))
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.8 / (3 * 250)))
+    let Cap2 = max(1, round(3 * 0.1 + BiasedVol * 0.1 / (3 * 12.42)))
+    let Cap3 = max(1, round(3 * 0.1 + BiasedVol * 0.1 / (3 * 10.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE20B  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xAA8A4B05
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = [0x4100, 0x1010, 0x3110]
+    default occupant_groups = [0x1002, 0x14100, 0x3002, 0x11010, 0x13110, 0x5C4DE000, 0x5C4DE030, 0x5C4DE034]
+    exemplar_category = 0x5C4DE137  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, Cap1, 0x1010, Cap2, 0x3110, Cap3]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}
+
+category i_a_r_cs_low_farm_with_farmhouse_and_farm_shop_w2w in mixed_use_industrial {
+    id   = 0x5C4DE138
+    name = "(I-a/R/CS $) Farm with Farmhouse and Farm Shop W2W"
+    help "Mixed-use agriculture wall-to-wall: a farm with the farmer's home and a farm shop. 80% of the floor space is agriculture (I-a jobs), 10% homes (R $), 10% shop (CS $ jobs). Uses the I-a field lots.  To create this mixed-use plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x5C4DE034
+        occupant_groups has 0xB5C00DDE
+    }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * 250))
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+    let Cap1 = max(1, 2 + int(BiasedVol * 0.8 / (3 * 250)))
+    let Cap2 = max(1, round(3 * 0.1 + BiasedVol * 0.1 / (3 * 12.42)))
+    let Cap3 = max(1, round(3 * 0.1 + BiasedVol * 0.1 / (3 * 10.0)))
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid := 0x5C4DE20B  # Query Exemplar: mixed-use query in CAM_UI.dat (secondary use through SC4QueryUIHooks)
+    default sfx_query_sound = 0xAA8A4B05
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = [0x4100, 0x1010, 0x3110]
+    default occupant_groups = [
+        0x1002, 0x14100, 0x3002, 0x11010, 0x13110, 0x5C4DE000, 0x5C4DE030, 0x5C4DE034, 0xB5C00DDE
+    ]
+    exemplar_category = 0x5C4DE138  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, Cap1, 0x1010, Cap2, 0x3110, Cap3]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    allow_joint_occupancy := true  # Allow Joint Occupancy: SC4SIM.dll MixedOccupancy fills every class of Capacity Satisfied
+}

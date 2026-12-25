@@ -1,0 +1,814 @@
+category power in ploppable {
+    id   = 0x4cb23866
+    name = "Power"
+    icon = "img_power.gif"
+    help "This selection will filter the display to only show Power plug-ins.  To create a Power plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on the power plant lots."
+
+    find { occupant_groups has 0x1400 }
+
+    let PowerCostPerMW = 1.0 * CostPerResident  # 0.25 x CostPerResident per resident at 0.25 MW per resident; with FuelFactor the cost per MW matches the Maxis plants on average (coal 0.042, oil 0.086, gas 0.13, nuclear 0.19, solar 0.20)
+
+    age_to_maintenance_cost_multiplier_response_curve := [
+        0.0, 1.0, 0.4, 1.03, 0.5, 1.05, 0.65, 1.15, 0.75, 1.3, 0.85, 1.55, 0.9, 1.85, 1.0, 3.0
+    ]
+    bulldoze_cost = max(BCost, 5)
+    default wealth = 0x2
+    demand_created = [0x2010, Jobs1, 0x2020, Jobs2, 0x2030, Jobs3, 0x1810, Jobs1, 0x1820, Jobs2, 0x1830, Jobs3]
+    pollution_at_center = [
+        int(PowerOutput * AirPollutionFactor), int(PowerOutput * WaterPollutionFactor), int(PowerOutput *
+        GarbagePollutionFactor), 0
+    ]
+    power_generated = PowerOutput
+    query_exemplar_guid = QueryForPower
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    plop_cost = max(PCost, 250)
+    hard_failure_type := 0x3
+    age_to_output_level_response_curve := [
+        0.0, 1.0, 0.4, 0.95, 0.5, 0.92, 0.6, 0.86, 0.7, 0.77, 0.8, 0.6, 0.9, 0.35, 1.0, 0.0
+    ]
+    item_order = ItemOrderForPower
+    default occupant_groups = [0x1004, 0x1400]
+    default sfx_query_sound = 0xAA8B7CB7
+    water_consumed = 5 * int(PowerOutput * WaterConsumedFactor / 5)
+    default sfx_default_plop_sound = 0x6A5EC589
+    default sfx_ambience_good_sound = 0x69DC1C2E
+    soft_failure_threshold := 0.9
+    hard_failure_threshold := 1.0
+    budget_item_department := 0x8910BC8A
+    budget_item_line := 0x0
+    budget_item_purpose := 0xCA58E540
+    budget_item_cost = max(MCost, 25)
+}
+
+category coal in power {
+    id   = 0x4cb33871
+    name = "Coal"
+
+    find {
+        power_plant_type has 1
+        occupant_groups has 0x1946409F
+    }
+
+    let PowerOutput = 100 * int(1 + 0.065 * volume / 100.0)
+    let PaybackFuel = 60  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 0.6
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.07 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 125.0)
+    let Jobs1 = 1 + int(CivicJobs * 30 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 16 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 2 / 48.0)
+    let AirPollutionFactor = 1 / 30.0
+    let WaterPollutionFactor = 1 / 40.0
+    let GarbagePollutionFactor = 1 / 240.0
+    let WaterConsumedFactor = 1 / 120.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x4A4C43E5
+    power_plant_type := 0x1
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -150.0
+    default sfx_activate_sound = 0xAA4C4718
+    pollution_radii := [16.0, 14.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x2A4C43BD
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0x1946409F, 0x18E64EA5]
+    building_submenus := 0xA11C9DB6  # OccupantGroups for SubMenu
+    extended_power_type := 0xB0C1D6F9
+}
+
+category nuclear_fusion in power {
+    id   = 0x4cb43872
+    name = "Nuclear Fusion"
+
+    find {
+        power_plant_type has 2
+        occupant_groups has 0xB680D7E0
+    }
+
+    let PowerOutput = 100 * int(1 + 1.7 * volume / 100.0)
+    let PaybackFuel = 80  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.25
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.09 * PowerOutput / 10.0) / 5
+    let CivicJobs = int(PowerOutput / 250.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/1000.))
+    let Jobs1 = 1 + int(CivicJobs * 10 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 23 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 1 / 5000.0
+    let WaterPollutionFactor = 1 / 6000.0
+    let GarbagePollutionFactor = 1 / 4500.0
+    let WaterConsumedFactor = 1 / 38.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x8A890D15
+    power_plant_type := 0x2
+    flammability := 0x50
+    default sfx_activate_sound = 0x2A4C42B3
+    pollution_radii := [3.0, 4.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x4A4C42D4
+    age_degradation_rate := 0.00083333
+    default occupant_groups = [0x1004, 0x1400, 0xB680D7E0, 0x18E64EA5]
+    building_submenus := 0x67B10537  # OccupantGroups for SubMenu
+    extended_power_type := 0xF5DAF839
+}
+
+category natural_gas in power {
+    id   = 0x4cb53873
+    name = "Natural Gas"
+
+    find {
+        power_plant_type has 3
+        occupant_groups has 0x5512235E
+    }
+
+    let PowerOutput = 100 * int(1 + 0.06 * volume / 100.0)
+    let PaybackFuel = 20  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 0.9
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.14 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # gas plants are the least staffed per MW (a 565 MW combined cycle plant needs about 27 people); was /200
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 50.0
+    let WaterPollutionFactor = 1 / 45.0
+    let GarbagePollutionFactor = 1 / 150.0
+    let WaterConsumedFactor = 1 / 150.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x6A890D99
+    power_plant_type := 0x3
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -75.0
+    default sfx_activate_sound = 0xCA4C4395
+    pollution_radii := [12.0, 12.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x6A4C467C
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0x5512235E, 0x7283DCD7]
+    building_submenus := 0xD2430E09  # OccupantGroups for SubMenu
+    extended_power_type := 0x5D4CE371
+}
+
+category electric_generator in power {
+    id   = 0x0a11419c
+    name = "Electric Generator"
+
+    find { occupant_groups has 0xB075C142 }
+
+    let PowerOutput = 50 * int(1 + 0.03 * volume)
+    let PaybackFuel = 20  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.2
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.14 * PowerOutput / 10.0)
+    let CivicJobs = int(PowerOutput / 200.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/60.))
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 50.0
+    let WaterPollutionFactor = 1 / 45.0
+    let GarbagePollutionFactor = 1 / 150.0
+    let WaterConsumedFactor = 1 / 150.0
+
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x6A890D99
+    power_plant_type := 0x3
+    flammability := 0x64
+    health_effect_radius := 4.0
+    health_effect_strength := -1.0
+    default sfx_activate_sound = 0x5F860F09
+    pollution_radii := [12.0, 12.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x6A4C467C
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0xB075C142]
+    building_submenus := 0x14D53C20  # OccupantGroups for SubMenu
+    extended_power_type := 0xEA9F7384
+}
+
+category nuclear_fission in power {
+    id   = 0x4cb63875
+    name = "Nuclear Fission"
+
+    find {
+        power_plant_type has 5
+        occupant_groups has 0xA945A10D
+    }
+
+    let PowerOutput = 100 * int(1 + 5.55 * volume ^ 0.8 / 100.0)
+    let PaybackFuel = 80  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.1
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.11 * PowerOutput / 10.0) / 5
+    let CivicJobs = int(PowerOutput / 100.0)  # nuclear plants are the most staffed per MW (0.6-0.9 staff per MW); was /125
+    let Jobs1 = 1 + int(CivicJobs * 20 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 20 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 8 / 48.0)
+    let AirPollutionFactor = 1 / 1600.0
+    let WaterPollutionFactor = 1 / 350.0
+    let GarbagePollutionFactor = 1 / 1000.0
+    let WaterConsumedFactor = 1 / 18.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x4A4C444B
+    power_plant_type := 0x5
+    flammability := 0x50
+    default sfx_activate_sound = 0xEA4C4755
+    pollution_radii := [4.0, 5.0, 0.0, 0.0]
+    health_effect_radius := 12.0
+    hard_failure_type := 0x4
+    health_effect_strength := -50.0
+    occupant_groups := [0x1004, 0x1400, 0x1403, 0x1928, 0xA945A10D, 0x18E64EA5]
+    radiation_spew_intensity := 3200.0
+    radiation_spew_radius := 15.0
+    default sfx_ambience_good_sound = 0xCA4C440F
+    age_degradation_rate := 0.00069444
+    building_submenus := 0x50658ACB  # OccupantGroups for SubMenu
+    extended_power_type := 0xD8B65889
+}
+
+category oil in power {
+    id   = 0x4cb73876
+    name = "Oil"
+
+    find {
+        power_plant_type has 6
+        occupant_groups has 0xD6B169D9
+    }
+
+    let PowerOutput = 100 * int(1 + 0.05 * volume / 100.0)
+    let PaybackFuel = 30  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 0.75
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.11 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 150.0)
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 45.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 280.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0xAA4C4370
+    power_plant_type := 0x6
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -125.0
+    default sfx_activate_sound = 0xEA4C4790
+    pollution_radii := [14.0, 14.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x69DC1C2E
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0xD6B169D9, 0x7283DCD7]
+    building_submenus := 0xE30B61A4  # OccupantGroups for SubMenu
+    extended_power_type := 0x45DEA4F8
+}
+
+category biomass in power {
+    id   = 0xc6522034
+    name = "Biomass"
+
+    find { occupant_groups has 0x36CA5093 }
+
+    let PowerOutput = 100 * int(1 + 0.035 * volume / 100.0)
+    let PaybackFuel = 40  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 0.9
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.11 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 125.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 45.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 280.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x6A890D99
+    power_plant_type := 0x6
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -20.0
+    default sfx_activate_sound = 0x5F860F08
+    pollution_radii := [12.0, 12.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x6A4C467C
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0x36CA5093, 0x18E64EA5]
+    building_submenus := 0xCCD6C93C  # OccupantGroups for SubMenu
+    extended_power_type := 0x9BE9788B
+}
+
+category hydroelectric in power {
+    id   = 0x0019f0ed
+    name = "Hydroelectric"
+
+    find { occupant_groups has 0x8765D979 }
+
+    let PowerOutput = 100 * int(1 + 0.04 * volume / 100.0)
+    let PaybackFuel = 80  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 0.8
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.11 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 45.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 280.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0xAA4C4370
+    power_plant_type := 0x3
+    flammability := 0x64
+    default sfx_activate_sound = 0x5F860F04
+    pollution_radii := [14.0, 14.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x69DC1C2E
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0x8765D979, 0x18E64EA5]
+    building_submenus := 0x34872AFE  # OccupantGroups for SubMenu
+    extended_power_type := 0xA8B2E1C
+}
+
+category geothermal in power {
+    id   = 0xa8b37eb4
+    name = "Geothermal"
+
+    find { occupant_groups has 0x1F221780 }
+
+    let PowerOutput = 100 * int(1 + 0.04 * volume / 100.0)
+    let PaybackFuel = 60  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.0
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.11 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 45.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 280.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0xAA4C4370
+    power_plant_type := 0x3
+    flammability := 0x64
+    default sfx_activate_sound = 0x5F860F05
+    pollution_radii := [14.0, 14.0, 0.0, 0.0]
+    default sfx_ambience_good_sound = 0x69DC1C2E
+    age_degradation_rate := 0.00055556
+    default occupant_groups = [0x1004, 0x1400, 0x1F221780, 0x18E64EA5]
+    building_submenus := 0xCDE0316B  # OccupantGroups for SubMenu
+    extended_power_type := 0xA4FFC9DA
+}
+
+category solar in power {
+    id   = 0x4cb83877
+    name = "Solar"
+
+    find {
+        power_plant_type has 7
+        occupant_groups has 0x7134683C
+    }
+
+    let PowerOutput = 100 * int(1 + 0.05 * volume / 100.0)
+    let PaybackFuel = 60  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.5
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.25 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 250.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 15 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 18 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 1 / 1000.0
+    let WaterPollutionFactor = 1 / 1000.0
+    let GarbagePollutionFactor = 1 / 450.0
+    let WaterConsumedFactor = 1 / 1000.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x8A4C4443
+    power_plant_type := 0x7
+    flammability := 0x32
+    default sfx_activate_sound = 0xA4C44BF
+    pollution_radii := [3.0, 3.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_ambience_good_sound = 0x6A4C4406
+    age_degradation_rate := 0.00041667
+    default occupant_groups = [0x1004, 0x1400, 0x7134683C, 0xBADB9AC]
+    building_submenus := 0xC7A83E6  # OccupantGroups for SubMenu
+    extended_power_type := 0xA934E93E
+}
+
+category microwave in power {
+    id   = 0xa6418c2b
+    name = "Microwave"
+
+    find {
+        power_plant_type has 4
+        occupant_groups has 0xCED62DC
+    }
+
+    let PowerOutput = 100 * int(1 + 5.5 * volume / 100.0) / 10
+    let PaybackFuel = 60  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.6
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.25 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 15 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 18 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 1 / 1000.0
+    let WaterPollutionFactor = 1 / 1000.0
+    let GarbagePollutionFactor = 1 / 450.0
+    let WaterConsumedFactor = 1 / 1000.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x8A4C4443
+    power_plant_type := 0x4
+    flammability := 0x32
+    default sfx_activate_sound = 0x5F860F03
+    pollution_radii := [3.0, 3.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_ambience_good_sound = 0x6A4C4406
+    age_degradation_rate := 0.00041667
+    default occupant_groups = [0x1004, 0x1400, 0xCED62DC, 0x7283DCD7]
+    building_submenus := 0x44FD9388  # OccupantGroups for SubMenu
+    extended_power_type := 0x3D5C8FD
+}
+
+category wind in power {
+    id   = 0x4cb93879
+    name = "Wind"
+
+    find {
+        power_plant_type has 9
+        occupant_groups has 0xC78E0054
+    }
+
+    let PowerOutput = 100 * int(1 + 0.5 * volume / 100.0)
+    let PaybackFuel = 60  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.5
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.1 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 15 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 18 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 0
+    let WaterPollutionFactor = 0
+    let GarbagePollutionFactor = 0
+    let WaterConsumedFactor = 0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x6A4C4478
+    remove demand_created
+    power_plant_type := 0x9
+    flammability := 0xA
+    default sfx_activate_sound = 0x6A4C4490
+    pollution_radii := [0.0, 0.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_default_plop_sound = 0x4A5EC571
+    default sfx_ambience_good_sound = 0x2A4C445C
+    age_degradation_rate := 0.00041667
+    default occupant_groups = [0x1004, 0x1400, 0xC78E0054, 0xBADB9AC]
+    building_submenus := 0xA99B3326  # OccupantGroups for SubMenu
+    extended_power_type := 0x9E43F5C9
+}
+
+category tidal_and_wave in power {
+    id   = 0xe62a390b
+    name = "Tidal and Wave"
+
+    find { occupant_groups has 0xF0D606AC }
+
+    let PowerOutput = 100 * int(1 + 0.5 * volume / 100.0)
+    let PaybackFuel = 70  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.4
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.1 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 300.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/150.))
+    let Jobs1 = 1 + int(CivicJobs * 15 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 18 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 0
+    let WaterPollutionFactor = 0
+    let GarbagePollutionFactor = 0
+    let WaterConsumedFactor = 0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0x6A4C4478
+    remove demand_created
+    power_plant_type := 0x9
+    flammability := 0xA
+    default sfx_activate_sound = 0x5F860F02
+    pollution_radii := [0.0, 0.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_default_plop_sound = 0x4A5EC571
+    default sfx_ambience_good_sound = 0x2A4C445C
+    age_degradation_rate := 0.00041667
+    default occupant_groups = [0x1004, 0x1400, 0xF0D606AC, 0xBADB9AC]
+    building_submenus := 0x60B9298D  # OccupantGroups for SubMenu
+    extended_power_type := 0x951653B7
+}
+
+category power_storage in power {
+    id   = 0x5eb12af6
+    name = "Power Storage"
+
+    find { occupant_groups has 0x861A7248 }
+
+    let PowerOutput = 0
+    let PCost = 10 * int(volume / 200.0)
+    let MCost = 1 * int(volume / 2000.0)
+    let BCost = 5 * int(volume / 500.0)
+    let CivicJobs = 0
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+    let WaterConsumedFactor = 1 / 18.0
+
+    remove age_to_maintenance_cost_multiplier_response_curve
+    remove demand_created
+    remove power_generated
+    power_consumed = int(1 + BiasedBC * PowerConsumedFactor)  # Power Consumed (PopulationServed is not defined for storage)
+    default sfx_ambience_decayed_sound = 0x4A4C444B
+    power_plant_type := 0xF008CFAC
+    flammability := 0x14
+    default sfx_activate_sound = 0xEA4C4755
+    pollution_radii := [0.0, 0.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_ambience_good_sound = 0xCA4C440F
+    age_degradation_rate := 0.000555
+    default occupant_groups = [0x1004, 0x1400, 0x861A7248]
+    building_submenus := 0x64365D13  # OccupantGroups for SubMenu
+    extended_power_type := 0xF008CFAC
+}
+
+category waste_to_energy in power {
+    id   = 0xecb23861
+    name = "Waste To Energy"
+    help "This selection will filter the display to only show Waste to Energy plug-ins.  To create a Waste to Energy plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Up4x4_Waste To Energy."
+
+    find {
+        power_plant_type has 0x8
+        occupant_groups has 0x7A9BFD20
+    }
+
+    let PowerOutput = 100 * int(1 + 0.085 * volume / 100.0)
+    let PaybackFuel = 40  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.0
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.45 * PowerOutput / 10.0) / 2
+    let CivicJobs = int(PowerOutput / 100.0)
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 20.0
+    let WaterPollutionFactor = 1 / 25.0
+    let GarbagePollutionFactor = 0
+    let WaterConsumedFactor = 1 / 5.0
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    default sfx_ambience_decayed_sound = 0xEA4C448D
+    power_plant_type := 0x8
+    flammability := 0x60
+    query_exemplar_guid = QueryForWtoE
+    waste_to_energy_monthly_capacity = 10 * PowerOutput
+    health_effect_radius := 12.0
+    health_effect_strength := -100.0
+    default sfx_activate_sound = 0x4A4C47B0
+    pollution_radii := [20.0, 19.0, 0.0, 0.0]
+    item_order = ItemOrderForWtoE
+    default occupant_groups = [0x1004, 0x1400, 0x1402, 0xEC9175AA, 0x7A9BFD20, 0x18E64EA5]
+    default sfx_query_sound = 0x4A8B7CD2
+    default sfx_ambience_good_sound = 0xAA4C4467
+    age_degradation_rate := 0.00052083
+    building_submenus := 0x77A9FEEF  # OccupantGroups for SubMenu
+    extended_power_type := 0xC291E217
+}
+
+category high_voltage_transformers in power {
+    id   = 0xb98a80c4
+    name = "High Voltage Transformers"
+
+    find { occupant_groups has 0xED378A8E }
+
+    let PowerOutput = 0
+    let PCost = 10 * int(volume / 200.0)
+    let MCost = 1 * int(volume / 2000.0)
+    let BCost = 5 * int(volume / 500.0)
+    let CivicJobs = 0
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+
+    remove age_to_maintenance_cost_multiplier_response_curve
+    kva_rating = 1 * int(volume / 2)
+    default wealth = 0x0
+    remove demand_created
+    pollution_at_center := [0, 0, 0, 0]
+    remove power_generated
+    flammability := 0x0
+    query_exemplar_guid = QueryForPowerEyeCandy
+    plop_cost = max(PCost, 10)
+    remove hard_failure_type
+    remove age_to_output_level_response_curve
+    item_order = ItemOrderForPowerEyeCandy
+    water_consumed = 0
+    remove sfx_ambience_good_sound
+    remove age_degradation_rate
+    remove soft_failure_threshold
+    remove hard_failure_threshold
+    budget_item_purpose := 0xAA59670C
+    budget_item_cost = max(MCost, 1)
+    default occupant_groups = [0x1004, 0x1400, 0xED378A8E]
+    building_submenus := 0x4986B76  # OccupantGroups for SubMenu
+    extended_power_type := 0x535F049C
+}
+
+category medium_voltage_transformers in power {
+    id   = 0x227dcbff
+    name = "Medium Voltage Transformers"
+
+    find { occupant_groups has 0x1B823F5A }
+
+    let PowerOutput = 0
+    let PCost = 10 * int(volume / 200.0)
+    let MCost = 1 * int(volume / 2000.0)
+    let BCost = 5 * int(volume / 500.0)
+    let CivicJobs = 0
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+
+    remove age_to_maintenance_cost_multiplier_response_curve
+    kva_rating = 1 * int(volume / 2)
+    default wealth = 0x0
+    remove demand_created
+    pollution_at_center := [0, 0, 0, 0]
+    remove power_generated
+    flammability := 0x0
+    query_exemplar_guid = QueryForPowerEyeCandy
+    plop_cost = max(PCost, 10)
+    remove hard_failure_type
+    remove age_to_output_level_response_curve
+    item_order = ItemOrderForPowerEyeCandy
+    water_consumed = 0
+    remove sfx_ambience_good_sound
+    remove age_degradation_rate
+    remove soft_failure_threshold
+    remove hard_failure_threshold
+    budget_item_purpose := 0xAA59670C
+    budget_item_cost = max(MCost, 1)
+    default occupant_groups = [0x1004, 0x1400, 0x1B823F5A]
+    building_submenus := 0x4986B76  # OccupantGroups for SubMenu
+    extended_power_type := 0xEF2C3770
+}
+
+category low_voltage_transformers in power {
+    id   = 0x4a07c445
+    name = "Low Voltage Transformers"
+
+    find { occupant_groups has 0x215395E9 }
+
+    let PowerOutput = 0
+    let PCost = 10 * int(volume / 200.0)
+    let MCost = 1 * int(volume / 2000.0)
+    let BCost = 5 * int(volume / 500.0)
+    let CivicJobs = 0
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+
+    remove age_to_maintenance_cost_multiplier_response_curve
+    kva_rating = 1 * int(volume / 45)
+    default wealth = 0x0
+    remove demand_created
+    pollution_at_center := [0, 0, 0, 0]
+    remove power_generated
+    flammability := 0x0
+    query_exemplar_guid = QueryForPowerEyeCandy
+    plop_cost = max(PCost, 10)
+    remove hard_failure_type
+    remove age_to_output_level_response_curve
+    item_order = ItemOrderForPowerEyeCandy
+    water_consumed = 0
+    remove sfx_ambience_good_sound
+    remove age_degradation_rate
+    remove soft_failure_threshold
+    remove hard_failure_threshold
+    budget_item_purpose := 0xAA59670C
+    budget_item_cost = max(MCost, 1)
+    default occupant_groups = [0x1004, 0x1400, 0x215395E9]
+    building_submenus := 0xD86B3B3B  # OccupantGroups for SubMenu
+    extended_power_type := 0x867FCEC4
+}
+
+category auxiliary in power {
+    id   = 0x4cb9387A
+    name = "Auxiliary"
+
+    find { power_plant_type has 10 }
+
+    let PowerOutput = 100 * int(1 + 0.05 * volume ^ 0.8 / 100.0)
+    let PaybackFuel = 20  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let FuelFactor = 1.2
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+    let BCost = 10 * int(0.25 * PowerOutput / 10.0) / 10
+    let CivicJobs = int(PowerOutput / 200.0)  # staff per MW by technology: coal and nuclear plants have the most staff, gas, hydro and solar the fewest (was int(PowerOutput/30.))
+    let Jobs1 = 1 + int(CivicJobs * 20 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 20 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 8 / 48.0)
+    let AirPollutionFactor = 1 / 1600.0
+    let WaterPollutionFactor = 1 / 350.0
+    let GarbagePollutionFactor = 1 / 1000.0
+    let WaterConsumedFactor = 1 / 18.0
+
+    default sfx_ambience_decayed_sound = 0x4A4C444B
+    power_plant_type := 0xA
+    flammability := 0x14
+    default sfx_activate_sound = 0xEA4C4755
+    pollution_radii := [4.0, 5.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    default sfx_ambience_good_sound = 0xCA4C440F
+    age_degradation_rate := 0.000555
+    default occupant_groups = [0x1004, 0x1400, 0x7AB34F1B]
+    building_submenus := 0xD013F32D  # OccupantGroups for SubMenu
+}
+
+category power_eye_candy in power {
+    id   = 0x4cb9387E
+    name = "Power Eye-Candy"
+
+    find {
+    }
+
+    let PowerOutput = 0
+    let PCost = 10 * int(volume / 200.0)
+    let MCost = 1 * int(volume / 2000.0)
+    let BCost = 5 * int(volume / 500.0)
+    let CivicJobs = 0
+    let Jobs1 = 0
+    let Jobs2 = 0
+    let Jobs3 = 0
+
+    remove age_to_maintenance_cost_multiplier_response_curve
+    default wealth = 0x0
+    remove demand_created
+    pollution_at_center := [0, 0, 0, 0]
+    remove power_generated
+    flammability := 0x0
+    query_exemplar_guid = QueryForPowerEyeCandy
+    plop_cost = max(PCost, 10)
+    remove hard_failure_type
+    remove age_to_output_level_response_curve
+    item_order = ItemOrderForPowerEyeCandy
+    water_consumed = 0
+    remove sfx_ambience_good_sound
+    remove age_degradation_rate
+    remove soft_failure_threshold
+    remove hard_failure_threshold
+    budget_item_purpose := 0xAA59670C
+    budget_item_cost = max(MCost, 1)
+    default occupant_groups = [0x1004, 0x1400, 0xB2718077]
+    building_submenus := 0x1CA8FC65  # OccupantGroups for SubMenu
+}

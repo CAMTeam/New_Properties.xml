@@ -1,0 +1,518 @@
+category industrial in r_c_i {
+    id   = 0x8c8fbc0b
+    name = "Industrial"
+    icon = "img_ind.gif"
+    help "This selection will filter the display to only show Industrial plug-ins."
+
+    find {
+    }
+
+    let BaseCapacity = 2 + int(BiasedVol / (3 * flooragePerWorker))
+    let WaterConsumedConstant = 0.0
+
+    query_exemplar_guid = QueryForIndustrial  # Query Examplar
+}
+
+category i_a_agricultural_industry in industrial {
+    id   = 0x2caa4d2a
+    name = "(I-a) Agricultural Industry"
+    help "This selection will filter the display to only show Agricultrual plug-ins.  To create an Agricultural plug-in drag a model to this category."
+
+    find { occupant_groups has 0x14100 }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let flooragePerWorker = 250
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+
+    default sfx_query_sound = 0xAA8A4B05
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = 0x4100
+    exemplar_category = 0x2CAA4D2A  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, BaseCapacity]
+    occupant_groups = [0x1002, 0x14100, 0x3002]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+}
+
+category i_a_agricultural_industry_w2w in industrial {
+    id   = 0xc035b844
+    name = "(I-a) Agricultural Industry W2W"
+    help "This selection will filter the display to only show Agricultrual W2W plug-ins.  To create an Agricultural W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14100
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * height * 3.0)
+    let flooragePerWorker = 250
+    let BuildingValueFactor = 154.830001
+    let AirPollutionFactor = 0.125
+    let WaterPollutionFactor = 0.25
+    let GarbagePollutionFactor = 0.2
+    let PowerConsumedFactor = 0.4
+    let WaterConsumedFactor = 5.0
+    let BiasedBC = int(round(min(50.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 50.0))))
+
+    default sfx_query_sound = 0xAA8A4B05
+    purpose = 0x5
+    wealth = 0x1
+    occupant_types = 0x4100
+    exemplar_category = 0xC035B844  # Examplar Category
+    flammability = 50
+    pollution_radii = [5, 6, 0, 0]
+    capacity_satisfied = [0x4100, BaseCapacity]
+    occupant_groups = [0x1002, 0x14100, 0x3002, 0xB5C00DDE, 0xD02C802E]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+    field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
+}
+
+category i_d_dirty_industry in industrial {
+    id   = 0x2c8fbc17
+    name = "(I-d) Dirty Industry"
+    help "This selection will filter the display to only show Dirty Industry plug-ins.  To create an Dirty Industry plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14200
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.299998)
+    let BuildingValueFactor = 7.4
+    let AirPollutionFactor = 0.1
+    let WaterPollutionFactor = 0.06
+    let GarbagePollutionFactor = 0.012
+    let PowerConsumedFactor = 0.3
+    let WaterConsumedFactor = 0.85
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x6
+    wealth = 0x2
+    occupant_types = 0x4200
+    exemplar_category = 0x2C8FBC17  # Examplar Category
+    flammability = 80
+    pollution_radii = [16, 20, 0, 0]
+    capacity_satisfied = [0x4200, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category i_d_dirty_industry_anchor in i_d_dirty_industry {
+    id   = 0x2c8fbc18
+    name = "(I-d) Dirty Industry Anchor"
+    help "This selection will filter the display to only show Dirty Industry plug-ins.  To create an Dirty Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3000 }
+
+    let flooragePerWorker = 60
+
+    occupant_groups = [0x1002, 0x14200, 0x3000]
+}
+
+category i_d_dirty_industry_mechanical in i_d_dirty_industry {
+    id   = 0x2c8fbc19
+    name = "(I-d) Dirty Industry Mechanical"
+    help "This selection will filter the display to only show Dirty Industry plug-ins.  To create an Dirty Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3001 }
+
+    occupant_groups = [0x1002, 0x14200, 0x3001]
+
+    let flooragePerWorker = 40
+}
+
+category i_d_dirty_industry_out in i_d_dirty_industry {
+    id   = 0x2c8fbc1A
+    name = "(I-d) Dirty Industry Out"
+    help "This selection will filter the display to only show Dirty Industry plug-ins.  To create an Dirty Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3002 }
+
+    occupant_groups = [0x1002, 0x14200, 0x3002]
+
+    let flooragePerWorker = 20
+}
+
+category i_m_manufacturing_industry in industrial {
+    id   = 0x6c7e983b
+    name = "(I-m) Manufacturing Industry"
+    help "This selection will filter the display to only show Manufacturing Industry plug-ins.  To create a Manufacturing Industry plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14300
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.599997)
+    let BuildingValueFactor = 7.63
+    let AirPollutionFactor = 0.06
+    let WaterPollutionFactor = 0.04
+    let GarbagePollutionFactor = 0.01
+    let PowerConsumedFactor = 0.06
+    let WaterConsumedFactor = 0.9
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x7
+    wealth = 0x2
+    occupant_types = 0x4300
+    exemplar_category = 0x6C7E983B  # Examplar Category
+    flammability = 70
+    pollution_radii = [9, 13, 0, 0]
+    capacity_satisfied = [0x4300, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category i_m_manufacturing_industry_anchor in i_m_manufacturing_industry {
+    id   = 0x6c7e983c
+    name = "(I-m) Manufacturing Industry Anchor"
+    help "This selection will filter the display to only show Manufacturing Industry plug-ins.  To create a Manufacturing Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3000 }
+
+    occupant_groups = [0x1002, 0x14300, 0x3000]
+
+    let flooragePerWorker = 30
+}
+
+category i_m_manufacturing_industry_mechanical in i_m_manufacturing_industry {
+    id   = 0x6c7e983d
+    name = "(I-m) Manufacturing Industry Mechanical"
+    help "This selection will filter the display to only show Manufacturing Industry plug-ins.  To create a Manufacturing Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3001 }
+
+    occupant_groups = [0x1002, 0x14300, 0x3001]
+
+    let flooragePerWorker = 60
+}
+
+category i_m_manufacturing_industry_out in i_m_manufacturing_industry {
+    id   = 0x6c7e983e
+    name = "(I-m) Manufacturing Industry Out"
+    help "This selection will filter the display to only show Manufacturing Industry plug-ins.  To create a Manufacturing Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3002 }
+
+    occupant_groups = [0x1002, 0x14300, 0x3002]
+
+    let flooragePerWorker = 30
+}
+
+category i_ht_high_tech_industry in industrial {
+    id   = 0x6c8fbddc
+    name = "(I-ht) High-Tech Industry"
+    help "This selection will filter the display to only show High-Tech Industry plug-ins.  To create a High-Tech Industry plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14400
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.9)
+    let BuildingValueFactor = 7.86
+    let AirPollutionFactor = 0.025
+    let WaterPollutionFactor = 0.01
+    let GarbagePollutionFactor = 0.008
+    let PowerConsumedFactor = 0.18
+    let WaterConsumedFactor = 0.17
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x8
+    wealth = 0x3
+    occupant_types = 0x4400
+    exemplar_category = 0x6C8FBDDC  # Examplar Category
+    flammability = 45
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x4400, BaseCapacity]
+    building_is_wall_to_wall := false
+    building_styles_pimx_template_marker := false
+}
+
+category i_ht_high_tech_industry_anchor in i_ht_high_tech_industry {
+    id   = 0x6c8fbddd
+    name = "(I-ht) High-Tech Industry Anchor"
+    help "This selection will filter the display to only show High-Tech Industry plug-ins.  To create a High-Tech Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3000 }
+
+    occupant_groups = [0x1002, 0x14400, 0x3000]
+
+    let flooragePerWorker = 25
+}
+
+category i_ht_high_tech_industry_mechanical in i_ht_high_tech_industry {
+    id   = 0x6c8fbdde
+    name = "(I-ht) High-Tech Industry Mechanical"
+    help "This selection will filter the display to only show High-Tech Industry plug-ins.  To create a High-Tech Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3001 }
+
+    occupant_groups = [0x1002, 0x14400, 0x3001]
+
+    let flooragePerWorker = 40
+}
+
+category i_ht_high_tech_industry_out in i_ht_high_tech_industry {
+    id   = 0x6c8fbddf
+    name = "(I-ht) High-Tech Industry Out"
+    help "This selection will filter the display to only show High-Tech Industry plug-ins.  To create a High-Tech Industry plug-in drag a model to this category."
+
+    find { occupant_groups has 0x3002 }
+
+    occupant_groups = [0x1002, 0x14400, 0x3002]
+
+    let flooragePerWorker = 25
+}
+
+category i_d_dirty_industry_w2w in industrial {
+    id   = 0x4b2d4f0b
+    name = "(I-d) Dirty Industry W2W"
+    help "This selection will filter the display to only show Dirty Industry W2W plug-ins.  To create an Dirty Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14200
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.299998)
+    let BuildingValueFactor = 7.4
+    let AirPollutionFactor = 0.1
+    let WaterPollutionFactor = 0.06
+    let GarbagePollutionFactor = 0.012
+    let PowerConsumedFactor = 0.3
+    let WaterConsumedFactor = 0.85
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x6
+    wealth = 0x2
+    occupant_types = 0x4200
+    exemplar_category = 0x4B2D4F0B  # Examplar Category
+    flammability = 80
+    pollution_radii = [16, 20, 0, 0]
+    capacity_satisfied = [0x4200, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category i_d_dirty_industry_anchor_w2w in i_d_dirty_industry_w2w {
+    id   = 0x4a660cb7
+    name = "(I-d) Dirty Industry Anchor W2W"
+    help "This selection will filter the display to only show Dirty Industry W2W plug-ins.  To create an Dirty Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3000
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    let flooragePerWorker = 60
+
+    occupant_groups = [0x1002, 0x14200, 0x3000, 0xB5C00DDE, 0xD02C802E]
+}
+
+category i_d_dirty_industry_mechanical_w2w in i_d_dirty_industry_w2w {
+    id   = 0xfe8aa4b0
+    name = "(I-d) Dirty Industry Mechanical W2W"
+    help "This selection will filter the display to only show Dirty Industry W2W plug-ins.  To create an Dirty Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3001
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14200, 0x3001, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 40
+}
+
+category i_d_dirty_industry_out_w2w in i_d_dirty_industry_w2w {
+    id   = 0xc756a3b4
+    name = "(I-d) Dirty Industry Out W2W"
+    help "This selection will filter the display to only show Dirty Industry W2W plug-ins.  To create an Dirty Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3002
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14200, 0x3002, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 20
+}
+
+category i_m_manufacturing_industry_w2w in industrial {
+    id   = 0xee28b711
+    name = "(I-m) Manufacturing Industry W2W"
+    help "This selection will filter the display to only show Manufacturing Industry W2W plug-ins.  To create a Manufacturing Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14300
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.599997)
+    let BuildingValueFactor = 7.63
+    let AirPollutionFactor = 0.06
+    let WaterPollutionFactor = 0.04
+    let GarbagePollutionFactor = 0.01
+    let PowerConsumedFactor = 0.06
+    let WaterConsumedFactor = 0.9
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x7
+    wealth = 0x2
+    occupant_types = 0x4300
+    exemplar_category = 0xEE28B711  # Examplar Category
+    flammability = 70
+    pollution_radii = [9, 13, 0, 0]
+    capacity_satisfied = [0x4300, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category i_m_manufacturing_industry_anchor_w2w in i_m_manufacturing_industry_w2w {
+    id   = 0x1f3f257c
+    name = "(I-m) Manufacturing Industry Anchor W2W"
+    help "This selection will filter the display to only show Manufacturing Industry W2W plug-ins.  To create a Manufacturing Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3000
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14300, 0x3000, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 30
+}
+
+category i_m_manufacturing_industry_mechanical_w2w in i_m_manufacturing_industry_w2w {
+    id   = 0x784293ff
+    name = "(I-m) Manufacturing Industry Mechanical W2W"
+    help "This selection will filter the display to only show Manufacturing Industry W2W plug-ins.  To create a Manufacturing Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3001
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14300, 0x3001, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 60
+}
+
+category i_m_manufacturing_industry_out_w2w in i_m_manufacturing_industry_w2w {
+    id   = 0xe5054011
+    name = "(I-m) Manufacturing Industry Out W2W"
+    help "This selection will filter the display to only show Manufacturing Industry plug-ins.  To create a Manufacturing Industry plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3002
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14300, 0x3002, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 30
+}
+
+category i_ht_high_tech_industry_w2w in industrial {
+    id   = 0x3b238bc0
+    name = "(I-ht) High-Tech Industry W2W"
+    help "This selection will filter the display to only show High-Tech Industry W2W plug-ins.  To create a High-Tech Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x14400
+        occupant_groups has 0x1002
+    }
+
+    let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.9)
+    let BuildingValueFactor = 7.86
+    let AirPollutionFactor = 0.025
+    let WaterPollutionFactor = 0.01
+    let GarbagePollutionFactor = 0.008
+    let PowerConsumedFactor = 0.18
+    let WaterConsumedFactor = 0.17
+    let BiasedBC = int(round(min(500.0, BaseCapacity) * max(1.0, sqrt(BaseCapacity / 500.0))))
+
+    default sfx_query_sound = 0xEA55BAAB
+    purpose = 0x8
+    wealth = 0x3
+    occupant_types = 0x4400
+    exemplar_category = 0x3B238BC0  # Examplar Category
+    flammability = 45
+    pollution_radii = [6, 7, 0, 0]
+    capacity_satisfied = [0x4400, BaseCapacity]
+    building_is_wall_to_wall := true
+    building_styles_pimx_template_marker := false
+}
+
+category i_ht_high_tech_industry_anchor_w2w in i_ht_high_tech_industry_w2w {
+    id   = 0x0e831b5d
+    name = "(I-ht) High-Tech Industry Anchor W2W"
+    help "This selection will filter the display to only show High-Tech Industry W2W plug-ins.  To create a High-Tech Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3000
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14400, 0x3000, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 25
+}
+
+category i_ht_high_tech_industry_mechanical_w2w in i_ht_high_tech_industry_w2w {
+    id   = 0x164da4e7
+    name = "(I-ht) High-Tech Industry Mechanical W2W"
+    help "This selection will filter the display to only show High-Tech Industry W2W plug-ins.  To create a High-Tech Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3001
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14400, 0x3001, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 40
+}
+
+category i_ht_high_tech_industry_out_w2w in i_ht_high_tech_industry_w2w {
+    id   = 0x2018d8e0
+    name = "(I-ht) High-Tech Industry Out W2W"
+    help "This selection will filter the display to only show High-Tech Industry W2W plug-ins.  To create a High-Tech Industry W2W plug-in drag a model to this category."
+
+    find {
+        occupant_groups has 0x3002
+        occupant_groups has 0xB5C00DDE
+        occupant_groups has 0xD02C802E
+    }
+
+    occupant_groups = [0x1002, 0x14400, 0x3002, 0xB5C00DDE, 0xD02C802E]
+
+    let flooragePerWorker = 25
+}
