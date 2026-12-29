@@ -53,7 +53,7 @@ model and in how quickly they are updated.
   scale (see the [balance model](#civic-and-utility-balance-model)).
 - Education compatible with the Education Realism Mod (ERM) and CAM, with new buildings such as a kindergarten and a
   modular university.
-- Utilities: new power plant types, electrical substations and batteries, power plant costs and staff by fuel, and the
+- Utilities: new power plant types, electric generators by NEON load class (Base, Peak, Intermediate), special plants (monumental or imaginary, same three classes), electrical substations and batteries, power plant costs and staff by fuel, and the
   features Maxis removed brought back (fresh water pump, desalination plant, incinerator).
 - Parks that cost what they give: monthly cost from their park effect, landmark effect and cap relief.
 
@@ -72,7 +72,7 @@ model and in how quickly they are updated.
 | Feature | What the XML adds | Needs |
 |---|---|---|
 | Deathcare | Properties Deathcare Type, Capacity and Radius (`0x5C4DD001`-`0x5C4DD003`); occupant groups Crematorium (`0x5C4DD100`) and Cemetery (`0x5C4DD101`); Cemeteries (`0x5C4DD200`) and Crematoria (`0x5C4DD201`) submenus under Health; Cemetery and Crematorium generators under Hospital. The Reward Cemetery generator is unchanged. | SC4SIM.dll 1.9.4 or later |
-| Company names | Properties Manufacturer Name Key (`0x14ED080B`), Construction Company Name Key (`0xF1159F61`) and Service Company Name Key (`0x295DD526`): LTEXT keys shown in the building queries | SC4SIM 1.14.0 CompanyNames, SC4QueryUIHooks.dll |
+| Company names | Properties Manufacturer Name Key (`0x14ED080B`), Construction Company Name Key (`0xF1159F61`) and Service Company Name Key (`0x295DD526`): LTEXT keys shown in the building queries. Every Power generator adds them empty (`0x2026960B, 0, 0`): write the Group and Instance of the LTEXT with the name | SC4SIM 1.14.0 CompanyNames, SC4QueryUIHooks.dll |
 | Manufacturing zone | Zone `0x0D` of LotConfigPropertyZoneTypes is shown as *I - Manufacturing* instead of Spaceport. | SC4SIM ManufacturingZone |
 | Mixed-use growables | A Mixed-Use (R-C-I) category with residential, commercial and industrial groups, each also W2W (see below). | SC4SIM MixedOccupancy, SC4QueryUIHooks.dll |
 
@@ -165,7 +165,7 @@ python tools/check_pimx.py --pimx /path/to/sc4pim-x/src --xml new_properties.xml
 ```
 
 It needs Python 3.10 or later and the [PIM-X sources](https://github.com/caspervg/sc4pim-x); wxPython is not needed.
-The exit code is 0 when everything matches. The current file evaluates all 992 generators except four placeholders
+The exit code is 0 when everything matches. The current file evaluates all 1012 generators except four placeholders
 that are not meant to be used (Network Enabling Dummy, Stoplight, RR Crossing, Effect), and an SC4SIM package rebuilt
 with it reports no differences.
 

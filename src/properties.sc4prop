@@ -12145,6 +12145,7 @@ property occupant_groups {
         0x8765D979 = "NEON: Hydroelectric"
         0xC78E0054 = "NEON: Wind"
         0xB075C142 = "NEON: Generators"
+        0xC5EBA686 = "NEON: Special"
         0x7AB34F1B = "NEON: Auxiliary"
         0x861A7248 = "NEON: Power Storage"
         0xED378A8E = "NEON: High Voltage Transformers"
