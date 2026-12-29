@@ -2722,7 +2722,7 @@ Protection effect of vehicle at its limit (in protection units: 0-255).
 Effect radius of active vehicle (in meters).
 </HELP>
   </PROPERTY>
-  <PROPERTY Name="Jail, Inmate Capacity" ID="0x48d71ee0" Type="Sint32" Default="1000" MinValue="0" MaxValue="100" ShowAsHex="Y">
+  <PROPERTY Name="Jail, Inmate Capacity" ID="0x48d71ee0" Type="Sint32" Default="1000" MinValue="0" ShowAsHex="Y">
     <HELP>
 Jail Inmate Capacity.  Note: The value you see in game and the number you enter here may not match. The value entered here is the ideal number of inmates you can pack into a jail. The number in the game is the practical number you can pack into a jail.
 </HELP>
@@ -8595,6 +8595,61 @@ SubMenuROOTPark
     <OPTION Value="0xBB531946" Name="Embankments and Retaining Walls">
     </OPTION>
     <OPTION Value="0xF034265C" Name="Fillers">
+    </OPTION>
+    <HELP>
+Submenus of the CAM generators
+</HELP>
+    <OPTION Value="0xA11C9DB6" Name="Coal">
+    </OPTION>
+    <OPTION Value="0xE30B61A4" Name="Oil">
+    </OPTION>
+    <OPTION Value="0xD2430E09" Name="Natural Gas">
+    </OPTION>
+    <OPTION Value="0x50658ACB" Name="Nuclear Fission">
+    </OPTION>
+    <OPTION Value="0x67B10537" Name="Nuclear Fusion">
+    </OPTION>
+    <OPTION Value="0xCCD6C93C" Name="Biomass">
+    </OPTION>
+    <OPTION Value="0x77A9FEEF" Name="Waste To Energy">
+    </OPTION>
+    <OPTION Value="0x34872AFE" Name="Hydroelectric">
+    </OPTION>
+    <OPTION Value="0x0C7A83E6" Name="Solar">
+    </OPTION>
+    <OPTION Value="0xA99B3326" Name="Wind">
+    </OPTION>
+    <OPTION Value="0x60B9298D" Name="Tidal and Wave">
+    </OPTION>
+    <OPTION Value="0x44FD9388" Name="Microwave">
+    </OPTION>
+    <OPTION Value="0x14D53C20" Name="Electric Generators">
+    </OPTION>
+    <OPTION Value="0x64365D13" Name="Power Storage">
+    </OPTION>
+    <OPTION Value="0x04986B76" Name="High Voltage Transformers">
+    </OPTION>
+    <OPTION Value="0xD86B3B3B" Name="Low Voltage Transformers">
+    </OPTION>
+    <OPTION Value="0x1CA8FC65" Name="Power Eye-Candy">
+    </OPTION>
+    <OPTION Value="0x37FFA051" Name="Incinerators">
+    </OPTION>
+    <OPTION Value="0x93CFB7D6" Name="Recycling Centers">
+    </OPTION>
+    <OPTION Value="0xE75D823A" Name="Fresh Water Pumps">
+    </OPTION>
+    <OPTION Value="0xE3AF24A0" Name="Aquifer Water Towers">
+    </OPTION>
+    <OPTION Value="0xD547C3D3" Name="Aquifer Water Pumps">
+    </OPTION>
+    <OPTION Value="0x2CBE97D3" Name="Desalination Plants">
+    </OPTION>
+    <OPTION Value="0x231186A6" Name="Water Treatment Plants">
+    </OPTION>
+    <OPTION Value="0x8E5B2F9C" Name="Sewage Sanitizers">
+    </OPTION>
+    <OPTION Value="0x7C5D244F" Name="Casinos">
     </OPTION>
   </PROPERTY>
   <PROPERTY Name="ExtendedPowerType" ID="0x713c8912" Type="Uint32" Count="-1" Default="0x00000000" ShowAsHex="Y">
@@ -18707,7 +18762,7 @@ This selection will filter the display to only show $$ Tree Prop plug-ins.  To c
 </PROPERTIES>
 </CATEGORY>
 
-<CATEGORY Name="($) Low Weath" ID="0x1c8fbd53" ParentID="0x0c8fbd23">
+<CATEGORY Name="($) Low Wealth" ID="0x1c8fbd53" ParentID="0x0c8fbd23">
 <HELP>
 This selection will filter the display to only show $ Tree Prop plug-ins.  To create a $ Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot.
 </HELP>

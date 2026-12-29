@@ -4075,7 +4075,6 @@ property jail_capacity {
     type       = Sint32
     default    = 1000
     min        = 0
-    max        = 100
     hex        = yes
     help "Jail Inmate Capacity.  Note: The value you see in game and the number you enter here may not match. The value entered here is the ideal number of inmates you can pack into a jail. The number in the game is the practical number you can pack into a jail."
 }
@@ -12277,6 +12276,33 @@ property building_submenus {
         0xDEFFD960 = "Paths and Modular Parks"
         0xBB531946 = "Embankments and Retaining Walls"
         0xF034265C = "Fillers"
+        help "Submenus of the CAM generators"
+        0xA11C9DB6 = "Coal"
+        0xE30B61A4 = "Oil"
+        0xD2430E09 = "Natural Gas"
+        0x50658ACB = "Nuclear Fission"
+        0x67B10537 = "Nuclear Fusion"
+        0xCCD6C93C = "Biomass"
+        0x77A9FEEF = "Waste To Energy"
+        0x34872AFE = "Hydroelectric"
+        0x0C7A83E6 = "Solar"
+        0xA99B3326 = "Wind"
+        0x60B9298D = "Tidal and Wave"
+        0x44FD9388 = "Microwave"
+        0x14D53C20 = "Electric Generators"
+        0x64365D13 = "Power Storage"
+        0x04986B76 = "High Voltage Transformers"
+        0xD86B3B3B = "Low Voltage Transformers"
+        0x1CA8FC65 = "Power Eye-Candy"
+        0x37FFA051 = "Incinerators"
+        0x93CFB7D6 = "Recycling Centers"
+        0xE75D823A = "Fresh Water Pumps"
+        0xE3AF24A0 = "Aquifer Water Towers"
+        0xD547C3D3 = "Aquifer Water Pumps"
+        0x2CBE97D3 = "Desalination Plants"
+        0x231186A6 = "Water Treatment Plants"
+        0x8E5B2F9C = "Sewage Sanitizers"
+        0x7C5D244F = "Casinos"
     }
 }
 

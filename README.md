@@ -192,6 +192,16 @@ with it reports no differences.
 - *Nuclear Fission* keeps the occupant groups a building already has.
 - *Hydroelectric* no longer pollutes; *Geothermal* pollutes a tenth of before. Both had the factors of Oil.
 - *Desalination Plant*: water radius at most 255 cells.
+- Names for the 26 submenus of the generators that had none; *Jail, Inmate Capacity* has no maximum (it was 100, below
+  its default of 1000); tree prop category "Low Weath" renamed "Low Wealth".
+- `tropod_Properties.xml` is valid XML.
+
+**2026-12-29 - NEON power generators and company names**
+- *Electric Generator* divided by NEON load class: Base, Peak and Intermediate.
+- *Special Power Plant*: Base, Peak and Intermediate generators for monumental or imaginary plants, with the new occupant
+  group NEON: Special (`0xC5EBA686`). It needs SC4NEON.dll 0.3.5.
+- *Power Storage* writes the capacity (MWh Rating) from the volume.
+- Manufacturer, Construction Company and Service Company Name Key, for the company names in the queries (SC4SIM 1.14.0).
 
 **2026-12-04 - education curves**
 - School Effectiveness vs. Average Age aligned with the CAM residential simulator: Elementary (age 40: 1.1), High School
