@@ -186,6 +186,20 @@ with it reports no differences.
 
 ## Changelog
 
+**2026-12-29 - transformers, batteries, occupant groups, minimum costs**
+- KVA Rating of the *High*, *Medium* and *Low Voltage Transformers* calibrated on the DLH, SM2 and KK lots of NEON: the
+  former values were far too low (a 1,500 kVA transformer got 0).
+- *Power Storage*: MWh Rating doubled. The formula was calibrated on the box of the battery, but the PIM-X volume is half.
+- *Rebuild Properties* keeps the occupant groups of industries, clinics, hospitals and the *Disease Center*.
+- Demolition never costs more than construction (parks with a plop cost, *Stadium*, *Disease Center*, *Crematorium*,
+  *Harbour Building*, *Airport Building* and *Object*); a *Garage* costs at least 50.
+
+**2026-12-29 - Rebuild Properties keeps the type of a building**
+- PIM-X takes the first category that matches, and 47 generators were rebuilt as another type: mixed-use buildings lost
+  their second use, W2W buildings the Wall-to-Wall flag, and *Toll Booth*, *Sewage Sanitizer* and *Watercrafts* became
+  *Garage*, *Treatment Plant* and *Waterfront Object*. The mixed-use and W2W categories now come first.
+- `tools/check_pimx.py` checks it for every generator.
+
 **2026-12-29 - power plants without a NEON group, pollution**
 - Power plants without a NEON fuel group (for example the Maxis plants) are listed in *Power Plant without NEON group*,
   where *Rebuild Properties* does nothing. They were taken for *Power Eye-Candy*, and a rebuild removed Power Generated.

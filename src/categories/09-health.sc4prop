@@ -61,7 +61,7 @@ category medical_clinic in hospital {
     catalog_monthly_cost = CCost
     item_order = ItemOrderForClinic
     hospital_effectiveness_vs_average_age = [0.0, 8.0, 100.0, 8.0]
-    occupant_groups := [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904]
+    default occupant_groups = [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904]
     hospital_hq_boost = 11.52000046
     building_submenus := 0xB1F7AC5B  # OccupantGroups for SubMenu
 }
@@ -90,7 +90,7 @@ category hospital_with_helicopter in hospital {
     catalog_monthly_cost = CCost
     item_order = ItemOrderForHospital
     hospital_effectiveness_vs_average_age = [0.0, 8.0, 100.0, 8.0]
-    occupant_groups := [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A]
+    default occupant_groups = [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A]
     hospital_hq_boost = 11.52000046
     building_submenus := 0xB7B594D6  # OccupantGroups for SubMenu
 }
@@ -121,7 +121,7 @@ category medical_center_with_helicopter in hospital {
     catalog_monthly_cost = CCost
     item_order = ItemOrderForHospital
     hospital_effectiveness_vs_average_age = [0.0, 4.0, 100.0, 4.0]
-    occupant_groups = [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A, 0x151C]
+    default occupant_groups = [0x1005, 0x1507, 0x1A02, 0x1513, 0x1904, 0x151A, 0x151C]
     hospital_hq_boost = 11.52000046
     building_submenus := 0xBC251B69  # OccupantGroups for SubMenu
 }
@@ -136,13 +136,13 @@ category disease_center in hospital {
     let Radius = 11600
     let CivicJobs = int(ceil(Patients / 1500.0))  # research centre staff; the Hospital formula (Patients/120) gave 1,214 jobs for its 145,000 patients
     let MCost = 3 * int(1 + 0.0009 * Patients ^ 0.9)
-    let BCost = 50 * int(2.5 + 0.006 * volume ^ 0.9)
+    let BCost = min(50 * int(2.5 + 0.006 * volume ^ 0.9), PCost)
     let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months; without it the Disease Center took the volume formula of the Hospital category (45 months)
 
     query_exemplar_guid = QueryForDisease
     item_order = ItemOrderForDisease
     hospital_effectiveness_vs_average_age = [0.0, 3.0, 100.0, 3.0]
-    occupant_groups = [0x1005, 0x1507, 0x151C, 0x1917, 0x1928]
+    default occupant_groups = [0x1005, 0x1507, 0x151C, 0x1917, 0x1928]
     goofy_stat_response_curve = [-100.0, 23.0, 100.0, 0.0]
     hospital_hq_boost = 3.20000005
     budget_item_department = 0x9188F42
@@ -210,7 +210,7 @@ category crematorium_sc4sim_deathcare in hospital {
     let Patients = 0  # same: hospital patients, removed
     let PCost = 50 * int(0.5 + PaybackCivic * MCost / 50.0)  # plop = PaybackCivic months, as the other civic buildings (the Hospital default comes from volume)
     let MCost = 20 * int(1 + Cremations / 25.0)
-    let BCost = 1500 + 100 * int(lot_size_x * lot_size_y / 1.0)
+    let BCost = min(1500 + 100 * int(lot_size_x * lot_size_y / 1.0), PCost)
 
     remove hospital_coverage_radius  # Hospital Coverage Radius: not a hospital
     remove hospital_population_vs_distance  # Hospital Population vs. Distance: not a hospital

@@ -21,12 +21,12 @@ from sc4prop import (PROPERTY_ATTRS, RESERVED, ROOT, is_constant, number_text, p
 
 SYMBOLS = {0x48D71EE0: 'jail_capacity', 0x48D71ED5: 'dispatches'}  # shorter than the official name
 # First category of each file, in the order of the XML
-FILES = [(0xEC8FBA75, '01-general'), (0x0C8FBB86, '02-residential'), (None, '03-commercial'), (None, '04-industrial'),
-         (None, '05-mixed-use'), (0xCC8FBC2D, '06-ploppable'), (0x2C8FBC37, '07-education'), (None, '08-parks'),
+FILES = [(0xEC8FBA75, '01-general'), (0x5C4DE100, '01-mixed-use'), (0x0C8FBB86, '02-residential'),
+         (None, '03-commercial'), (None, '04-industrial'), (0xCC8FBC2D, '06-ploppable'), (0x2C8FBC37, '07-education'), (None, '08-parks'),
          (None, '09-health'), (0x2CB2368C, '10-fire'), (0x6CB236A7, '11-police'), (0x4CB23866, '12-power'),
          (None, '13-waste'), (None, '14-water'), (None, '15-transportation'), (None, '16-landmarks'),
          (None, '17-rewards'), (None, '18-props'), (None, '19-lots')]
-START_NAMES = {'03-commercial': 'Commercial Service', '04-industrial': 'Industrial', '05-mixed-use': 'Mixed-Use (R-C-I)',
+START_NAMES = {'03-commercial': 'Commercial Service', '04-industrial': 'Industrial',
                '08-parks': 'Park', '09-health': 'Hospital', '13-waste': 'Incinerator', '14-water': 'Water',
                '15-transportation': 'Transportation', '16-landmarks': 'Landmark', '17-rewards': 'Reward Menu',
                '18-props': 'Prop', '19-lots': 'Lots'}

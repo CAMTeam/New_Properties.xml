@@ -15,7 +15,7 @@ Python 3.10 or later, nothing to install. A mistake stops the build with `file:l
 | Path | Content |
 |---|---|
 | `src/properties.sc4prop` | Every exemplar property: ID, name, type, options, description |
-| `src/categories/*.sc4prop` | Categories and generators, read in the order of the file names (a parent comes before its children) |
+| `src/categories/*.sc4prop` | Categories and generators, read in the order of the file names (a parent comes before its children, and a specific category before a general one: PIM-X takes the first that matches) |
 | `src/families.sc4prop` | Names of the Maxis prop families |
 | `src/lot_creation.sc4prop` | Growth stages, zones and slopes of new lots |
 

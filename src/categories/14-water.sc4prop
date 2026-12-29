@@ -214,7 +214,10 @@ category treatment_plant in water {
     name = "Treatment Plant"
     help "This selection will filter the display to only show Treatment plug-ins.  To create a Treatment plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Uw3x5_WaterPurificationPlant."
 
-    find { occupant_groups has 0x1402 }
+    find {
+        occupant_groups has 0x1402
+        occupant_groups lacks 0x280C60E3  # a Sewage Sanitizer
+    }
 
     let WaterOutput = 100 * int(1 + 1.5 * volume / 100.0)
     let CivicJobs = int(volume / 600.0)  # about 30 jobs for the SC4SIM treatment plant (Maxis 16); Volume/150 gave 114
@@ -248,7 +251,10 @@ category sewage_sanitizer in water {
     name = "Sewage Sanitizer"
     help "This selection will filter the display to only show Sanitizer plug-ins.  To create a Sanitizer plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Uw3x5_WaterPurificationPlant."
 
-    find { occupant_groups has 0x1402 }
+    find {
+        occupant_groups has 0x1402
+        occupant_groups has 0x280C60E3  # without it, a Treatment Plant
+    }
 
     let WaterOutput = 100 * int(1 + 1.5 * volume / 100.0)
     let CivicJobs = int(volume / 600.0)  # about 30 jobs for the SC4SIM treatment plant (Maxis 16); Volume/150 gave 114

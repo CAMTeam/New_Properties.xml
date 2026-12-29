@@ -4,7 +4,9 @@
 1. Evaluates every generator category of the XML at four volumes, as PIM-X "Rebuild Properties" does, and reports
    the categories that fail. Four placeholders are expected to fail (Network Enabling Dummy, Stoplight, RR Crossing,
    Effect): they are not meant to be used.
-2. Optionally (--package), recomputes the building exemplars of an installed SC4SIM package and lists every
+2. Creates a building with every generator and checks that PIM-X takes it for the same category afterwards. PIM-X uses
+   the first category that matches: a wrong order or filter makes "Rebuild Properties" turn it into another type.
+3. Optionally (--package), recomputes the building exemplars of an installed SC4SIM package and lists every
    building whose capacity, plop cost, monthly cost, jobs or coverage radius differ from what the XML gives. A package rebuilt
    with this XML reports no differences.
 
@@ -15,7 +17,8 @@ Usage:
         --files CAM_Education_Buildings.dat CAM_Health_Buildings.dat CAM_Police_Fire_Buildings.dat \
                 CAM_Power_Garbage_Buildings.dat CAM_Water_Buildings.dat
 
-Exit code: 0 when everything matches, 1 when a category fails (other than the placeholders) or a building differs.
+Exit code: 0 when everything matches, 1 when a category fails (other than the placeholders) a building would be rebuilt as
+another category, or a building differs.
 Requires Python 3.10+ and the PIM-X sources (https://github.com/caspervg/sc4pim-x); wxPython is not needed.
 """
 import argparse
@@ -25,6 +28,7 @@ import importlib.machinery
 import logging
 import os
 import pathlib
+import re
 import sys
 import types
 
@@ -94,18 +98,62 @@ def load_pimx(src, xml):
     return vd
 
 
-def check_categories(vd):
+class Exemplar:
+    """Stand-in for a PIM-X exemplar: the values of its properties by ID."""
+    def __init__(self, props=()):
+        self.props = dict(props)
+
+    def GetProp(self, k):
+        return self.props.get(k)
+
+
+def leaves(c):
+    """The categories without children: only these are generators."""
+    if not c.childs:
+        yield c
+    for ch in c.childs:
+        yield from leaves(ch)
+
+
+def generator_scope(vol):
+    return dict(Height=10., Width=20., Depth=20., Volume=vol, volume=vol, LotSizeX=4, LotSizeY=4,
+                fillingDegree=0.5, IID=0x12345678, GID=0, exemplarName='x')
+
+
+def parse_props(lines):
+    """Values by ID of the lines that PIM-X writes, such as 0x27812810:{"Occupant Size"}=Float32:3:(16.0,9.0,16.0)."""
+    props = {}
+    for line in lines:
+        m = re.match(r'\s*0x([0-9a-fA-F]{8}):\{.*?\}=(\w+):\d+:[({]*(.*?)[)}]*\s*$', line)
+        if m and m[2] != 'String':
+            props[int(m[1], 16)] = [int(v, 16) if v.lower().startswith('0x') else v == 'True' if m[2] == 'Bool' else float(v)
+                                    for v in (v.strip() for v in m[3].split(',')) if v]
+    return props
+
+
+def check_recognised(vd):
+    """The generators whose buildings PIM-X takes for another category: (name, parent, category found)."""
+    import sc4pimx.SC4Data as D
     import sc4pimx.SC4PIMApp as A
 
-    class NoExemplar:
-        def GetProp(self, k):
-            return None
+    checked, wrong = 0, []
+    for cat in leaves(vd.rootCategory):
+        for vol in (3000., 60000.):
+            try:
+                props = parse_props(A.build_category_props_for_preset(vd, Exemplar(), cat, generator_scope(vol)))
+            except Exception:  # noqa: BLE001 - check_categories reports it
+                break
+            desc = types.SimpleNamespace(exemplar=Exemplar(props), name=cat.Name)
+            found = D.GetCategories(vd.rootCategory, desc)[1]
+            checked += 1
+            if found and found[0][1] != cat.ID:
+                wrong.append((cat.Name, cat.parent.Name, found[0][0]))
+                break
+    return checked, wrong
 
-    def leaves(c):
-        if not c.childs:
-            yield c
-        for ch in c.childs:
-            yield from leaves(ch)
+
+def check_categories(vd):
+    import sc4pimx.SC4PIMApp as A
 
     evaluated, failures = 0, []
     for cat in leaves(vd.rootCategory):
@@ -116,11 +164,9 @@ def check_categories(vd):
         if not total:
             continue
         for vol in (500., 3000., 60000., 300000.):
-            scope = dict(Height=10., Width=20., Depth=20., Volume=vol, volume=vol, LotSizeX=4, LotSizeY=4,
-                         fillingDegree=0.5, IID=0x12345678, GID=0, exemplarName='x')
             evaluated += 1
             try:
-                A.build_category_props_for_preset(vd, NoExemplar(), cat, scope)
+                A.build_category_props_for_preset(vd, Exemplar(), cat, generator_scope(vol))
             except Exception as e:  # noqa: BLE001 - report every failure
                 failures.append((cat.Name, vol, '%s: %s' % (type(e).__name__, str(e)[:120])))
                 break
@@ -223,6 +269,14 @@ def main():
     for name, vol, err in unexpected:
         print('  FAIL %-40s volume %-8g %s' % (name, vol, err))
 
+    checked, wrong = check_recognised(vd)
+    if not checked:
+        sys.exit('no building recognised: the check is broken')
+    print('Recognition: %d buildings, %d generators whose building would be rebuilt as another category' %
+          (checked, len(wrong)))
+    for name, parent, found in wrong:
+        print('  FAIL %-50s in %-32s -> %s' % (name, parent, found))
+
     differences = []
     if args.package:
         index_lots(vd, args.package)
@@ -238,7 +292,7 @@ def main():
         for fn, name, cat, prop, cur, new in differences:
             print('  %-32s %-40s %-22s %-24s %s -> %s' % (fn, name[:40], cat[:22], prop, str(cur)[:60], str(new)[:60]))
 
-    sys.exit(1 if unexpected or differences else 0)
+    sys.exit(1 if unexpected or wrong or differences else 0)
 
 
 if __name__ == '__main__':

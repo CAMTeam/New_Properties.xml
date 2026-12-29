@@ -650,10 +650,10 @@ category power_storage in power {
     let Jobs3 = 0
     let WaterConsumedFactor = 1 / 18.0
 
-    # Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m (443 m3) = 8 stacks = 15 MWh in NEON, the same
-    # in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand,
+    # Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m = 443 m3, a volume of 221.5 with the Filling
+    # Degree of 0.5; 8 stacks = 15 MWh in NEON, the same in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand,
     # and again after Rebuild Properties, which applies this formula
-    mwh_rating = max(1, int(0.5 + 15 * volume / 443.0))
+    mwh_rating = max(1, int(0.5 + 15 * volume / 221.5))
 
     remove age_to_maintenance_cost_multiplier_response_curve
     remove demand_created
@@ -733,7 +733,9 @@ category high_voltage_transformers in power {
     let Jobs3 = 0
 
     remove age_to_maintenance_cost_multiplier_response_curve
-    kva_rating = 1 * int(volume / 2)
+    # NEON gives 20,000 to 120,000 kVA to the four DLH (Homefryes) substations: 1.04 to 1.42 kVA for m3 of volume, which is
+    # the box x Filling Degree (0.5). Less than Medium Voltage because the box holds mostly the air under the line gantries
+    kva_rating = max(500, 500 * int(0.5 + 1.25 * volume / 500.0))
     default wealth = 0x0
     remove demand_created
     pollution_at_center := [0, 0, 0, 0]
@@ -772,7 +774,9 @@ category medium_voltage_transformers in power {
     let Jobs3 = 0
 
     remove age_to_maintenance_cost_multiplier_response_curve
-    kva_rating = 1 * int(volume / 2)
+    # NEON gives 15,000 and 25,000 kVA to SM2 Power Transformer 1 and 2: 2.92 and 2.94 kVA for m3 of volume, which is the
+    # box x Filling Degree (0.5). Props are not counted: write the kVA by hand for a lot with more transformers as props
+    kva_rating = max(50, 50 * int(0.5 + 2.93 * volume / 50.0))
     default wealth = 0x0
     remove demand_created
     pollution_at_center := [0, 0, 0, 0]
@@ -811,7 +815,9 @@ category low_voltage_transformers in power {
     let Jobs3 = 0
 
     remove age_to_maintenance_cost_multiplier_response_curve
-    kva_rating = 1 * int(volume / 45)
+    # NEON gives 250 to 6,000 kVA to the KK Transformers. Their transformers are props of 5.1, 42 and 154 m3: 71 to 98 kVA for
+    # m3 of volume, which is the box x Filling Degree (0.5). At most 6,000, the largest low voltage transformer of NEON
+    kva_rating = min(6000, max(50, 50 * int(0.5 + 78 * volume / 50.0)))
     default wealth = 0x0
     remove demand_created
     pollution_at_center := [0, 0, 0, 0]
