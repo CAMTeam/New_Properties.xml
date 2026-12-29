@@ -651,7 +651,8 @@ category power_storage in power {
     let WaterConsumedFactor = 1 / 18.0
 
     # Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m (443 m3) = 8 stacks = 15 MWh in NEON, the same
-    # in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand
+    # in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand,
+    # and again after Rebuild Properties, which applies this formula
     mwh_rating = max(1, int(0.5 + 15 * volume / 443.0))
 
     remove age_to_maintenance_cost_multiplier_response_curve
