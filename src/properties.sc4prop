@@ -15344,3 +15344,33 @@ property school_capacity_chunk_size {
     hex        = no
     help "How many people are represented by one unit in the coverage map"
 }
+
+property manufacturer_name_key {
+    id         = 0x14ed080b
+    name       = "Manufacturer Name Key"
+    type       = Uint32
+    count      = 3
+    default    = 0x00000000
+    hex        = yes
+    help "Resource key (Type, Group, Instance) of the LTEXT with the name of the company that made this building. A building query shows it with #manufacturer_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)"
+}
+
+property construction_company_name_key {
+    id         = 0xf1159f61
+    name       = "Construction Company Name Key"
+    type       = Uint32
+    count      = 3
+    default    = 0x00000000
+    hex        = yes
+    help "Resource key (Type, Group, Instance) of the LTEXT with the name of the company that built this building. A building query shows it with #construction_company_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)"
+}
+
+property service_company_name_key {
+    id         = 0x295dd526
+    name       = "Service Company Name Key"
+    type       = Uint32
+    count      = 3
+    default    = 0x00000000
+    hex        = yes
+    help "Resource key (Type, Group, Instance) of the LTEXT with the name of the company that services this building. A building query shows it with #service_company_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)"
+}

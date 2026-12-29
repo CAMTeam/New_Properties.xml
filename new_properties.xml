@@ -10379,6 +10379,21 @@ kPropertyID_RotationsAllowed
 How many people are represented by one unit in the coverage map
 </HELP>
   </PROPERTY>
+  <PROPERTY Name="Manufacturer Name Key" ID="0x14ed080b" Type="Uint32" Count="3" Default="0x00000000" ShowAsHex="Y">
+    <HELP>
+Resource key (Type, Group, Instance) of the LTEXT with the name of the company that made this building. A building query shows it with #manufacturer_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)
+</HELP>
+  </PROPERTY>
+  <PROPERTY Name="Construction Company Name Key" ID="0xf1159f61" Type="Uint32" Count="3" Default="0x00000000" ShowAsHex="Y">
+    <HELP>
+Resource key (Type, Group, Instance) of the LTEXT with the name of the company that built this building. A building query shows it with #construction_company_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)
+</HELP>
+  </PROPERTY>
+  <PROPERTY Name="Service Company Name Key" ID="0x295dd526" Type="Uint32" Count="3" Default="0x00000000" ShowAsHex="Y">
+    <HELP>
+Resource key (Type, Group, Instance) of the LTEXT with the name of the company that services this building. A building query shows it with #service_company_name# (SC4SIM.dll 1.14.0 or later and SC4QueryUIHooks.dll)
+</HELP>
+  </PROPERTY>
 </PROPERTIES>
 
 <CATEGORIES>
