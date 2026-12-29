@@ -42,7 +42,7 @@ category i_a_agricultural_industry_w2w in industrial {
     flammability = 50
     pollution_radii = [5, 6, 0, 0]
     capacity_satisfied = [0x4100, BaseCapacity]
-    occupant_groups = [0x1002, 0x14100, 0x3002, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14100, 0x3002, 0xB5C00DDE, 0xD02C802E]
     building_is_wall_to_wall := true
     building_styles_pimx_template_marker := false
     field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
@@ -73,7 +73,7 @@ category i_a_agricultural_industry in industrial {
     flammability = 50
     pollution_radii = [5, 6, 0, 0]
     capacity_satisfied = [0x4100, BaseCapacity]
-    occupant_groups = [0x1002, 0x14100, 0x3002]
+    default occupant_groups = [0x1002, 0x14100, 0x3002]
     building_is_wall_to_wall := false
     building_styles_pimx_template_marker := false
     field_lots = [0x24100, 0x2A6E4309, 0x2A6E431D, 0xAA6E4328, 0x6A6E4332, 0xEA6E4721, 0xEA6E4722]
@@ -123,7 +123,7 @@ category i_d_dirty_industry_anchor_w2w in i_d_dirty_industry_w2w {
 
     let flooragePerWorker = 60
 
-    occupant_groups = [0x1002, 0x14200, 0x3000, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14200, 0x3000, 0xB5C00DDE, 0xD02C802E]
 }
 
 category i_d_dirty_industry_mechanical_w2w in i_d_dirty_industry_w2w {
@@ -137,7 +137,7 @@ category i_d_dirty_industry_mechanical_w2w in i_d_dirty_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14200, 0x3001, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14200, 0x3001, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 40
 }
@@ -153,7 +153,7 @@ category i_d_dirty_industry_out_w2w in i_d_dirty_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14200, 0x3002, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14200, 0x3002, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 20
 }
@@ -198,7 +198,7 @@ category i_d_dirty_industry_anchor in i_d_dirty_industry {
 
     let flooragePerWorker = 60
 
-    occupant_groups = [0x1002, 0x14200, 0x3000]
+    default occupant_groups = [0x1002, 0x14200, 0x3000]
 }
 
 category i_d_dirty_industry_mechanical in i_d_dirty_industry {
@@ -208,7 +208,7 @@ category i_d_dirty_industry_mechanical in i_d_dirty_industry {
 
     find { occupant_groups has 0x3001 }
 
-    occupant_groups = [0x1002, 0x14200, 0x3001]
+    default occupant_groups = [0x1002, 0x14200, 0x3001]
 
     let flooragePerWorker = 40
 }
@@ -220,7 +220,7 @@ category i_d_dirty_industry_out in i_d_dirty_industry {
 
     find { occupant_groups has 0x3002 }
 
-    occupant_groups = [0x1002, 0x14200, 0x3002]
+    default occupant_groups = [0x1002, 0x14200, 0x3002]
 
     let flooragePerWorker = 20
 }
@@ -267,7 +267,7 @@ category i_m_manufacturing_industry_anchor_w2w in i_m_manufacturing_industry_w2w
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14300, 0x3000, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14300, 0x3000, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 30
 }
@@ -283,7 +283,7 @@ category i_m_manufacturing_industry_mechanical_w2w in i_m_manufacturing_industry
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14300, 0x3001, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14300, 0x3001, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 60
 }
@@ -299,7 +299,7 @@ category i_m_manufacturing_industry_out_w2w in i_m_manufacturing_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14300, 0x3002, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14300, 0x3002, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 30
 }
@@ -342,7 +342,7 @@ category i_m_manufacturing_industry_anchor in i_m_manufacturing_industry {
 
     find { occupant_groups has 0x3000 }
 
-    occupant_groups = [0x1002, 0x14300, 0x3000]
+    default occupant_groups = [0x1002, 0x14300, 0x3000]
 
     let flooragePerWorker = 30
 }
@@ -354,7 +354,7 @@ category i_m_manufacturing_industry_mechanical in i_m_manufacturing_industry {
 
     find { occupant_groups has 0x3001 }
 
-    occupant_groups = [0x1002, 0x14300, 0x3001]
+    default occupant_groups = [0x1002, 0x14300, 0x3001]
 
     let flooragePerWorker = 60
 }
@@ -366,7 +366,7 @@ category i_m_manufacturing_industry_out in i_m_manufacturing_industry {
 
     find { occupant_groups has 0x3002 }
 
-    occupant_groups = [0x1002, 0x14300, 0x3002]
+    default occupant_groups = [0x1002, 0x14300, 0x3002]
 
     let flooragePerWorker = 30
 }
@@ -413,7 +413,7 @@ category i_ht_high_tech_industry_anchor_w2w in i_ht_high_tech_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14400, 0x3000, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14400, 0x3000, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 25
 }
@@ -429,7 +429,7 @@ category i_ht_high_tech_industry_mechanical_w2w in i_ht_high_tech_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14400, 0x3001, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14400, 0x3001, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 40
 }
@@ -445,7 +445,7 @@ category i_ht_high_tech_industry_out_w2w in i_ht_high_tech_industry_w2w {
         occupant_groups has 0xD02C802E
     }
 
-    occupant_groups = [0x1002, 0x14400, 0x3002, 0xB5C00DDE, 0xD02C802E]
+    default occupant_groups = [0x1002, 0x14400, 0x3002, 0xB5C00DDE, 0xD02C802E]
 
     let flooragePerWorker = 25
 }
@@ -488,7 +488,7 @@ category i_ht_high_tech_industry_anchor in i_ht_high_tech_industry {
 
     find { occupant_groups has 0x3000 }
 
-    occupant_groups = [0x1002, 0x14400, 0x3000]
+    default occupant_groups = [0x1002, 0x14400, 0x3000]
 
     let flooragePerWorker = 25
 }
@@ -500,7 +500,7 @@ category i_ht_high_tech_industry_mechanical in i_ht_high_tech_industry {
 
     find { occupant_groups has 0x3001 }
 
-    occupant_groups = [0x1002, 0x14400, 0x3001]
+    default occupant_groups = [0x1002, 0x14400, 0x3001]
 
     let flooragePerWorker = 40
 }
@@ -512,7 +512,7 @@ category i_ht_high_tech_industry_out in i_ht_high_tech_industry {
 
     find { occupant_groups has 0x3002 }
 
-    occupant_groups = [0x1002, 0x14400, 0x3002]
+    default occupant_groups = [0x1002, 0x14400, 0x3002]
 
     let flooragePerWorker = 25
 }

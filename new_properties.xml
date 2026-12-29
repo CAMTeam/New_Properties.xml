@@ -12284,7 +12284,7 @@ This selection will filter the display to only show Agricultrual W2W plug-ins.  
  <PROPERTY ID="0x29244DB5" Value="50"/><!--Flammability-->
  <PROPERTY ID="0x68EE9764" Value="5,6,0,0"/><!--Pollution radii-->
  <PROPERTY ID="0x27812834" Eval="0x00004100,BaseCapacity"/><!--Capacity Satisfied-->
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014100,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014100,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <PROPERTY ID="0xAA1DD401" Eval="True"/><!--Building Is Wall-to-Wall-->
  <PROPERTY ID="0xAA1DD402" Eval="False"/><!--Building Styles PIMX Template Marker-->
  <PROPERTY ID="0x29B55F73" Value="0x00024100,0x2A6E4309,0x2A6E431D,0xAA6E4328,0x6A6E4332,0xEA6E4721,0xEA6E4722"/><!--Field Lots-->
@@ -12316,7 +12316,7 @@ This selection will filter the display to only show Agricultrual plug-ins.  To c
  <PROPERTY ID="0x29244DB5" Value="50"/><!--Flammability-->
  <PROPERTY ID="0x68EE9764" Value="5,6,0,0"/><!--Pollution radii-->
  <PROPERTY ID="0x27812834" Eval="0x00004100,BaseCapacity"/><!--Capacity Satisfied-->
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014100,0x00003002"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014100,0x00003002"/><!--OccupantGroups-->
  <PROPERTY ID="0xAA1DD401" Eval="False"/><!--Building Is Wall-to-Wall-->
  <PROPERTY ID="0xAA1DD402" Eval="False"/><!--Building Styles PIMX Template Marker-->
  <PROPERTY ID="0x29B55F73" Value="0x00024100,0x2A6E4309,0x2A6E431D,0xAA6E4328,0x6A6E4332,0xEA6E4721,0xEA6E4722"/><!--Field Lots-->
@@ -12364,7 +12364,7 @@ This selection will filter the display to only show Dirty Industry W2W plug-ins.
 </FILTERS>
 <PROPERTIES>
  <eval name="flooragePerWorker" value="60"/>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
 </PROPERTIES>
 </CATEGORY>
 
@@ -12378,7 +12378,7 @@ This selection will filter the display to only show Dirty Industry W2W plug-ins.
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="40"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12393,7 +12393,7 @@ This selection will filter the display to only show Dirty Industry W2W plug-ins.
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="20"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12437,7 +12437,7 @@ This selection will filter the display to only show Dirty Industry plug-ins.  To
 </FILTERS>
 <PROPERTIES>
  <eval name="flooragePerWorker" value="60"/>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003000"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003000"/><!--OccupantGroups-->
 </PROPERTIES>
 </CATEGORY>
 
@@ -12449,7 +12449,7 @@ This selection will filter the display to only show Dirty Industry plug-ins.  To
  <NEEDED ID="0xAA1DD396" Value="0x00003001"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003001"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003001"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="40"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12462,7 +12462,7 @@ This selection will filter the display to only show Dirty Industry plug-ins.  To
  <NEEDED ID="0xAA1DD396" Value="0x00003002"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014200,0x00003002"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014200,0x00003002"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="20"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12507,7 +12507,7 @@ This selection will filter the display to only show Manufacturing Industry W2W p
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="30"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12522,7 +12522,7 @@ This selection will filter the display to only show Manufacturing Industry W2W p
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="60"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12537,7 +12537,7 @@ This selection will filter the display to only show Manufacturing Industry plug-
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="30"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12580,7 +12580,7 @@ This selection will filter the display to only show Manufacturing Industry plug-
  <NEEDED ID="0xAA1DD396" Value="0x00003000"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003000"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003000"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="30"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12593,7 +12593,7 @@ This selection will filter the display to only show Manufacturing Industry plug-
  <NEEDED ID="0xAA1DD396" Value="0x00003001"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003001"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003001"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="60"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12606,7 +12606,7 @@ This selection will filter the display to only show Manufacturing Industry plug-
  <NEEDED ID="0xAA1DD396" Value="0x00003002"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014300,0x00003002"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014300,0x00003002"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="30"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12651,7 +12651,7 @@ This selection will filter the display to only show High-Tech Industry W2W plug-
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003000,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="25"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12666,7 +12666,7 @@ This selection will filter the display to only show High-Tech Industry W2W plug-
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003001,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="40"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12681,7 +12681,7 @@ This selection will filter the display to only show High-Tech Industry W2W plug-
  <NEEDED ID="0xAA1DD396" Value="0xD02C802E"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003002,0xB5C00DDE,0xD02C802E"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="25"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12724,7 +12724,7 @@ This selection will filter the display to only show High-Tech Industry plug-ins.
  <NEEDED ID="0xAA1DD396" Value="0x00003000"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003000"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003000"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="25"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12737,7 +12737,7 @@ This selection will filter the display to only show High-Tech Industry plug-ins.
  <NEEDED ID="0xAA1DD396" Value="0x00003001"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003001"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003001"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="40"/>
 </PROPERTIES>
 </CATEGORY>
@@ -12750,7 +12750,7 @@ This selection will filter the display to only show High-Tech Industry plug-ins.
  <NEEDED ID="0xAA1DD396" Value="0x00003002"/>
 </FILTERS>
 <PROPERTIES>
- <PROPERTY ID="0xAA1DD396" Value="0x00001002,0x00014400,0x00003002"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001002,0x00014400,0x00003002"/><!--OccupantGroups-->
  <eval name="flooragePerWorker" value="25"/>
 </PROPERTIES>
 </CATEGORY>
@@ -13109,7 +13109,7 @@ This selection will filter the display to only show Park plug-ins. To create a p
  <eval name="ParkMinCost" value="5"/>
  <eval name="ParkCost" value="max(ParkMinCost,5*round((max(0,ParkEffectValue)*ParkEffectRadius/45.0+max(0,LandmarkEffectConst+LandmarkEffectValue)*LandmarkEffectRadius/90.0+ParkCAPRelief/2000.0)/5.0))"/>
  <eval name="Worth" value="int(30.0+10.0/3.0*CalculatedElevation*3.2)"/>
- <PROPERTY ID="0x099AFACD" Eval="Worth+ParkBulldozeCost"/><!--Bulldoze Cost-->
+ <PROPERTY ID="0x099AFACD" Eval="min(Worth+ParkBulldozeCost,50*int(0.5+PaybackCivic*ParkCost/50.0))"/><!--not above the plop cost-->
  <PROPERTY ID="0x27812840" Eval="0x00001810,ParkCAPRelief,0x00001820,ParkCAPRelief,0x00001830,ParkCAPRelief"/><!--Demand Satisfied-->
  <PROPERTY ID="0x2781284F" Eval="LandmarkEffectConst+LandmarkEffectValue,LandmarkEffectRadius"/><!--Landmark Effect-->
  <PROPERTY ID="0x27812850" Eval="ParkEffectValue,ParkEffectRadius"/><!--Park Effect-->
@@ -13160,7 +13160,7 @@ This selection will filter the display to only show Stadium plug-ins. To create 
  <eval name="GarbagePollutionFactor" value="0.03"/>
  <PROPERTY ID="0xEA54D286" Eval="5+ParkMonthlyCost+int(50.0+Worth/10.0)"/><!--Budget Item: Cost (former formula, kept for the stadiums)-->
  <PROPERTY ID="0x49CAC341" Eval="ParkPlopInitial+ParkPlopCost"/><!--Plop Cost (former formula)-->
- <PROPERTY ID="0x099AFACD" Eval="Worth"/><!--Bulldoze Cost-->
+ <PROPERTY ID="0x099AFACD" Eval="min(Worth,ParkPlopInitial+ParkPlopCost)"/><!--not above the plop cost-->
  <PROPERTY ID="0x27812832" Eval="0x02"/><!--Wealth-->
  <PROPERTY ID="0x27812840" Eval="0x00001810,ParkCAPRelief,0x00001820,ParkCAPRelief"/><!--Demand Satisfied-->
  <PROPERTY ID="0x2A499F85" Eval="QueryForStadium"/><!--Query exemplar GUID-->
@@ -13411,6 +13411,7 @@ This selection will filter the display to only show Neutral plug-ins. To create 
 <PROPERTIES>
  <PROPERTY ID="0xEA54D286" Eval="5+ParkMonthlyCost+int(50.0+Worth/10.0)"/><!--Budget Item: Cost (former formula, kept for this category)-->
  <PROPERTY ID="0x49CAC341" Eval="ParkPlopInitial+ParkPlopCost"/><!--Plop Cost (former formula)-->
+ <PROPERTY ID="0x099AFACD" Eval="Worth+ParkBulldozeCost"/><!--Bulldoze Cost-->
  <PROPERTY ID="0x27812832" Eval="0x00"/><!--Wealth-->
  <eval name="ParkBulldozeCost" value="0"/>
  <eval name="ParkCAPRelief" value="0"/>
@@ -13446,6 +13447,7 @@ This selection will filter the display to only show Neutral plug-ins. To create 
 <PROPERTIES>
  <PROPERTY ID="0xEA54D286" Eval="5+ParkMonthlyCost+int(50.0+Worth/10.0)"/><!--Budget Item: Cost (former formula, kept for this category)-->
  <PROPERTY ID="0x49CAC341" Eval="ParkPlopInitial+ParkPlopCost"/><!--Plop Cost (former formula)-->
+ <PROPERTY ID="0x099AFACD" Eval="Worth+ParkBulldozeCost"/><!--Bulldoze Cost-->
  <PROPERTY ID="0x27812832" Eval="0x00"/><!--Wealth-->
  <eval name="ParkBulldozeCost" value="0"/>
  <eval name="ParkCAPRelief" value="0"/>
@@ -13525,7 +13527,7 @@ This selection will filter the display to only show Hospital plug-ins.  To creat
  <PROPERTY ID="0x6AD54804" Eval="CCost"/><!--Catalog Monthly Cost-->
  <PROPERTY ID="0x8A2602B9" Eval="ItemOrderForClinic"/><!--Item Order-->
  <PROPERTY ID="0xA92AE3BD" Value="0.0,8.0,100.0,8.0"/><!--Hospital Effectiveness vs. Average Age-->
- <PROPERTY ID="0xAA1DD396" Eval="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904"/><!--OccupantGroups-->
  <PROPERTY ID="0xC9299659" Value="11.52000046"/><!--Hospital HQ boost-->
  <PROPERTY ID="0xAA1DD399" Eval="0xB1F7AC5B"/><!--OccupantGroups for SubMenu-->
 </PROPERTIES>
@@ -13551,7 +13553,7 @@ This selection will filter the display to only show Hospital plug-ins.  To creat
  <PROPERTY ID="0x6AD54804" Eval="CCost"/><!--Catalog Monthly Cost-->
  <PROPERTY ID="0x8A2602B9" Eval="ItemOrderForHospital"/><!--Item Order-->
  <PROPERTY ID="0xA92AE3BD" Value="0.0,8.0,100.0,8.0"/><!--Hospital Effectiveness vs. Average Age-->
- <PROPERTY ID="0xAA1DD396" Eval="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904,0x0000151A"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904,0x0000151A"/><!--OccupantGroups-->
  <PROPERTY ID="0xC9299659" Value="11.52000046"/><!--Hospital HQ boost-->
  <PROPERTY ID="0xAA1DD399" Eval="0xB7B594D6"/><!--OccupantGroups for SubMenu-->
 </PROPERTIES>
@@ -13579,7 +13581,7 @@ This selection will filter the display to only show Hospital plug-ins.  To creat
  <PROPERTY ID="0x6AD54804" Eval="CCost"/><!--Catalog Monthly Cost-->
  <PROPERTY ID="0x8A2602B9" Eval="ItemOrderForHospital"/><!--Item Order-->
  <PROPERTY ID="0xA92AE3BD" Value="0.0,4.0,100.0,4.0"/><!--Hospital Effectiveness vs. Average Age-->
- <PROPERTY ID="0xAA1DD396" Value="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904,0x0000151A,0x0000151C"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001005,0x00001507,0x00001A02,0x00001513,0x00001904,0x0000151A,0x0000151C"/><!--OccupantGroups-->
  <PROPERTY ID="0xC9299659" Value="11.52000046"/><!--Hospital HQ boost-->
  <PROPERTY ID="0xAA1DD399" Eval="0xBC251B69"/><!--OccupantGroups for SubMenu-->
 </PROPERTIES>
@@ -13594,12 +13596,12 @@ This selection will filter the display to only show Hospital plug-ins.  To creat
  <eval name="Radius" value="11600"/>
  <eval name="CivicJobs" value="int(ceil(Patients/1500.0))"/><!--research centre staff; the Hospital formula (Patients/120) gave 1,214 jobs for its 145,000 patients-->
  <eval name="MCost" value="3*int(1+0.0009*Patients**0.9)"/>
- <eval name="BCost" value="50*int(2.5+0.006*Volume**0.9)"/>
+ <eval name="BCost" value="min(50*int(2.5+0.006*Volume**0.9),PCost)"/>
  <eval name="PCost" value="50*int(0.5+PaybackCivic*MCost/50.0)"/><!--plop = PaybackCivic months; without it the Disease Center took the volume formula of the Hospital category (45 months)-->
  <PROPERTY ID="0x2A499F85" Eval="QueryForDisease"/><!--Query exemplar GUID-->
  <PROPERTY ID="0x8A2602B9" Eval="ItemOrderForDisease"/><!--Item Order-->
  <PROPERTY ID="0xA92AE3BD" Value="0.0,3.0,100.0,3.0"/><!--Hospital Effectiveness vs. Average Age-->
- <PROPERTY ID="0xAA1DD396" Value="0x00001005,0x00001507,0x0000151C,0x00001917,0x00001928"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001005,0x00001507,0x0000151C,0x00001917,0x00001928"/><!--OccupantGroups-->
  <PROPERTY ID="0xAA60E745" Value="-100.0,23.0,100.0,0.0"/><!--Goofy Stat Response Curve-->
  <PROPERTY ID="0xC9299659" Value="3.20000005"/><!--Hospital HQ boost-->
  <PROPERTY ID="0xEA54D283" Value="0x09188F42"/><!--Budget Item: Department-->
@@ -13670,7 +13672,7 @@ This selection will filter the display to only show Crematorium plug-ins (SC4SIM
  <eval name="Patients" value="0"/><!--same: hospital patients, removed-->
  <eval name="PCost" value="50*int(0.5+PaybackCivic*MCost/50.0)"/><!--plop = PaybackCivic months, as the other civic buildings (the Hospital default comes from volume)-->
  <eval name="MCost" value="20*int(1+Cremations/25.0)"/>
- <eval name="BCost" value="1500+100*int(LotSizeX*LotSizeY/1.0)"/>
+ <eval name="BCost" value="min(1500+100*int(LotSizeX*LotSizeY/1.0),PCost)"/>
  <PROPERTY ID="0x091B42A2" Remove="091B42A2"/><!--Hospital Coverage Radius: not a hospital-->
  <PROPERTY ID="0x2921A9CC" Remove="2921A9CC"/><!--Hospital Population vs. Distance: not a hospital-->
  <PROPERTY ID="0x69220415" Remove="69220415"/><!--Hospital Patient Capacity: not a hospital-->
@@ -14452,10 +14454,10 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <eval name="Jobs2" value="0"/>
  <eval name="Jobs3" value="0"/>
  <eval name="WaterConsumedFactor" value="1/18.0"/>
- <!--Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m (443 m3) = 8 stacks = 15 MWh in NEON, the same-->
- <!--in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand,-->
+ <!--Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m = 443 m3, a volume of 221.5 with the Filling-->
+ <!--Degree of 0.5; 8 stacks = 15 MWh in NEON, the same in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand,-->
  <!--and again after Rebuild Properties, which applies this formula-->
- <PROPERTY ID="0x09A44AC9" Eval="max(1,int(0.5+15*Volume/443.0))"/><!--MWh Rating-->
+ <PROPERTY ID="0x09A44AC9" Eval="max(1,int(0.5+15*Volume/221.5))"/><!--MWh Rating-->
  <PROPERTY ID="0x0911E2E7" Remove="0911E2E7"/><!--Age to maintenance cost multiplier response curve-->
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->
  <PROPERTY ID="0x27812852" Remove="27812852"/><!--Power Generated-->
@@ -14532,7 +14534,9 @@ This selection will filter the display to only show Waste to Energy plug-ins.  T
  <eval name="Jobs2" value="0"/>
  <eval name="Jobs3" value="0"/>
  <PROPERTY ID="0x0911E2E7" Remove="0911E2E7"/><!--Age to maintenance cost multiplier response curve-->
- <PROPERTY ID="0xE652E51F" Eval="1*int(Volume/2)"/><!--KVA Rating-->
+ <!--NEON gives 20,000 to 120,000 kVA to the four DLH (Homefryes) substations: 1.04 to 1.42 kVA for m3 of volume, which is-->
+ <!--the box x Filling Degree (0.5). Less than Medium Voltage because the box holds mostly the air under the line gantries-->
+ <PROPERTY ID="0xE652E51F" Eval="max(500,500*int(0.5+1.25*Volume/500.0))"/><!--KVA Rating-->
  <PROPERTY ID="0x27812832" Set="0x00"/><!--Wealth-->
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->
  <PROPERTY ID="0x27812851" Eval="0,0,0,0"/><!--Pollution at center-->
@@ -14570,7 +14574,9 @@ This selection will filter the display to only show Waste to Energy plug-ins.  T
  <eval name="Jobs2" value="0"/>
  <eval name="Jobs3" value="0"/>
  <PROPERTY ID="0x0911E2E7" Remove="0911E2E7"/><!--Age to maintenance cost multiplier response curve-->
- <PROPERTY ID="0xE652E51F" Eval="1*int(Volume/2)"/><!--KVA Rating-->
+ <!--NEON gives 15,000 and 25,000 kVA to SM2 Power Transformer 1 and 2: 2.92 and 2.94 kVA for m3 of volume, which is the-->
+ <!--box x Filling Degree (0.5). Props are not counted: write the kVA by hand for a lot with more transformers as props-->
+ <PROPERTY ID="0xE652E51F" Eval="max(50,50*int(0.5+2.93*Volume/50.0))"/><!--KVA Rating-->
  <PROPERTY ID="0x27812832" Set="0x00"/><!--Wealth-->
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->
  <PROPERTY ID="0x27812851" Eval="0,0,0,0"/><!--Pollution at center-->
@@ -15655,7 +15661,7 @@ This selection will filter the display to only show Garage plug-ins.  To create 
 </FILTERS>
 <PROPERTIES>
  <eval name="TSCap" value="100*int((1000*sqrt(LotSizeX*LotSizeY)+Volume/10.0)/100.0)"/>
- <eval name="PCost" value="50*int((5*sqrt(LotSizeX*LotSizeY)+Volume**1.2/600.0)/50.0)"/>
+ <eval name="PCost" value="max(50,50*int((5*sqrt(LotSizeX*LotSizeY)+Volume**1.2/600.0)/50.0))"/>
  <eval name="BCost" value="10*int((1*sqrt(LotSizeX*LotSizeY)+Volume**1.2/6000.0)/10.0)"/>
  <eval name="MCost" value="5*int((5*sqrt(LotSizeX*LotSizeY)+Volume**1.2/10000.0)/5.0)"/>
  <PROPERTY ID="0x29244DB5" Eval="0x26"/><!--Flammability-->
@@ -16209,7 +16215,7 @@ This selection will filter the display to only show Seaport building plug-ins.
  <eval name="Jobs1" value="int((100+20*LotSizeX*LotSizeY+int(Volume/5000))/100.0)"/>
  <eval name="Jobs2" value="int((100+20*LotSizeX*LotSizeY+int(Volume/10000))/150.0)"/>
  <eval name="Jobs3" value="int((100+20*LotSizeX*LotSizeY+int(Volume/50000))/300.0)"/>
- <eval name="BCost" value="int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0)"/>
+ <eval name="BCost" value="min(int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0),PCost)"/>
  <eval name="PCost" value="50+40*LotSizeX*LotSizeY"/>
  <eval name="MCost" value="13+5*int(LotSizeX*LotSizeY/5.0)+int(10/3.0*CalculatedElevation*3.2/10.0)"/>
  <PROPERTY ID="0x27812841" Eval="0x00002010,Jobs1,0x00002020,Jobs2,0x00002030,Jobs3,0x00001810,Jobs1,0x00001820,Jobs2,0x00001830,Jobs3"/><!--Demand Created-->
@@ -16940,7 +16946,7 @@ This selection will filter the display to only show Airport building plug-ins.
  <eval name="Jobs1" value="int((100+20*LotSizeX*LotSizeY+int(Volume/5000))/100.0)"/>
  <eval name="Jobs2" value="int((100+20*LotSizeX*LotSizeY+int(Volume/10000))/150.0)"/>
  <eval name="Jobs3" value="int((100+20*LotSizeX*LotSizeY+int(Volume/50000))/300.0)"/>
- <eval name="BCost" value="int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0)"/>
+ <eval name="BCost" value="min(int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0),PCost)"/>
  <eval name="PCost" value="50+40*LotSizeX*LotSizeY"/>
  <eval name="MCost" value="13+5*int(LotSizeX*LotSizeY/5.0)+int(10/3.0*CalculatedElevation*3.2/10.0)"/>
  <PROPERTY ID="0x27812841" Eval="0x00002010,Jobs1,0x00002020,Jobs2,0x00002030,Jobs3,0x00001810,Jobs1,0x00001820,Jobs2,0x00001830,Jobs3"/><!--Demand Created-->
@@ -16964,7 +16970,7 @@ This selection will filter the display to only show Airpot object plug-ins.
  <NOT ID="0x27812841"/>
 </FILTERS>
 <PROPERTIES>
- <eval name="BCost" value="int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0)"/>
+ <eval name="BCost" value="min(int(30+10/3.0*CalculatedElevation*3.2)+10*int((LotSizeX+LotSizeY)/2.0),PCost)"/>
  <eval name="PCost" value="50+40*LotSizeX*LotSizeY"/>
  <eval name="MCost" value="13+5*int(LotSizeX*LotSizeY/5.0)+int(10/3.0*CalculatedElevation*3.2/10.0)"/>
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->

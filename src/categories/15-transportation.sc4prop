@@ -384,7 +384,7 @@ category garage in transportation {
     }
 
     let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
-    let PCost = 50 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let PCost = max(50, 50 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0))
     let BCost = 10 * int((1 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
     let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
 
@@ -986,7 +986,7 @@ category harbour_building in waterfront {
     let Jobs1 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 5000)) / 100.0)
     let Jobs2 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 10000)) / 150.0)
     let Jobs3 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 50000)) / 300.0)
-    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let BCost = min(int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0), PCost)
     let PCost = 50 + 40 * lot_size_x * lot_size_y
     let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
 
@@ -1771,7 +1771,7 @@ category airport_building in air_candy {
     let Jobs1 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 5000)) / 100.0)
     let Jobs2 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 10000)) / 150.0)
     let Jobs3 = int((100 + 20 * lot_size_x * lot_size_y + int(volume / 50000)) / 300.0)
-    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let BCost = min(int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0), PCost)
     let PCost = 50 + 40 * lot_size_x * lot_size_y
     let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
 
@@ -1805,7 +1805,7 @@ category airport_object in air_candy {
         demand_created missing
     }
 
-    let BCost = int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0)
+    let BCost = min(int(30 + 10 / 3.0 * CalculatedElevation * 3.2) + 10 * int((lot_size_x + lot_size_y) / 2.0), PCost)
     let PCost = 50 + 40 * lot_size_x * lot_size_y
     let MCost = 13 + 5 * int(lot_size_x * lot_size_y / 5.0) + int(10 / 3.0 * CalculatedElevation * 3.2 / 10.0)
 

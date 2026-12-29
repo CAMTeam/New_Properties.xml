@@ -13,7 +13,7 @@ category ploppable_park in ploppable {
     let ParkCost = max(ParkMinCost, 5 * round((max(0, ParkEffectValue) * ParkEffectRadius / 45.0 + max(0, LandmarkEffectConst + LandmarkEffectValue) * LandmarkEffectRadius / 90.0 + ParkCAPRelief / 2000.0) / 5.0))
     let Worth = int(30.0 + 10.0 / 3.0 * CalculatedElevation * 3.2)
 
-    bulldoze_cost = Worth + ParkBulldozeCost
+    bulldoze_cost = min(Worth + ParkBulldozeCost, 50 * int(0.5 + PaybackCivic * ParkCost / 50.0))  # not above the plop cost
     demand_satisfied = [0x1810, ParkCAPRelief, 0x1820, ParkCAPRelief, 0x1830, ParkCAPRelief]
     landmark_effect_2781284f = [LandmarkEffectConst + LandmarkEffectValue, LandmarkEffectRadius]
     park_effect_27812850 = [ParkEffectValue, ParkEffectRadius]
@@ -74,7 +74,7 @@ category stadium in ploppable_park {
 
     budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for the stadiums)
     plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
-    bulldoze_cost = Worth
+    bulldoze_cost = min(Worth, ParkPlopInitial + ParkPlopCost)  # not above the plop cost
     wealth := 0x2
     demand_satisfied = [0x1810, ParkCAPRelief, 0x1820, ParkCAPRelief]
     query_exemplar_guid = QueryForStadium
@@ -323,6 +323,7 @@ category neutral_park in ploppable_park {
 
     budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for this category)
     plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
+    bulldoze_cost = Worth + ParkBulldozeCost
     wealth := 0x0
 
     let ParkBulldozeCost = 0
@@ -358,6 +359,7 @@ category watercrafts in ploppable_park {
 
     budget_item_cost = 5 + ParkMonthlyCost + int(50.0 + Worth / 10.0)  # Budget Item: Cost (former formula, kept for this category)
     plop_cost = ParkPlopInitial + ParkPlopCost  # Plop Cost (former formula)
+    bulldoze_cost = Worth + ParkBulldozeCost
     wealth := 0x0
 
     let ParkBulldozeCost = 0
