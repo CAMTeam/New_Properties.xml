@@ -14357,6 +14357,9 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <eval name="Jobs2" value="0"/>
  <eval name="Jobs3" value="0"/>
  <eval name="WaterConsumedFactor" value="1/18.0"/>
+ <!--Capacity. Reference: SM2 Tesla Battery Assembly, 12.3 x 5.144 x 7 m (443 m3) = 8 stacks = 15 MWh in NEON, the same-->
+ <!--in the four SM2 Tesla Power Storage lots. A lot made of props has a dummy building: write the capacity by hand-->
+ <PROPERTY ID="0x09A44AC9" Eval="max(1,int(0.5+15*Volume/443.0))"/><!--MWh Rating-->
  <PROPERTY ID="0x0911E2E7" Remove="0911E2E7"/><!--Age to maintenance cost multiplier response curve-->
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->
  <PROPERTY ID="0x27812852" Remove="27812852"/><!--Power Generated-->
