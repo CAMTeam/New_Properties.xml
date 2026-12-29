@@ -192,7 +192,9 @@ with it reports no differences.
 - *Nuclear Fission* keeps the occupant groups a building already has.
 - *Hydroelectric* no longer pollutes; *Geothermal* pollutes a tenth of before. Both had the factors of Oil.
 - *Desalination Plant*: water radius at most 255 cells.
-- Names for the 26 submenus of the generators that had none; *Jail, Inmate Capacity* has no maximum (it was 100, below
+- Submenus corrected to the buttons of `CAM_Menus.dat`: *Medium Voltage Transformers* (`0xEF2C3770`), *Geothermal*
+  (`0x61730DA9`), *Power Eye-Candy* (`0x64893FBF`) and *Aquifer Water Tower* (`0x65B21D16`).
+- Names of all the CAM submenus in *Building Submenus*; *Jail, Inmate Capacity* has no maximum (it was 100, below
   its default of 1000); tree prop category "Low Weath" renamed "Low Wealth".
 - `tropod_Properties.xml` is valid XML.
 

@@ -98,7 +98,7 @@ category aquifer_water_tower in water {
     default sfx_query_sound = 0xCA62C919
     age_degradation_rate = 0.00041667
     default occupant_groups = [0x1004, 0x1401, 0x4D53CEE]
-    building_submenus := 0xE3AF24A0  # OccupantGroups for SubMenu
+    building_submenus := 0x65B21D16  # OccupantGroups for SubMenu
 }
 
 category aquifer_water_pump in water {

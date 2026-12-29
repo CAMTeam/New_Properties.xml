@@ -471,7 +471,7 @@ category geothermal in power {
     default sfx_ambience_good_sound = 0x69DC1C2E
     age_degradation_rate := 0.00055556
     default occupant_groups = [0x1004, 0x1400, 0x1F221780, 0x18E64EA5]
-    building_submenus := 0xCDE0316B  # OccupantGroups for SubMenu
+    building_submenus := 0x61730DA9  # OccupantGroups for SubMenu
     extended_power_type := 0xA4FFC9DA
 }
 
@@ -791,7 +791,7 @@ category medium_voltage_transformers in power {
     budget_item_purpose := 0xAA59670C
     budget_item_cost = max(MCost, 1)
     default occupant_groups = [0x1004, 0x1400, 0x1B823F5A]
-    building_submenus := 0x4986B76  # OccupantGroups for SubMenu
+    building_submenus := 0xEF2C3770  # OccupantGroups for SubMenu
     extended_power_type := 0xEF2C3770
 }
 
@@ -1017,7 +1017,7 @@ category power_eye_candy in power {
     budget_item_purpose := 0xAA59670C
     budget_item_cost = max(MCost, 1)
     default occupant_groups = [0x1004, 0x1400, 0xB2718077]
-    building_submenus := 0x1CA8FC65  # OccupantGroups for SubMenu
+    building_submenus := 0x64893FBF  # OccupantGroups for SubMenu
 }
 
 # In Ploppable, not in Power: it must not inherit the formulas. Without properties PIM-X lists the building and
