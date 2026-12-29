@@ -2,7 +2,7 @@
 <exemplars>
 	<properties>
 		<group name="General Properties">
-			<property num="0x00000000" name="MiscType1" desc="Function, values, & DataType: varies from Exemplar file to Exemplar file"></property>
+			<property num="0x00000000" name="MiscType1" desc="Function, values, &amp; DataType: varies from Exemplar file to Exemplar file"></property>
 			<property num="0x00000010" type="Uint32" name="Exemplar Type" desc="Used by property editors to group exemplars and filter properties"></property>
 			<property num="0x00000011" type="Uint32" name="Exemplar Interface ID" desc="A GZGUID that identifies a class interface"></property>
 			<property num="0x00000012" type="Uint32" name="Exemplar Class ID" desc="A GZCLSID that identifies a class implementation"></property>
@@ -281,7 +281,7 @@
 			<property num="0x47bb3f50" type="Uint32" name="Sums" desc="List of demand IDs summed by this one"></property>
 			<property num="0x47bb3f60" type="Uint8" name="Region Use" desc="Which part of the regional index is added to the local index"></property>
 			<property num="0x47e2c200" type="Uint8" name="Tract Size" desc="Power of 2; determines the size of the sim grid"></property>
-			<property num="0x47e2c300" type="Uint8" name="Land Value Intrinsic Min/Max""></property>
+			<property num="0x47e2c300" type="Uint8" name="Land Value Intrinsic Min/Max" desc=""></property>
 			<property num="0x47e2c301" type="Uint8" name="Land Value Wealth Boundaries" desc="Low/Medium boundary, Medium/High boundary"></property>
 			<property num="0x47e2c310" type="Uint8" name="Land Value Water Effect" desc="Effect of water on land value: size, radius"></property>
 			<property num="0x47e2c320" type="Float32" name="Land Value Altitude Effect" desc="Maps altitude to land value"></property>
@@ -804,7 +804,7 @@
 			<property num="0x6b23d923" type="Float32" name="Ordinance Monthly Income: Police Station Factor" desc="Factor applied to the ordinance cost based on the number of police stations."></property>
 			<property num="0x6b23d924" type="Float32" name="Ordinance Monthly Income: School Factor" desc="Factor applied to the ordinance cost based on the number of school buildings."></property>
 			<property num="0x6b23d930" type="String" name="Ordinance Monthly Income: Lua Function" desc="The name of a Lua function that that calculates the monthly income. Must have a unique name, take the monthly constant income as a parameter, and return the calculated monthly expense/income for the ordinance."></property>
-			<property num="0x6b42922c" type="Float32" name="Simulation Speed multiplier" desc="Is just a visual representation. Multiplier for Automata speed when simulator is in: Turtle: Rhino: Cheetah: UDI mode. First 3 only apply when "Variable Speed Automata" is on."></property>
+			<property num="0x6b42922c" type="Float32" name="Simulation Speed multiplier" desc="Is just a visual representation. Multiplier for Automata speed when simulator is in: Turtle: Rhino: Cheetah: UDI mode. First 3 only apply when &quot;Variable Speed Automata&quot; is on."></property>
 			<property num="0x6b588fad" type="Float32" name="SuspensionPeriod" desc="Defaulted deals get suspended for this number of days."></property>
 			<property num="0x6b733233" type="Uint32" name="MiniMap: Water ramp" desc="Colour progression to use for water."></property>
 			<property num="0x6b7c5cdd" type="Uint32" name="DataView: Travel Types" desc="List of travel types"></property>
@@ -1158,7 +1158,7 @@
 			<property num="0xabb90e58" type="Uint8" name="UDIProp:Helipad Type" desc="Property is a key that controls what particular kind of Prop should appear. Some UDIProp Keys are tied in directly with UDI missions"></property>
 			<property num="0xabe1af70" type="Uint32" name="Item Icon(UDI)" desc="References a PNG file for UDI Menu icon. UDI have two of these properties."></property>
 			<property num="0xabe1b5a3" type="Bool" name="BridgeObstruction" desc="This property prevents water automata from crossing under the bridge tile."></property>
-			<property num="0xabe8e6cc" type="Uint32" name="UDI UI Display Control2" desc="Controls/handles the way in which the different Measurement displays [like the Speedometer/Tachometer/etc] is controlled/displayed when UDI vehicles are active &/or moving around. Property is directly tied in with other UDI UI Properties."></property>
+			<property num="0xabe8e6cc" type="Uint32" name="UDI UI Display Control2" desc="Controls/handles the way in which the different Measurement displays [like the Speedometer/Tachometer/etc] is controlled/displayed when UDI vehicles are active &amp;/or moving around. Property is directly tied in with other UDI UI Properties."></property>
 			<property num="0xAC183320" type="Uint8" name="UDIProp:MarinaBoat2" desc="Property is a key that controls what particular kind of Prop should appear. Some UDIProp Keys are tied in directly with UDI missions"></property>
 			<property num="0xAC18330C" type="Uint8" name="UDIProp:MarinaBoat5" desc="Property is a key that controls what particular kind of Prop should appear. Some UDIProp Keys are tied in directly with UDI missions"></property>
 			<property num="0xac2bc81c" type="Uint32" name="Shadow Model Key" desc="Model TGI for shadow model"></property>

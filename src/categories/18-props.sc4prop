@@ -185,9 +185,9 @@ category tree_prop_medium_wealth in tree_prop {
     prop_wealth = 0x2
 }
 
-category low_weath in tree_prop {
+category tree_prop_low_wealth in tree_prop {
     id   = 0x1c8fbd53
-    name = "($) Low Weath"
+    name = "($) Low Wealth"
     help "This selection will filter the display to only show $ Tree Prop plug-ins.  To create a $ Tree Prop plug-in drag a model to this category. In the lot editor this plug-in Prop can be found by choosing add a prop to a lot."
 
     find {
