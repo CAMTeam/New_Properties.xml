@@ -815,7 +815,9 @@ category low_voltage_transformers in power {
     let Jobs3 = 0
 
     remove age_to_maintenance_cost_multiplier_response_curve
-    kva_rating = 1 * int(volume / 45)
+    # NEON gives 250 to 6,000 kVA to the KK Transformers. Their transformers are props of 5.1, 42 and 154 m3: 71 to 98 kVA for
+    # m3 of volume, which is the box x Filling Degree (0.5). At most 6,000, the largest low voltage transformer of NEON
+    kva_rating = min(6000, max(50, 50 * int(0.5 + 78 * volume / 50.0)))
     default wealth = 0x0
     remove demand_created
     pollution_at_center := [0, 0, 0, 0]

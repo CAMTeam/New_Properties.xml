@@ -187,8 +187,8 @@ with it reports no differences.
 ## Changelog
 
 **2026-12-29 - transformers, batteries, occupant groups, minimum costs**
-- KVA Rating of the *High* and *Medium Voltage Transformers* calibrated on the DLH and SM2 lots of NEON: about 2.5 and 6
-  times the former values.
+- KVA Rating of the *High*, *Medium* and *Low Voltage Transformers* calibrated on the DLH, SM2 and KK lots of NEON: the
+  former values were far too low (a 1,500 kVA transformer got 0).
 - *Power Storage*: MWh Rating doubled. The formula was calibrated on the box of the battery, but the PIM-X volume is half.
 - *Rebuild Properties* keeps the occupant groups of industries, clinics, hospitals and the *Disease Center*.
 - Demolition never costs more than construction (parks with a plop cost, *Stadium*, *Disease Center*, *Crematorium*,

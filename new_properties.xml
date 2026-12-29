@@ -14614,7 +14614,9 @@ This selection will filter the display to only show Waste to Energy plug-ins.  T
  <eval name="Jobs2" value="0"/>
  <eval name="Jobs3" value="0"/>
  <PROPERTY ID="0x0911E2E7" Remove="0911E2E7"/><!--Age to maintenance cost multiplier response curve-->
- <PROPERTY ID="0xE652E51F" Eval="1*int(Volume/45)"/><!--KVA Rating-->
+ <!--NEON gives 250 to 6,000 kVA to the KK Transformers. Their transformers are props of 5.1, 42 and 154 m3: 71 to 98 kVA for-->
+ <!--m3 of volume, which is the box x Filling Degree (0.5). At most 6,000, the largest low voltage transformer of NEON-->
+ <PROPERTY ID="0xE652E51F" Eval="min(6000,max(50,50*int(0.5+78*Volume/50.0)))"/><!--KVA Rating-->
  <PROPERTY ID="0x27812832" Set="0x00"/><!--Wealth-->
  <PROPERTY ID="0x27812841" Remove="27812841"/><!--Demand Created-->
  <PROPERTY ID="0x27812851" Eval="0,0,0,0"/><!--Pollution at center-->
