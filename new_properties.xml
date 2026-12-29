@@ -13778,6 +13778,10 @@ This selection will filter the display to only show Power plug-ins.  To create a
  <PROPERTY ID="0xEA54D284" Eval="0x00000000"/><!--Budget Item: Line-->
  <PROPERTY ID="0xEA54D285" Eval="0xCA58E540"/><!--Budget Item: Purpose-->
  <PROPERTY ID="0xEA54D286" Eval="max(MCost,25)"/><!--Budget Item: Cost-->
+ <!--Company names in the query (SC4SIM 1.14.0): write Group and Instance of the LTEXT with the name; 0, 0 = no name-->
+ <PROPERTY ID="0x14ED080B" Set="0x2026960B,0,0"/><!--Manufacturer Name Key-->
+ <PROPERTY ID="0xF1159F61" Set="0x2026960B,0,0"/><!--Construction Company Name Key-->
+ <PROPERTY ID="0x295DD526" Set="0x2026960B,0,0"/><!--Service Company Name Key-->
 </PROPERTIES>
 </CATEGORY>
 

@@ -72,7 +72,7 @@ model and in how quickly they are updated.
 | Feature | What the XML adds | Needs |
 |---|---|---|
 | Deathcare | Properties Deathcare Type, Capacity and Radius (`0x5C4DD001`-`0x5C4DD003`); occupant groups Crematorium (`0x5C4DD100`) and Cemetery (`0x5C4DD101`); Cemeteries (`0x5C4DD200`) and Crematoria (`0x5C4DD201`) submenus under Health; Cemetery and Crematorium generators under Hospital. The Reward Cemetery generator is unchanged. | SC4SIM.dll 1.9.4 or later |
-| Company names | Properties Manufacturer Name Key (`0x14ED080B`), Construction Company Name Key (`0xF1159F61`) and Service Company Name Key (`0x295DD526`): LTEXT keys shown in the building queries | SC4SIM 1.14.0 CompanyNames, SC4QueryUIHooks.dll |
+| Company names | Properties Manufacturer Name Key (`0x14ED080B`), Construction Company Name Key (`0xF1159F61`) and Service Company Name Key (`0x295DD526`): LTEXT keys shown in the building queries. Every Power generator adds them empty (`0x2026960B, 0, 0`): write the Group and Instance of the LTEXT with the name | SC4SIM 1.14.0 CompanyNames, SC4QueryUIHooks.dll |
 | Manufacturing zone | Zone `0x0D` of LotConfigPropertyZoneTypes is shown as *I - Manufacturing* instead of Spaceport. | SC4SIM ManufacturingZone |
 | Mixed-use growables | A Mixed-Use (R-C-I) category with residential, commercial and industrial groups, each also W2W (see below). | SC4SIM MixedOccupancy, SC4QueryUIHooks.dll |
 

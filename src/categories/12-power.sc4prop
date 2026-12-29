@@ -44,6 +44,10 @@ category power in ploppable {
     budget_item_line := 0x0
     budget_item_purpose := 0xCA58E540
     budget_item_cost = max(MCost, 25)
+    # Company names in the query (SC4SIM 1.14.0): write Group and Instance of the LTEXT with the name; 0, 0 = no name
+    default manufacturer_name_key = [0x2026960B, 0, 0]
+    default construction_company_name_key = [0x2026960B, 0, 0]
+    default service_company_name_key = [0x2026960B, 0, 0]
 }
 
 category coal in power {
