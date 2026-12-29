@@ -327,47 +327,6 @@ category monorail_station in transportation {
     preset "Standard" type "Transit"
 }
 
-category garage in transportation {
-    id   = 0xacbb8bb5
-    name = "Garage"
-    help "This selection will filter the display to only show Garage plug-ins.  To create a Garage plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x3_Parkinglot."
-
-    find {
-        occupant_groups has 0x130A
-        occupant_groups lacks 0x1303
-        occupant_groups lacks 0x1508
-        occupant_groups lacks 0x1509
-    }
-
-    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
-    let PCost = 50 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
-    let BCost = 10 * int((1 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
-    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
-
-    flammability := 0x26
-    query_exemplar_guid = QueryForGarage
-    max_fire_stage = by volume {
-      below 619:    0x1
-      below 3068:   0x2
-      below 18869:  0x3
-      below 326987: 0x4
-      otherwise:    0x5
-    }
-    catalog_capacity = TSCap
-    pollution_radii := [1.0, 1.0, 0.0, 0.0]
-    item_order = 6
-    default occupant_groups = [0x1003, 0x130A]
-    default sfx_query_sound = 0x6C08D959
-    transit_switch_point = [0x81, 0xF0, 0x1, 0x0, 0x82, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x0, 0x0]
-    transit_switch_entry_cost = 0.06666667
-    transit_switch_traffic_capacity = TSCap
-    budget_item_department = 0xC921CEEB
-    budget_item_line = 0x1
-    budget_item_purpose = 0xCA550301
-    building_submenus := 0x217B6C35  # OccupantGroups for SubMenu
-    preset "Standard" type "Transit"
-}
-
 category toll_booth in transportation {
     id   = 0xacb23926
     name = "Toll Booth"
@@ -409,6 +368,47 @@ category toll_booth in transportation {
     budget_item_department = 0xC921CEEA
     budget_item_line = 0x6
     budget_item_purpose = 0xC3BF549
+    preset "Standard" type "Transit"
+}
+
+category garage in transportation {
+    id   = 0xacbb8bb5
+    name = "Garage"
+    help "This selection will filter the display to only show Garage plug-ins.  To create a Garage plug-in drag a model to this category. In the lot editor this plug-in building can be found by choosing and replacing the building on Utils3x3_Parkinglot."
+
+    find {
+        occupant_groups has 0x130A
+        occupant_groups lacks 0x1303
+        occupant_groups lacks 0x1508
+        occupant_groups lacks 0x1509
+    }
+
+    let TSCap = 100 * int((1000 * sqrt(lot_size_x * lot_size_y) + volume / 10.0) / 100.0)
+    let PCost = 50 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 600.0) / 50.0)
+    let BCost = 10 * int((1 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 6000.0) / 10.0)
+    let MCost = 5 * int((5 * sqrt(lot_size_x * lot_size_y) + volume ^ 1.2 / 10000.0) / 5.0)
+
+    flammability := 0x26
+    query_exemplar_guid = QueryForGarage
+    max_fire_stage = by volume {
+      below 619:    0x1
+      below 3068:   0x2
+      below 18869:  0x3
+      below 326987: 0x4
+      otherwise:    0x5
+    }
+    catalog_capacity = TSCap
+    pollution_radii := [1.0, 1.0, 0.0, 0.0]
+    item_order = 6
+    default occupant_groups = [0x1003, 0x130A]
+    default sfx_query_sound = 0x6C08D959
+    transit_switch_point = [0x81, 0xF0, 0x1, 0x0, 0x82, 0xF0, 0x0, 0x0, 0x81, 0xF0, 0x0, 0x0]
+    transit_switch_entry_cost = 0.06666667
+    transit_switch_traffic_capacity = TSCap
+    budget_item_department = 0xC921CEEB
+    budget_item_line = 0x1
+    budget_item_purpose = 0xCA550301
+    building_submenus := 0x217B6C35  # OccupantGroups for SubMenu
     preset "Standard" type "Transit"
 }
 
@@ -956,6 +956,7 @@ category waterfront in transportation {
     find {
         demand_is_variable missing
         occupant_groups has 0x1519
+        occupant_groups lacks 0xAC4A6915  # Watercrafts, a park
     }
 
     let ParkAirPollution = 1 * int(lot_size_x * lot_size_y / 4.0)

@@ -186,6 +186,12 @@ with it reports no differences.
 
 ## Changelog
 
+**2026-12-29 - Rebuild Properties keeps the type of a building**
+- PIM-X takes the first category that matches, and 47 generators were rebuilt as another type: mixed-use buildings lost
+  their second use, W2W buildings the Wall-to-Wall flag, and *Toll Booth*, *Sewage Sanitizer* and *Watercrafts* became
+  *Garage*, *Treatment Plant* and *Waterfront Object*. The mixed-use and W2W categories now come first.
+- `tools/check_pimx.py` checks it for every generator.
+
 **2026-12-29 - power plants without a NEON group, pollution**
 - Power plants without a NEON fuel group (for example the Maxis plants) are listed in *Power Plant without NEON group*,
   where *Rebuild Properties* does nothing. They were taken for *Power Eye-Candy*, and a rebuild removed Power Generated.
