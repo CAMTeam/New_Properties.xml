@@ -186,6 +186,13 @@ with it reports no differences.
 
 ## Changelog
 
+**2026-12-29 - power plants without a NEON group, pollution**
+- Power plants without a NEON fuel group (for example the Maxis plants) are listed in *Power Plant without NEON group*,
+  where *Rebuild Properties* does nothing. They were taken for *Power Eye-Candy*, and a rebuild removed Power Generated.
+- *Nuclear Fission* keeps the occupant groups a building already has.
+- *Hydroelectric* no longer pollutes; *Geothermal* pollutes a tenth of before. Both had the factors of Oil.
+- *Desalination Plant*: water radius at most 255 cells.
+
 **2026-12-04 - education curves**
 - School Effectiveness vs. Average Age aligned with the CAM residential simulator: Elementary (age 40: 1.1), High School
   (0, 2.5, 5, 0.5 at ages 20 - 50: education ten years earlier), Library (15, 15, 15, 60, 60, 30, 15: slows the decay of

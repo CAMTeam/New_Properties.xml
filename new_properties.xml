@@ -14041,7 +14041,7 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <PROPERTY ID="0x6A19F6B5" Eval="12.0"/><!--Health effect radius-->
  <PROPERTY ID="0x6A43150F" Eval="0x00000004"/><!--Hard Failure Type-->
  <PROPERTY ID="0xAA19F6EA" Eval="-50.0"/><!--Health effect strength-->
- <PROPERTY ID="0xAA1DD396" Eval="0x00001004,0x00001400,0x00001403,0x00001928,0xA945A10D,0x18E64EA5"/><!--OccupantGroups-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0x00001403,0x00001928,0xA945A10D,0x18E64EA5"/><!--OccupantGroups-->
  <PROPERTY ID="0xAA5C04C5" Eval="3200.0"/><!--Radiation Spew Intensity-->
  <PROPERTY ID="0xAA5C04C8" Eval="15.0"/><!--Radiation Spew Radius-->
  <PROPERTY ID="0xCA19D7CA" Set="0xCA4C440F"/><!--SFX:Ambience Good Sound-->
@@ -14141,9 +14141,9 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <eval name="Jobs1" value="1+int(CivicJobs*28/48.0)"/>
  <eval name="Jobs2" value="0+int(CivicJobs*15/48.0)"/>
  <eval name="Jobs3" value="0+int(CivicJobs*5/48.0)"/>
- <eval name="AirPollutionFactor" value="1/45.0"/>
- <eval name="WaterPollutionFactor" value="1/85.0"/>
- <eval name="GarbagePollutionFactor" value="1/350.0"/>
+ <eval name="AirPollutionFactor" value="0"/><!--burns nothing: no pollution, as Wind (it had the factors of Oil)-->
+ <eval name="WaterPollutionFactor" value="0"/>
+ <eval name="GarbagePollutionFactor" value="0"/>
  <eval name="WaterConsumedFactor" value="1/280.0"/>
  <PROPERTY ID="0xE652E51F" Eval="PowerOutput/0.8+PowerOutput*1.25"/><!--KVA Rating-->
  <PROPERTY ID="0x09A44AC9" Eval="PowerOutput"/><!--MWh Rating-->
@@ -14151,7 +14151,7 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <PROPERTY ID="0x27812853" Eval="0x00000003"/><!--Power Plant Type-->
  <PROPERTY ID="0x29244DB5" Eval="0x64"/><!--Flammability-->
  <PROPERTY ID="0x4A4C132E" Set="0x5F860F04"/><!--SFX:Activate Sound-->
- <PROPERTY ID="0x68EE9764" Eval="14.0,14.0,0.0,0.0"/><!--Pollution radii-->
+ <PROPERTY ID="0x68EE9764" Eval="0.0,0.0,0.0,0.0"/><!--Pollution radii-->
  <PROPERTY ID="0xCA19D7CA" Set="0x69DC1C2E"/><!--SFX:Ambience Good Sound-->
  <PROPERTY ID="0xEA1CF220" Eval="0.00055556"/><!--Age degradation rate-->
  <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0x8765D979,0x18E64EA5"/><!--OccupantGroups-->
@@ -14175,9 +14175,9 @@ Generator that depends on sun or wind (NEON Intermediate Load). To create one dr
  <eval name="Jobs1" value="1+int(CivicJobs*28/48.0)"/>
  <eval name="Jobs2" value="0+int(CivicJobs*15/48.0)"/>
  <eval name="Jobs3" value="0+int(CivicJobs*5/48.0)"/>
- <eval name="AirPollutionFactor" value="1/45.0"/>
- <eval name="WaterPollutionFactor" value="1/85.0"/>
- <eval name="GarbagePollutionFactor" value="1/350.0"/>
+ <eval name="AirPollutionFactor" value="1/450.0"/><!--a tenth of Oil, whose factors it had: only the gas and brine of the wells-->
+ <eval name="WaterPollutionFactor" value="1/850.0"/>
+ <eval name="GarbagePollutionFactor" value="1/3500.0"/>
  <eval name="WaterConsumedFactor" value="1/280.0"/>
  <PROPERTY ID="0xE652E51F" Eval="PowerOutput/0.8+PowerOutput*1.25"/><!--KVA Rating-->
  <PROPERTY ID="0x09A44AC9" Eval="PowerOutput"/><!--MWh Rating-->
@@ -14563,7 +14563,8 @@ Special power plant that NEON counts as Base Load: it runs all the time. To crea
  <NEEDED ID="0xAA1DD396" Value="0x18E64EA5"/>
 </FILTERS>
 <PROPERTIES>
- <!--Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion)-->
+ <!--Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion).-->
+ <!--Pollution is that of Biomass, not the median: these plants usually burn something-->
  <eval name="PowerOutput" value="100*int(1+0.065*Volume/100.0)"/>
  <eval name="PaybackFuel" value="60"/>
  <eval name="FuelFactor" value="1.0"/>
@@ -14688,6 +14689,7 @@ Special power plant that NEON counts as Intermediate Load: its output varies, as
 
 <CATEGORY Name="Power Eye-Candy" ID="0x4cb9387E" ParentID="0x4cb23866">
 <FILTERS>
+ <NOT ID="0x27812853"/>
 </FILTERS>
 <PROPERTIES>
  <eval name="PowerOutput" value="0"/>
@@ -14719,6 +14721,16 @@ Special power plant that NEON counts as Intermediate Load: its output varies, as
  <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0xB2718077"/><!--OccupantGroups-->
  <PROPERTY ID="0xAA1DD399" Eval="0x1CA8FC65"/><!--OccupantGroups for SubMenu-->
 </PROPERTIES>
+</CATEGORY>
+
+<CATEGORY Name="Power Plant without NEON group" ID="0xD7BC81B8" ParentID="0xcc8fbc2d" img="img_power.gif">
+<HELP>
+Power plants without a NEON fuel group (for example the Maxis plants), or Special plants without a load class. Rebuild Properties does nothing here. To rebuild one, add the NEON fuel group and the load class to its OccupantGroups: it moves to the category of its fuel. Do not create new plants here.
+</HELP>
+<FILTERS>
+ <NEEDED ID="0xAA1DD396" Value="0x00001400"/>
+ <NEEDED ID="0x27812853"/>
+</FILTERS>
 </CATEGORY>
 
 <CATEGORY Name="Incinerator" ID="0x1f909363" ParentID="0xcc8fbc2d">
@@ -15142,7 +15154,7 @@ This selection will filter the display to only show Desalination Plant plug-ins.
  <PROPERTY ID="0x48F23A7E" Value="0x01"/><!--Water Source-->
  <PROPERTY ID="0x49CAC341" Eval="50*int(0.5+PaybackWater*max(25,WaterCost)/50.0)"/><!--Plop Cost-->
  <PROPERTY ID="0x4A4C132E" Set="0x2A55B1B1"/><!--SFX:Activate Sound-->
- <PROPERTY ID="0x68EE9764" Eval="int(sqrt(CivicJobs)),2*int(sqrt(WaterOutput)/20.0),0.0,0.0"/><!--Pollution radii-->
+ <PROPERTY ID="0x68EE9764" Eval="int(sqrt(CivicJobs)),min(255,2*int(sqrt(WaterOutput)/20.0)),0.0,0.0"/><!--255 cells: the maximum, about a large city-->
  <PROPERTY ID="0x88FCD877" Set="0x2A711000"/><!--Building foundation-->
  <PROPERTY ID="0x8A2602A9" Set="A desalination plant needs to be placed in a city having seawater"/><!--Item Description-->
  <PROPERTY ID="0x8A2602B9" Set="0x00000006"/><!--Item Order-->

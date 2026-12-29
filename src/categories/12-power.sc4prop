@@ -315,7 +315,7 @@ category nuclear_fission in power {
     health_effect_radius := 12.0
     hard_failure_type := 0x4
     health_effect_strength := -50.0
-    occupant_groups := [0x1004, 0x1400, 0x1403, 0x1928, 0xA945A10D, 0x18E64EA5]
+    default occupant_groups = [0x1004, 0x1400, 0x1403, 0x1928, 0xA945A10D, 0x18E64EA5]
     radiation_spew_intensity := 3200.0
     radiation_spew_radius := 15.0
     default sfx_ambience_good_sound = 0xCA4C440F
@@ -421,9 +421,9 @@ category hydroelectric in power {
     let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
     let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
     let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
-    let AirPollutionFactor = 1 / 45.0
-    let WaterPollutionFactor = 1 / 85.0
-    let GarbagePollutionFactor = 1 / 350.0
+    let AirPollutionFactor = 0  # burns nothing: no pollution, as Wind (it had the factors of Oil)
+    let WaterPollutionFactor = 0
+    let GarbagePollutionFactor = 0
     let WaterConsumedFactor = 1 / 280.0
 
     kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
@@ -432,7 +432,7 @@ category hydroelectric in power {
     power_plant_type := 0x3
     flammability := 0x64
     default sfx_activate_sound = 0x5F860F04
-    pollution_radii := [14.0, 14.0, 0.0, 0.0]
+    pollution_radii := [0.0, 0.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x69DC1C2E
     age_degradation_rate := 0.00055556
     default occupant_groups = [0x1004, 0x1400, 0x8765D979, 0x18E64EA5]
@@ -456,9 +456,9 @@ category geothermal in power {
     let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
     let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
     let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
-    let AirPollutionFactor = 1 / 45.0
-    let WaterPollutionFactor = 1 / 85.0
-    let GarbagePollutionFactor = 1 / 350.0
+    let AirPollutionFactor = 1 / 450.0  # a tenth of Oil, whose factors it had: only the gas and brine of the wells
+    let WaterPollutionFactor = 1 / 850.0
+    let GarbagePollutionFactor = 1 / 3500.0
     let WaterConsumedFactor = 1 / 280.0
 
     kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
@@ -858,7 +858,8 @@ category special_base in special_power_plant {
 
     find { occupant_groups has 0x18E64EA5 }
 
-    # Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion)
+    # Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion).
+    # Pollution is that of Biomass, not the median: these plants usually burn something
     let PowerOutput = 100 * int(1 + 0.065 * volume / 100.0)
     let PaybackFuel = 60
     let FuelFactor = 1.0
@@ -986,8 +987,7 @@ category power_eye_candy in power {
     id   = 0x4cb9387E
     name = "Power Eye-Candy"
 
-    find {
-    }
+    find { power_plant_type missing }  # a power plant would lose its Power Generated in Rebuild Properties
 
     let PowerOutput = 0
     let PCost = 10 * int(volume / 200.0)
@@ -1018,4 +1018,18 @@ category power_eye_candy in power {
     budget_item_cost = max(MCost, 1)
     default occupant_groups = [0x1004, 0x1400, 0xB2718077]
     building_submenus := 0x1CA8FC65  # OccupantGroups for SubMenu
+}
+
+# In Ploppable, not in Power: it must not inherit the formulas. Without properties PIM-X lists the building and
+# Rebuild Properties leaves it as it is. Power has to come first in the file, because PIM-X takes the first match
+category power_plant_without_fuel_group in ploppable {
+    id   = 0xD7BC81B8
+    name = "Power Plant without NEON group"
+    icon = "img_power.gif"
+    help "Power plants without a NEON fuel group (for example the Maxis plants), or Special plants without a load class. Rebuild Properties does nothing here. To rebuild one, add the NEON fuel group and the load class to its OccupantGroups: it moves to the category of its fuel. Do not create new plants here."
+
+    find {
+        occupant_groups has 0x1400
+        power_plant_type exists
+    }
 }
