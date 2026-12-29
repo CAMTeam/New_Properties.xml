@@ -829,11 +829,126 @@ category low_voltage_transformers in power {
     extended_power_type := 0x867FCEC4
 }
 
+category special_power_plant in power {
+    id   = 0x39507B98
+    name = "Special Power Plant"
+    help "Monumental power plants (for example Battersea Power Station) and plants of imaginary technology, by NEON load class: Base, Peak or Intermediate. They are not tied to an energy source: do not add a fuel group. To create one drag a model to one of the three categories."
+
+    find { occupant_groups has 0xC5EBA686 }
+
+    # Common to the three load classes. Each one takes the median of the plants of its class, so no fuel is favoured
+    let PCost = 500 * int(0.5 + PaybackFuel * max(MCost, 25) / 500.0)
+    let MCost = 50 * int(0.5 + FuelFactor * PowerCostPerMW * PowerOutput / 50.0)
+
+    kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
+    mwh_rating = PowerOutput
+    power_plant_type := 0xA  # Auxiliary, the only Maxis type without a fuel
+    building_submenus := 0xD013F32D  # Miscellaneous Power Utilities
+}
+
+category special_base in special_power_plant {
+    id   = 0x75832443
+    name = "Special Base Plant"
+    help "Special power plant that NEON counts as Base Load: it runs all the time. To create one drag a model to this category."
+
+    find { occupant_groups has 0x18E64EA5 }
+
+    # Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion)
+    let PowerOutput = 100 * int(1 + 0.065 * volume / 100.0)
+    let PaybackFuel = 60
+    let FuelFactor = 1.0
+    let BCost = 10 * int(0.055 * PowerOutput / 10.0)
+    let CivicJobs = int(PowerOutput / 125.0)
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 45.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 120.0
+
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -20.0
+    pollution_radii := [14.0, 14.0, 0.0, 0.0]
+    age_degradation_rate := 0.00055556
+    default sfx_activate_sound = 0xAA4C4718
+    default sfx_ambience_good_sound = 0x2A4C43BD
+    default sfx_ambience_decayed_sound = 0x4A4C43E5
+    default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0x18E64EA5]
+}
+
+category special_peak in special_power_plant {
+    id   = 0x1C8B91F8
+    name = "Special Peak Plant"
+    help "Special power plant that NEON counts as Peak: it starts when demand is high. To create one drag a model to this category."
+
+    find { occupant_groups has 0x7283DCD7 }
+
+    # Medians of the Peak plants (oil, natural gas and microwave)
+    let PowerOutput = 100 * int(1 + 0.06 * volume / 100.0)
+    let PaybackFuel = 30
+    let FuelFactor = 0.9
+    let BCost = 10 * int(0.07 * PowerOutput / 10.0)
+    let CivicJobs = int(PowerOutput / 300.0)
+    let Jobs1 = 1 + int(CivicJobs * 28 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 15 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 5 / 48.0)
+    let AirPollutionFactor = 1 / 50.0
+    let WaterPollutionFactor = 1 / 85.0
+    let GarbagePollutionFactor = 1 / 350.0
+    let WaterConsumedFactor = 1 / 280.0
+
+    flammability := 0x64
+    health_effect_radius := 12.0
+    health_effect_strength := -75.0
+    pollution_radii := [12.0, 12.0, 0.0, 0.0]
+    age_degradation_rate := 0.00055556
+    default sfx_activate_sound = 0xCA4C4395
+    default sfx_ambience_good_sound = 0x6A4C467C
+    default sfx_ambience_decayed_sound = 0x6A890D99
+    default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0x7283DCD7]
+}
+
+category special_intermediate in special_power_plant {
+    id   = 0x968FA7B2
+    name = "Special Intermediate Plant"
+    help "Special power plant that NEON counts as Intermediate Load: its output varies, as with sun or wind. To create one drag a model to this category."
+
+    find { occupant_groups has 0xBADB9AC }
+
+    # Medians of the Intermediate plants (solar, wind, tidal and wave)
+    let PowerOutput = 100 * int(1 + 0.05 * volume / 100.0)  # as Solar: the box around a wind or tidal turbine is mostly empty, so their 0.5 does not suit a building
+    let PaybackFuel = 60
+    let FuelFactor = 1.5
+    let BCost = 10 * int(0.05 * PowerOutput / 10.0)
+    let CivicJobs = int(PowerOutput / 300.0)
+    let Jobs1 = 1 + int(CivicJobs * 15 / 48.0)
+    let Jobs2 = 0 + int(CivicJobs * 18 / 48.0)
+    let Jobs3 = 0 + int(CivicJobs * 15 / 48.0)
+    let AirPollutionFactor = 0
+    let WaterPollutionFactor = 0
+    let GarbagePollutionFactor = 0
+    let WaterConsumedFactor = 0
+
+    flammability := 0xA
+    pollution_radii := [0.0, 0.0, 0.0, 0.0]
+    hard_failure_type := 0x0
+    age_degradation_rate := 0.00041667
+    default sfx_activate_sound = 0xA4C44BF
+    default sfx_ambience_good_sound = 0x6A4C4406
+    default sfx_ambience_decayed_sound = 0x8A4C4443
+    default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0xBADB9AC]
+}
+
 category auxiliary in power {
     id   = 0x4cb9387A
     name = "Auxiliary"
 
-    find { power_plant_type has 10 }
+    find {
+        power_plant_type has 10
+        occupant_groups lacks 0xC5EBA686  # a Special Power Plant
+    }
 
     let PowerOutput = 100 * int(1 + 0.05 * volume ^ 0.8 / 100.0)
     let PaybackFuel = 20  # plop = PaybackFuel months of upkeep: capital-heavy plants (nuclear, hydro, coal, renewables) cost more to build, gas and generators less (was PaybackPower 50 for every plant)

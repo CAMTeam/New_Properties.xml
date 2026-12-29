@@ -8353,6 +8353,8 @@ List of groups this occupant belongs to.
     </OPTION>
     <OPTION Value="0xB075C142" Name="NEON: Generators">
     </OPTION>
+    <OPTION Value="0xC5EBA686" Name="NEON: Special">
+    </OPTION>
     <OPTION Value="0x7AB34F1B" Name="NEON: Auxiliary">
     </OPTION>
     <OPTION Value="0x861A7248" Name="NEON: Power Storage">
@@ -14531,9 +14533,126 @@ This selection will filter the display to only show Waste to Energy plug-ins.  T
 </PROPERTIES>
 </CATEGORY>
 
+<CATEGORY Name="Special Power Plant" ID="0x39507B98" ParentID="0x4cb23866">
+<HELP>
+Monumental power plants (for example Battersea Power Station) and plants of imaginary technology, by NEON load class: Base, Peak or Intermediate. They are not tied to an energy source: do not add a fuel group. To create one drag a model to one of the three categories.
+</HELP>
+<FILTERS>
+ <NEEDED ID="0xAA1DD396" Value="0xC5EBA686"/>
+</FILTERS>
+<PROPERTIES>
+ <!--Common to the three load classes. Each one takes the median of the plants of its class, so no fuel is favoured-->
+ <eval name="PCost" value="500*int(0.5+PaybackFuel*max(MCost,25)/500.0)"/>
+ <eval name="MCost" value="50*int(0.5+FuelFactor*PowerCostPerMW*PowerOutput/50.0)"/>
+ <PROPERTY ID="0xE652E51F" Eval="PowerOutput/0.8+PowerOutput*1.25"/><!--KVA Rating-->
+ <PROPERTY ID="0x09A44AC9" Eval="PowerOutput"/><!--MWh Rating-->
+ <PROPERTY ID="0x27812853" Eval="0x0000000A"/><!--Auxiliary, the only Maxis type without a fuel-->
+ <PROPERTY ID="0xAA1DD399" Eval="0xD013F32D"/><!--Miscellaneous Power Utilities-->
+</PROPERTIES>
+</CATEGORY>
+
+<CATEGORY Name="Special Base Plant" ID="0x75832443" ParentID="0x39507B98">
+<HELP>
+Special power plant that NEON counts as Base Load: it runs all the time. To create one drag a model to this category.
+</HELP>
+<FILTERS>
+ <NEEDED ID="0xAA1DD396" Value="0x18E64EA5"/>
+</FILTERS>
+<PROPERTIES>
+ <!--Medians of the Base plants (coal, biomass, geothermal, hydroelectric, waste to energy, nuclear fission and fusion)-->
+ <eval name="PowerOutput" value="100*int(1+0.065*Volume/100.0)"/>
+ <eval name="PaybackFuel" value="60"/>
+ <eval name="FuelFactor" value="1.0"/>
+ <eval name="BCost" value="10*int(0.055*PowerOutput/10.0)"/>
+ <eval name="CivicJobs" value="int(PowerOutput/125.0)"/>
+ <eval name="Jobs1" value="1+int(CivicJobs*28/48.0)"/>
+ <eval name="Jobs2" value="0+int(CivicJobs*15/48.0)"/>
+ <eval name="Jobs3" value="0+int(CivicJobs*5/48.0)"/>
+ <eval name="AirPollutionFactor" value="1/45.0"/>
+ <eval name="WaterPollutionFactor" value="1/85.0"/>
+ <eval name="GarbagePollutionFactor" value="1/350.0"/>
+ <eval name="WaterConsumedFactor" value="1/120.0"/>
+ <PROPERTY ID="0x29244DB5" Eval="0x64"/><!--Flammability-->
+ <PROPERTY ID="0x6A19F6B5" Eval="12.0"/><!--Health effect radius-->
+ <PROPERTY ID="0xAA19F6EA" Eval="-20.0"/><!--Health effect strength-->
+ <PROPERTY ID="0x68EE9764" Eval="14.0,14.0,0.0,0.0"/><!--Pollution radii-->
+ <PROPERTY ID="0xEA1CF220" Eval="0.00055556"/><!--Age degradation rate-->
+ <PROPERTY ID="0x4A4C132E" Set="0xAA4C4718"/><!--SFX:Activate Sound-->
+ <PROPERTY ID="0xCA19D7CA" Set="0x2A4C43BD"/><!--SFX:Ambience Good Sound-->
+ <PROPERTY ID="0x0A4C13CB" Set="0x4A4C43E5"/><!--SFX:Ambience Decayed Sound-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0xC5EBA686,0x18E64EA5"/><!--OccupantGroups-->
+</PROPERTIES>
+</CATEGORY>
+
+<CATEGORY Name="Special Peak Plant" ID="0x1C8B91F8" ParentID="0x39507B98">
+<HELP>
+Special power plant that NEON counts as Peak: it starts when demand is high. To create one drag a model to this category.
+</HELP>
+<FILTERS>
+ <NEEDED ID="0xAA1DD396" Value="0x7283DCD7"/>
+</FILTERS>
+<PROPERTIES>
+ <!--Medians of the Peak plants (oil, natural gas and microwave)-->
+ <eval name="PowerOutput" value="100*int(1+0.06*Volume/100.0)"/>
+ <eval name="PaybackFuel" value="30"/>
+ <eval name="FuelFactor" value="0.9"/>
+ <eval name="BCost" value="10*int(0.07*PowerOutput/10.0)"/>
+ <eval name="CivicJobs" value="int(PowerOutput/300.0)"/>
+ <eval name="Jobs1" value="1+int(CivicJobs*28/48.0)"/>
+ <eval name="Jobs2" value="0+int(CivicJobs*15/48.0)"/>
+ <eval name="Jobs3" value="0+int(CivicJobs*5/48.0)"/>
+ <eval name="AirPollutionFactor" value="1/50.0"/>
+ <eval name="WaterPollutionFactor" value="1/85.0"/>
+ <eval name="GarbagePollutionFactor" value="1/350.0"/>
+ <eval name="WaterConsumedFactor" value="1/280.0"/>
+ <PROPERTY ID="0x29244DB5" Eval="0x64"/><!--Flammability-->
+ <PROPERTY ID="0x6A19F6B5" Eval="12.0"/><!--Health effect radius-->
+ <PROPERTY ID="0xAA19F6EA" Eval="-75.0"/><!--Health effect strength-->
+ <PROPERTY ID="0x68EE9764" Eval="12.0,12.0,0.0,0.0"/><!--Pollution radii-->
+ <PROPERTY ID="0xEA1CF220" Eval="0.00055556"/><!--Age degradation rate-->
+ <PROPERTY ID="0x4A4C132E" Set="0xCA4C4395"/><!--SFX:Activate Sound-->
+ <PROPERTY ID="0xCA19D7CA" Set="0x6A4C467C"/><!--SFX:Ambience Good Sound-->
+ <PROPERTY ID="0x0A4C13CB" Set="0x6A890D99"/><!--SFX:Ambience Decayed Sound-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0xC5EBA686,0x7283DCD7"/><!--OccupantGroups-->
+</PROPERTIES>
+</CATEGORY>
+
+<CATEGORY Name="Special Intermediate Plant" ID="0x968FA7B2" ParentID="0x39507B98">
+<HELP>
+Special power plant that NEON counts as Intermediate Load: its output varies, as with sun or wind. To create one drag a model to this category.
+</HELP>
+<FILTERS>
+ <NEEDED ID="0xAA1DD396" Value="0x0BADB9AC"/>
+</FILTERS>
+<PROPERTIES>
+ <!--Medians of the Intermediate plants (solar, wind, tidal and wave)-->
+ <eval name="PowerOutput" value="100*int(1+0.05*Volume/100.0)"/><!--as Solar: the box around a wind or tidal turbine is mostly empty, so their 0.5 does not suit a building-->
+ <eval name="PaybackFuel" value="60"/>
+ <eval name="FuelFactor" value="1.5"/>
+ <eval name="BCost" value="10*int(0.05*PowerOutput/10.0)"/>
+ <eval name="CivicJobs" value="int(PowerOutput/300.0)"/>
+ <eval name="Jobs1" value="1+int(CivicJobs*15/48.0)"/>
+ <eval name="Jobs2" value="0+int(CivicJobs*18/48.0)"/>
+ <eval name="Jobs3" value="0+int(CivicJobs*15/48.0)"/>
+ <eval name="AirPollutionFactor" value="0"/>
+ <eval name="WaterPollutionFactor" value="0"/>
+ <eval name="GarbagePollutionFactor" value="0"/>
+ <eval name="WaterConsumedFactor" value="0"/>
+ <PROPERTY ID="0x29244DB5" Eval="0x0A"/><!--Flammability-->
+ <PROPERTY ID="0x68EE9764" Eval="0.0,0.0,0.0,0.0"/><!--Pollution radii-->
+ <PROPERTY ID="0x6A43150F" Eval="0x00000000"/><!--Hard Failure Type-->
+ <PROPERTY ID="0xEA1CF220" Eval="0.00041667"/><!--Age degradation rate-->
+ <PROPERTY ID="0x4A4C132E" Set="0x0A4C44BF"/><!--SFX:Activate Sound-->
+ <PROPERTY ID="0xCA19D7CA" Set="0x6A4C4406"/><!--SFX:Ambience Good Sound-->
+ <PROPERTY ID="0x0A4C13CB" Set="0x8A4C4443"/><!--SFX:Ambience Decayed Sound-->
+ <PROPERTY ID="0xAA1DD396" Set="0x00001004,0x00001400,0xC5EBA686,0x0BADB9AC"/><!--OccupantGroups-->
+</PROPERTIES>
+</CATEGORY>
+
 <CATEGORY Name="Auxiliary" ID="0x4cb9387A" ParentID="0x4cb23866">
 <FILTERS>
  <NEEDED ID="0x27812853" Value="10"/>
+ <NOT ID="0xAA1DD396" Value="0xC5EBA686"/><!--a Special Power Plant-->
 </FILTERS>
 <PROPERTIES>
  <eval name="PowerOutput" value="100*int(1+0.05*Volume**0.8/100.0)"/>

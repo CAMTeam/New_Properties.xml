@@ -53,7 +53,7 @@ model and in how quickly they are updated.
   scale (see the [balance model](#civic-and-utility-balance-model)).
 - Education compatible with the Education Realism Mod (ERM) and CAM, with new buildings such as a kindergarten and a
   modular university.
-- Utilities: new power plant types, electric generators by NEON load class (Base, Peak, Intermediate), electrical substations and batteries, power plant costs and staff by fuel, and the
+- Utilities: new power plant types, electric generators by NEON load class (Base, Peak, Intermediate), special plants (monumental or imaginary, same three classes), electrical substations and batteries, power plant costs and staff by fuel, and the
   features Maxis removed brought back (fresh water pump, desalination plant, incinerator).
 - Parks that cost what they give: monthly cost from their park effect, landmark effect and cap relief.
 
@@ -165,7 +165,7 @@ python tools/check_pimx.py --pimx /path/to/sc4pim-x/src --xml new_properties.xml
 ```
 
 It needs Python 3.10 or later and the [PIM-X sources](https://github.com/caspervg/sc4pim-x); wxPython is not needed.
-The exit code is 0 when everything matches. The current file evaluates all 1000 generators except four placeholders
+The exit code is 0 when everything matches. The current file evaluates all 1012 generators except four placeholders
 that are not meant to be used (Network Enabling Dummy, Stoplight, RR Crossing, Effect), and an SC4SIM package rebuilt
 with it reports no differences.
 
