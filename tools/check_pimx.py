@@ -6,7 +6,9 @@
    Effect): they are not meant to be used.
 2. Creates a building with every generator and checks that PIM-X takes it for the same category afterwards. PIM-X uses
    the first category that matches: a wrong order or filter makes "Rebuild Properties" turn it into another type.
-3. Optionally (--package), recomputes the building exemplars of an installed SC4SIM package and lists every
+3. Rebuilds the building made by every generator and checks that it keeps its query window. A parent category that
+   computes the window replaces the one that a child writes with "default".
+4. Optionally (--package), recomputes the building exemplars of an installed SC4SIM package and lists every
    building whose capacity, plop cost, monthly cost, jobs or coverage radius differ from what the XML gives. A package rebuilt
    with this XML reports no differences.
 
@@ -115,6 +117,9 @@ def leaves(c):
         yield from leaves(ch)
 
 
+QUERY_WINDOW = 0x2A499F85  # Query exemplar GUID
+
+
 def generator_scope(vol):
     return dict(Height=10., Width=20., Depth=20., Volume=vol, volume=vol, LotSizeX=4, LotSizeY=4,
                 fillingDegree=0.5, IID=0x12345678, GID=0, exemplarName='x')
@@ -149,6 +154,28 @@ def check_recognised(vd):
             if found and found[0][1] != cat.ID:
                 wrong.append((cat.Name, cat.parent.Name, found[0][0]))
                 break
+    return checked, wrong
+
+
+def check_window_kept(vd):
+    """The generators whose building gets another query window at the first Rebuild Properties: (name, new, rebuilt)."""
+    import sc4pimx.SC4PIMApp as A
+
+    checked, wrong = 0, []
+    for cat in leaves(vd.rootCategory):
+        def build(props):
+            return parse_props(A.build_category_props_for_preset(vd, Exemplar(props), cat, generator_scope(3000.)))
+        try:
+            props = build({})
+        except Exception:  # noqa: BLE001 - check_categories reports it
+            continue
+        if QUERY_WINDOW not in props:
+            continue
+        # A "default" that the building already has is not in the output: PIM-X leaves it alone.
+        rebuilt = build(props).get(QUERY_WINDOW, props[QUERY_WINDOW])
+        checked += 1
+        if rebuilt != props[QUERY_WINDOW]:
+            wrong.append((cat.Name, '0x%08X' % props[QUERY_WINDOW][0], '0x%08X' % rebuilt[0]))
     return checked, wrong
 
 
@@ -277,6 +304,13 @@ def main():
     for name, parent, found in wrong:
         print('  FAIL %-50s in %-32s -> %s' % (name, parent, found))
 
+    checked, lost = check_window_kept(vd)
+    if not checked:
+        sys.exit('no query window found: the check is broken')
+    print('Query windows: %d generators, %d change the window of a building they made' % (checked, len(lost)))
+    for name, new, rebuilt in lost:
+        print('  FAIL %-50s %s -> %s' % (name, new, rebuilt))
+
     differences = []
     if args.package:
         index_lots(vd, args.package)
@@ -292,7 +326,7 @@ def main():
         for fn, name, cat, prop, cur, new in differences:
             print('  %-32s %-40s %-22s %-24s %s -> %s' % (fn, name[:40], cat[:22], prop, str(cur)[:60], str(new)[:60]))
 
-    sys.exit(1 if unexpected or wrong or differences else 0)
+    sys.exit(1 if unexpected or wrong or lost or differences else 0)
 
 
 if __name__ == '__main__':

@@ -19,7 +19,7 @@ category power in ploppable {
         GarbagePollutionFactor), 0
     ]
     power_generated = PowerOutput
-    query_exemplar_guid = QueryForPower
+    default query_exemplar_guid = 0xEA5655E4  # Query exemplar GUID: the Maxis window of the power plants. With "=" a rebuild would replace the windows of the children
     max_fire_stage = by volume {
       below 619:    0x1
       below 3068:   0x2
@@ -85,6 +85,7 @@ category coal in power {
     pollution_radii := [16.0, 14.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x2A4C43BD
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x1946409F, 0x18E64EA5]
     building_submenus := 0xA11C9DB6  # OccupantGroups for SubMenu
     extended_power_type := 0xB0C1D6F9
@@ -123,6 +124,7 @@ category nuclear_fusion in power {
     pollution_radii := [3.0, 4.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x4A4C42D4
     age_degradation_rate := 0.00083333
+    default query_exemplar_guid = 0xBB353088  # Query window: fusion (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xB680D7E0, 0x18E64EA5]
     building_submenus := 0x67B10537  # OccupantGroups for SubMenu
     extended_power_type := 0xF5DAF839
@@ -164,6 +166,7 @@ category natural_gas in power {
     pollution_radii := [12.0, 12.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x6A4C467C
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB353090  # Query window: Peak plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x5512235E, 0x7283DCD7]
     building_submenus := 0xD2430E09  # OccupantGroups for SubMenu
     extended_power_type := 0x5D4CE371
@@ -219,6 +222,7 @@ category base_generator in electric_generator {
     pollution_radii := [12.0, 12.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x6A4C467C
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xB075C142, 0x18E64EA5]
 }
 
@@ -249,6 +253,7 @@ category peak_generator in electric_generator {
     pollution_radii := [12.0, 12.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x6A4C467C
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB353090  # Query window: Peak plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xB075C142, 0x5512235E, 0x7283DCD7]
 }
 
@@ -278,6 +283,7 @@ category intermediate_generator in electric_generator {
     hard_failure_type := 0x0
     default sfx_ambience_good_sound = 0x6A4C4406
     age_degradation_rate := 0.00041667
+    default query_exemplar_guid = 0xBB353160  # Query window: Intermediate plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xB075C142, 0x7134683C, 0xBADB9AC]
 }
 
@@ -315,6 +321,7 @@ category nuclear_fission in power {
     health_effect_radius := 12.0
     hard_failure_type := 0x4
     health_effect_strength := -50.0
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x1403, 0x1928, 0xA945A10D, 0x18E64EA5]
     radiation_spew_intensity := 3200.0
     radiation_spew_radius := 15.0
@@ -360,6 +367,7 @@ category oil in power {
     pollution_radii := [14.0, 14.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x69DC1C2E
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB353090  # Query window: Peak plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xD6B169D9, 0x7283DCD7]
     building_submenus := 0xE30B61A4  # OccupantGroups for SubMenu
     extended_power_type := 0x45DEA4F8
@@ -400,6 +408,7 @@ category biomass in power {
     pollution_radii := [12.0, 12.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x6A4C467C
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x36CA5093, 0x18E64EA5]
     building_submenus := 0xCCD6C93C  # OccupantGroups for SubMenu
     extended_power_type := 0x9BE9788B
@@ -435,6 +444,7 @@ category hydroelectric in power {
     pollution_radii := [0.0, 0.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x69DC1C2E
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x8765D979, 0x18E64EA5]
     building_submenus := 0x34872AFE  # OccupantGroups for SubMenu
     extended_power_type := 0xA8B2E1C
@@ -470,6 +480,7 @@ category geothermal in power {
     pollution_radii := [14.0, 14.0, 0.0, 0.0]
     default sfx_ambience_good_sound = 0x69DC1C2E
     age_degradation_rate := 0.00055556
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x1F221780, 0x18E64EA5]
     building_submenus := 0x61730DA9  # OccupantGroups for SubMenu
     extended_power_type := 0xA4FFC9DA
@@ -510,6 +521,7 @@ category solar in power {
     hard_failure_type := 0x0
     default sfx_ambience_good_sound = 0x6A4C4406
     age_degradation_rate := 0.00041667
+    default query_exemplar_guid = 0xBB353160  # Query window: Intermediate plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x7134683C, 0xBADB9AC]
     building_submenus := 0xC7A83E6  # OccupantGroups for SubMenu
     extended_power_type := 0xA934E93E
@@ -549,6 +561,7 @@ category microwave in power {
     hard_failure_type := 0x0
     default sfx_ambience_good_sound = 0x6A4C4406
     age_degradation_rate := 0.00041667
+    default query_exemplar_guid = 0xBB353090  # Query window: Peak plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xCED62DC, 0x7283DCD7]
     building_submenus := 0x44FD9388  # OccupantGroups for SubMenu
     extended_power_type := 0x3D5C8FD
@@ -591,6 +604,7 @@ category wind in power {
     default sfx_default_plop_sound = 0x4A5EC571
     default sfx_ambience_good_sound = 0x2A4C445C
     age_degradation_rate := 0.00041667
+    default query_exemplar_guid = 0xBB353160  # Query window: Intermediate plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xC78E0054, 0xBADB9AC]
     building_submenus := 0xA99B3326  # OccupantGroups for SubMenu
     extended_power_type := 0x9E43F5C9
@@ -629,6 +643,7 @@ category tidal_and_wave in power {
     default sfx_default_plop_sound = 0x4A5EC571
     default sfx_ambience_good_sound = 0x2A4C445C
     age_degradation_rate := 0.00041667
+    default query_exemplar_guid = 0xBB353160  # Query window: Intermediate plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xF0D606AC, 0xBADB9AC]
     building_submenus := 0x60B9298D  # OccupantGroups for SubMenu
     extended_power_type := 0x951653B7
@@ -667,6 +682,7 @@ category power_storage in power {
     hard_failure_type := 0x0
     default sfx_ambience_good_sound = 0xCA4C440F
     age_degradation_rate := 0.000555
+    default query_exemplar_guid = 0xBB353040  # Query window: batteries (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0x861A7248]
     building_submenus := 0x64365D13  # OccupantGroups for SubMenu
     extended_power_type := 0xF008CFAC
@@ -702,7 +718,7 @@ category waste_to_energy in power {
     default sfx_ambience_decayed_sound = 0xEA4C448D
     power_plant_type := 0x8
     flammability := 0x60
-    query_exemplar_guid = QueryForWtoE
+    default query_exemplar_guid = 0xBB3531D0  # Query window: waste to energy (SC4SIM 1.15.0 or NEON 0.3.6)
     waste_to_energy_monthly_capacity = 10 * PowerOutput
     health_effect_radius := 12.0
     health_effect_strength := -100.0
@@ -741,7 +757,7 @@ category high_voltage_transformers in power {
     pollution_at_center := [0, 0, 0, 0]
     remove power_generated
     flammability := 0x0
-    query_exemplar_guid = QueryForPowerEyeCandy
+    default query_exemplar_guid = 0xBB353120  # Query window: high voltage transformers (SC4SIM 1.15.0 or NEON 0.3.6)
     plop_cost = max(PCost, 10)
     remove hard_failure_type
     remove age_to_output_level_response_curve
@@ -782,7 +798,7 @@ category medium_voltage_transformers in power {
     pollution_at_center := [0, 0, 0, 0]
     remove power_generated
     flammability := 0x0
-    query_exemplar_guid = QueryForPowerEyeCandy
+    default query_exemplar_guid = 0xBB353030  # Query window: medium voltage transformers (SC4SIM 1.15.0 or NEON 0.3.6)
     plop_cost = max(PCost, 10)
     remove hard_failure_type
     remove age_to_output_level_response_curve
@@ -823,7 +839,7 @@ category low_voltage_transformers in power {
     pollution_at_center := [0, 0, 0, 0]
     remove power_generated
     flammability := 0x0
-    query_exemplar_guid = QueryForPowerEyeCandy
+    default query_exemplar_guid = 0xBB353020  # Query window: low voltage transformers (SC4SIM 1.15.0 or NEON 0.3.6)
     plop_cost = max(PCost, 10)
     remove hard_failure_type
     remove age_to_output_level_response_curve
@@ -887,6 +903,7 @@ category special_base in special_power_plant {
     default sfx_activate_sound = 0xAA4C4718
     default sfx_ambience_good_sound = 0x2A4C43BD
     default sfx_ambience_decayed_sound = 0x4A4C43E5
+    default query_exemplar_guid = 0xBB3530C0  # Query window: Base plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0x18E64EA5]
 }
 
@@ -919,6 +936,7 @@ category special_peak in special_power_plant {
     default sfx_activate_sound = 0xCA4C4395
     default sfx_ambience_good_sound = 0x6A4C467C
     default sfx_ambience_decayed_sound = 0x6A890D99
+    default query_exemplar_guid = 0xBB353090  # Query window: Peak plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0x7283DCD7]
 }
 
@@ -950,6 +968,7 @@ category special_intermediate in special_power_plant {
     default sfx_activate_sound = 0xA4C44BF
     default sfx_ambience_good_sound = 0x6A4C4406
     default sfx_ambience_decayed_sound = 0x8A4C4443
+    default query_exemplar_guid = 0xBB353160  # Query window: Intermediate plants (SC4SIM 1.15.0 or NEON 0.3.6)
     default occupant_groups = [0x1004, 0x1400, 0xC5EBA686, 0xBADB9AC]
 }
 

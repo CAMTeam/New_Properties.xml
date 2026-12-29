@@ -2566,6 +2566,17 @@ property query_exemplar_guid {
     default    = 0x00000000
     hex        = yes
     help "GUID for this building's Query exemplar"
+    options {
+        0xbb353020 = "Low voltage transformers (SC4SIM or NEON)"
+        0xbb353030 = "Medium voltage transformers (SC4SIM or NEON)"
+        0xbb353040 = "Batteries (SC4SIM or NEON)"
+        0xbb353088 = "Fusion plants (SC4SIM or NEON)"
+        0xbb353090 = "Peak power plants (SC4SIM or NEON)"
+        0xbb3530c0 = "Base power plants (SC4SIM or NEON)"
+        0xbb353120 = "High voltage transformers (SC4SIM or NEON)"
+        0xbb353160 = "Intermediate power plants (SC4SIM or NEON)"
+        0xbb3531d0 = "Waste to energy plants (SC4SIM or NEON)"
+    }
 }
 
 property commute_train_density_curve {

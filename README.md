@@ -73,6 +73,7 @@ model and in how quickly they are updated.
 |---|---|---|
 | Deathcare | Properties Deathcare Type, Capacity and Radius (`0x5C4DD001`-`0x5C4DD003`); occupant groups Crematorium (`0x5C4DD100`) and Cemetery (`0x5C4DD101`); Cemeteries (`0x5C4DD200`) and Crematoria (`0x5C4DD201`) submenus under Health; Cemetery and Crematorium generators under Hospital. The Reward Cemetery generator is unchanged. | SC4SIM.dll 1.9.4 or later |
 | Company names | Properties Manufacturer Name Key (`0x14ED080B`), Construction Company Name Key (`0xF1159F61`) and Service Company Name Key (`0x295DD526`): LTEXT keys shown in the building queries. Every Power generator adds them empty (`0x2026960B, 0, 0`): write the Group and Instance of the LTEXT with the name | SC4SIM 1.14.0 CompanyNames, SC4QueryUIHooks.dll |
+| Power query windows | The *Power* generators write the query window of their type, only if the building has none: High, Medium and Low Voltage Transformers, Base, Intermediate and Peak plants, *Waste To Energy*, *Nuclear Fusion*, *Power Storage*. **Players need SC4SIM or NEON: without both, a click on such a building opens no window.** | `CAM_Power_Query.dat` of SC4SIM 1.15.0, or NEON 0.3.6 |
 | Manufacturing zone | Zone `0x0D` of LotConfigPropertyZoneTypes is shown as *I - Manufacturing* instead of Spaceport. | SC4SIM ManufacturingZone |
 | Mixed-use growables | A Mixed-Use (R-C-I) category with residential, commercial and industrial groups, each also W2W (see below). | SC4SIM MixedOccupancy, SC4QueryUIHooks.dll |
 
@@ -153,7 +154,8 @@ costs in the game exactly what the formulas give.
 
 1. it evaluates every generator category of the XML, as PIM-X *Rebuild Properties* does, and reports the categories
    that fail;
-2. with `--package`, it recomputes the building exemplars of an installed SC4SIM package and lists every building whose
+2. it checks that a rebuild keeps the type and the query window of the buildings made by every generator;
+3. with `--package`, it recomputes the building exemplars of an installed SC4SIM package and lists every building whose
    capacity, plop cost, monthly cost, jobs or coverage radius differ from what the XML gives.
 
 ```sh
@@ -185,6 +187,14 @@ with it reports no differences.
 | `LICENSE` | GNU Lesser General Public License 2.1 |
 
 ## Changelog
+
+**2026-12-29 - query windows of the power buildings**
+- The *Power* generators write the query window of their type (`0x2A499F85`), with the IDs shared by SC4SIM 1.15.0 and NEON
+  0.3.6. **A lot made with them needs one of the two:** without both, a click on the building opens no window.
+- *Rebuild Properties* keeps the window that a power building already has. To use the
+  Maxis window, write `0xEA5655E4` (power plants), `0x6A562F56` (waste to energy) or `0x2A56675C` (transformers).
+- The nine windows are named in the list of *Query exemplar GUID*.
+- `tools/check_pimx.py` checks that a rebuild does not change the window of a building.
 
 **2026-12-29 - transformers, batteries, occupant groups, minimum costs**
 - KVA Rating of the *High*, *Medium* and *Low Voltage Transformers* calibrated on the DLH, SM2 and KK lots of NEON: the
