@@ -848,7 +848,7 @@ category special_power_plant in power {
     kva_rating = PowerOutput / 0.8 + PowerOutput * 1.25
     mwh_rating = PowerOutput
     power_plant_type := 0xA  # Auxiliary, the only Maxis type without a fuel
-    building_submenus := 0xD013F32D  # Miscellaneous Power Utilities
+    building_submenus := 0x0C570211  # Special Power Plant, in Miscellaneous Power Utilities (CAM_Menus.dat)
 }
 
 category special_base in special_power_plant {

@@ -8609,7 +8609,7 @@ CAM_Menus.dat (names from CAM_Locale_en.dat): Dirty Energy
     </OPTION>
     <OPTION Value="0x14D53C20" Name="Electric Generator Power Plant">
     </OPTION>
-    <OPTION Value="0xCCD6C93C" Name="Biomass Power Plant (no button in CAM_Menus.dat)">
+    <OPTION Value="0xCCD6C93C" Name="Biomass Power Plant">
     </OPTION>
     <HELP>
 CAM_Menus.dat: Clean Energy
@@ -8635,6 +8635,8 @@ CAM_Menus.dat: Clean Energy
     <HELP>
 CAM_Menus.dat: Miscellaneous Power Utilities
 </HELP>
+    <OPTION Value="0x0C570211" Name="Special Power Plant">
+    </OPTION>
     <OPTION Value="0x4DE67A6E" Name="Substations">
     </OPTION>
     <OPTION Value="0x04986B76" Name="High Voltage Transformers">
@@ -14644,7 +14646,7 @@ Monumental power plants (for example Battersea Power Station) and plants of imag
  <PROPERTY ID="0xE652E51F" Eval="PowerOutput/0.8+PowerOutput*1.25"/><!--KVA Rating-->
  <PROPERTY ID="0x09A44AC9" Eval="PowerOutput"/><!--MWh Rating-->
  <PROPERTY ID="0x27812853" Eval="0x0000000A"/><!--Auxiliary, the only Maxis type without a fuel-->
- <PROPERTY ID="0xAA1DD399" Eval="0xD013F32D"/><!--Miscellaneous Power Utilities-->
+ <PROPERTY ID="0xAA1DD399" Eval="0x0C570211"/><!--Special Power Plant, in Miscellaneous Power Utilities (CAM_Menus.dat)-->
 </PROPERTIES>
 </CATEGORY>
 

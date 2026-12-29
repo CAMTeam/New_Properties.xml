@@ -194,6 +194,8 @@ with it reports no differences.
 - *Desalination Plant*: water radius at most 255 cells.
 - Submenus corrected to the buttons of `CAM_Menus.dat`: *Medium Voltage Transformers* (`0xEF2C3770`), *Geothermal*
   (`0x61730DA9`), *Power Eye-Candy* (`0x64893FBF`) and *Aquifer Water Tower* (`0x65B21D16`).
+- *Special Power Plant* has its own submenu (`0x0C570211`). It and *Biomass* (`0xCCD6C93C`) need the `CAM_Menus.dat` and
+  `CAM_Locale_en.dat` that contain their buttons.
 - Names of all the CAM submenus in *Building Submenus*; *Jail, Inmate Capacity* has no maximum (it was 100, below
   its default of 1000); tree prop category "Low Weath" renamed "Low Wealth".
 - `tropod_Properties.xml` is valid XML.
